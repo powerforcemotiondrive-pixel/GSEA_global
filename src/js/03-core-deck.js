@@ -21,8 +21,8 @@
     groupEl.innerHTML = options.map(function (opt) {
       var isAct = activeSem === opt.id;
       var cls = isAct
-        ? 'bg-amber-600 text-white font-black shadow-xs'
-        : 'text-slate-300 hover:text-white hover:bg-white/10 font-semibold';
+        ? 'bg-emerald-600 text-white font-black shadow-xs'
+        : 'text-emerald-100/80 hover:text-white hover:bg-white/10 font-semibold';
       var disAttr = locked ? 'disabled ' : '';
       return '<button type="button" onclick="window.setGlobalSemester(\'' + opt.id + '\')" ' + disAttr + 'class="px-2.5 py-1 rounded-md text-[11px] cursor-pointer transition-colors ' + cls + '">' + window.escHtml(opt.label) + '</button>';
     }).join('');
@@ -34,12 +34,12 @@
     menuEl.innerHTML = cards.map(function (c) {
       var isActive = c.idx === selectedIdx && searchQuery.trim().length < 2;
       var stripCls = isActive
-        ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-        : 'bg-white text-slate-700 border-slate-200 hover:border-amber-400 hover:bg-amber-50/40';
+        ? 'bg-emerald-900 text-white border-emerald-900 shadow-xs'
+        : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50';
       var numCls = isActive
-        ? 'bg-amber-500 text-white'
+        ? 'bg-emerald-500 text-white'
         : 'bg-slate-100 text-slate-600 border border-slate-200';
-      var metaCls = isActive ? 'text-emerald-300' : 'text-slate-500';
+      var metaCls = isActive ? 'text-emerald-200' : 'text-slate-500';
       return '<button type="button" onclick="window.selectGlobalCard(' + c.idx + ')" class="w-full px-2.5 py-2.5 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer transition-colors ' + stripCls + '">' +
         '<div class="flex items-center gap-2 min-w-0">' +
           '<span class="font-mono text-[10px] font-black px-1.5 py-0.5 rounded shrink-0 ' + numCls + '">' + window.escHtml(c.num) + '</span>' +
@@ -92,12 +92,12 @@
           limited.map(function (h) {
             return '<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">' +
               '<div>' +
-                '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">' + window.escHtml(h.tag) + '</span>' +
+                '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">' + window.escHtml(h.tag) + '</span>' +
                 '<h3 class="text-xs sm:text-sm font-black text-slate-900 mt-1.5">' + window.escHtml(h.title) + '</h3>' +
                 '<p class="text-[11.5px] text-slate-600 mt-1 leading-snug">' + window.escHtml(h.desc) + '</p>' +
               '</div>' +
               '<div class="pt-1.5 border-t border-slate-200/70 flex justify-end">' +
-                '<a href="' + window.escHtml(h.url) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold no-underline transition-colors">' + window.escHtml(h.btn) + ' &rarr;</a>' +
+                '<a href="' + window.escHtml(h.url) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold no-underline transition-colors">' + window.escHtml(h.btn) + ' &rarr;</a>' +
               '</div>' +
             '</div>';
           }).join('') +
@@ -106,7 +106,7 @@
     return '<div class="space-y-4">' +
       '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">' +
         '<div>' +
-          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">Quick Directory Search</span>' +
+          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">Quick Directory Search</span>' +
           '<h2 class="text-lg font-black text-slate-900 mt-1">Results (' + hits.length + ') for &ldquo;' + window.escHtml(searchQuery) + '&rdquo;</h2>' +
         '</div>' +
         '<button type="button" onclick="window.clearGlobalSearch()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-bold text-slate-800 cursor-pointer">Clear Search</button>' +

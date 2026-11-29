@@ -31,44 +31,44 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     <!-- 690px Split-Screen Cockpit Deck Container -->
     <div id="deck-canvas" class="moodle-deck-canvas bg-white rounded-2xl shadow-xl border border-slate-300 flex flex-col overflow-hidden">
 
-      <!-- Precision CAD Micro-Grid Header -->
-      <header id="deck-header" class="textured-header text-white px-4 py-3.5 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-900 shrink-0">
+      <!-- Precision CAD Micro-Grid Header (Deep Emerald Global Theme) -->
+      <header id="deck-header" class="textured-header text-white px-4 py-3.5 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 border-b border-emerald-950 shrink-0">
         <div class="flex items-center space-x-3 sm:space-x-4 min-w-0">
-          <div class="bg-amber-600 p-2.5 rounded-lg text-white shadow-md flex items-center justify-center shrink-0">
+          <div class="bg-emerald-600 p-2.5 rounded-lg text-white shadow-md flex items-center justify-center shrink-0">
             <svg width="20" height="20" class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
             </svg>
           </div>
           <div class="flex flex-col justify-center min-w-0">
             <h1 class="text-[13.5px] sm:text-[15px] font-bold text-white tracking-wide uppercase leading-tight truncate">ENAC GSEA GLOBAL STUDENT HUB</h1>
-            <p id="deck-subtitle" class="text-[11.5px] sm:text-[12px] font-medium text-slate-300 truncate mt-0.5">00 — Programme Gateway &amp; Direct Moodle Links</p>
+            <p id="deck-subtitle" class="text-[11.5px] sm:text-[12px] font-medium text-emerald-100/90 truncate mt-0.5">00 — Programme Gateway &amp; Direct Moodle Links</p>
           </div>
         </div>
 
         <div class="flex items-center space-x-2 flex-wrap">
-          <span id="cohort-status-pill" class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-900/90 border border-white/15 text-amber-300">Filter: All Semesters</span>
-          <span id="counter-badge" class="text-xs font-medium text-white bg-slate-900 px-2.5 py-1 rounded-md border border-black/40 shadow-xs">1 of 7</span>
-          <button id="prev-btn" type="button" onclick="window.stepDeck(-1)" class="bg-slate-900 hover:bg-slate-950 text-slate-100 px-3 py-1.5 rounded-lg font-semibold text-xs border border-black/40 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors">Previous</button>
-          <button id="next-btn" type="button" onclick="window.stepDeck(1)" class="bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-1.5 rounded-lg font-semibold text-xs disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors">Next</button>
+          <span id="cohort-status-pill" class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-950/90 border border-white/15 text-emerald-300">Filter: All Semesters</span>
+          <span id="counter-badge" class="text-xs font-medium text-white bg-emerald-950 px-2.5 py-1 rounded-md border border-black/30 shadow-xs">1 of 7</span>
+          <button id="prev-btn" type="button" onclick="window.stepDeck(-1)" class="bg-emerald-950 hover:bg-emerald-900 text-emerald-50 px-3 py-1.5 rounded-lg font-semibold text-xs border border-black/30 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors">Previous</button>
+          <button id="next-btn" type="button" onclick="window.stepDeck(1)" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 rounded-lg font-semibold text-xs disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors">Next</button>
         </div>
       </header>
 
       <!-- Flight Deck Navigation Ribbon -->
-      <nav id="flight-deck-ribbon" class="bg-slate-800 text-white px-3 sm:px-5 py-2 border-b border-slate-950 flex items-center justify-between gap-2 shrink-0 overflow-x-auto no-scrollbar">
+      <nav id="flight-deck-ribbon" class="bg-emerald-950 text-white px-3 sm:px-5 py-2 border-b border-black/40 flex items-center justify-between gap-2 shrink-0 overflow-x-auto no-scrollbar">
         <div class="flex items-center gap-1.5 shrink-0">
-          <span class="text-[10px] font-black uppercase tracking-wider text-slate-300 hidden sm:inline mr-1">Group / Cohort:</span>
-          <div id="semester-filter-group" class="inline-flex items-center bg-black/40 p-0.5 rounded-lg border border-white/15" role="tablist" aria-label="Filter by Semester Group"></div>
+          <span class="text-[10px] font-black uppercase tracking-wider text-emerald-200/80 hidden sm:inline mr-1">Group / Cohort:</span>
+          <div id="semester-filter-group" class="inline-flex items-center bg-black/35 p-0.5 rounded-lg border border-white/15" role="tablist" aria-label="Filter by Semester Group"></div>
         </div>
 
         <div class="hidden md:flex items-center justify-center shrink-0">
-          <a href="https://e-campus.enac.fr/moodle/my/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 border border-white/15 hover:border-white/35 text-[10.5px] font-mono font-black tracking-wider text-slate-100 uppercase no-underline transition-colors" title="Open ENAC e-Campus Moodle">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+          <a href="https://e-campus.enac.fr/moodle/my/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/35 border border-white/15 hover:border-white/35 text-[10.5px] font-mono font-black tracking-wider text-emerald-50 uppercase no-underline transition-colors" title="Open ENAC e-Campus Moodle">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
             <span>ENAC e-CAMPUS</span>
           </a>
         </div>
 
         <div class="flex items-center gap-2 shrink-0 min-w-[180px] sm:w-64">
-          <input id="global-quick-search" type="search" value="" oninput="window.onGlobalSearch(this.value)" placeholder="Find any link or forum..." class="w-full px-3 py-1 rounded-lg border border-white/20 bg-black/35 text-xs text-white placeholder-slate-400 focus:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-amber-400">
+          <input id="global-quick-search" type="search" value="" oninput="window.onGlobalSearch(this.value)" placeholder="Find any link or forum..." class="w-full px-3 py-1 rounded-lg border border-white/20 bg-black/30 text-xs text-white placeholder-emerald-200/60 focus:bg-emerald-950 focus:outline-none focus:ring-1 focus:ring-emerald-400">
         </div>
       </nav>
 
@@ -87,14 +87,14 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       </div>
 
       <!-- Compact Offline SCORM Status Footer -->
-      <footer class="bg-slate-900 text-slate-400 px-4 sm:px-6 py-2 border-t border-black/40 flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
+      <footer class="bg-emerald-950 text-emerald-100/80 px-4 sm:px-6 py-2 border-t border-black/40 flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span>ENAC GSEA Global Hub &bull; Semesters 1–4 &bull; SCORM 1.2 Ready</span>
         </div>
-        <div class="font-mono text-[10px] text-slate-400 flex items-center gap-3">
+        <div class="font-mono text-[10px] text-emerald-100/75 flex items-center gap-3">
           <span>&larr; / &rarr; Step Sections &bull; External links open in new tab &bull; Phil PARRIS</span>
-          <a href="https://powerforcemotiondrive-pixel.github.io/GSEA_teachers/" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-white underline">Teachers Hub &rarr;</a>
+          <a href="https://powerforcemotiondrive-pixel.github.io/GSEA_teachers/" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:text-white underline">Teachers Hub &rarr;</a>
         </div>
       </footer>
     </div>
@@ -319,8 +319,8 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     groupEl.innerHTML = options.map(function (opt) {
       var isAct = activeSem === opt.id;
       var cls = isAct
-        ? 'bg-amber-600 text-white font-black shadow-xs'
-        : 'text-slate-300 hover:text-white hover:bg-white/10 font-semibold';
+        ? 'bg-emerald-600 text-white font-black shadow-xs'
+        : 'text-emerald-100/80 hover:text-white hover:bg-white/10 font-semibold';
       var disAttr = locked ? 'disabled ' : '';
       return '<button type="button" onclick="window.setGlobalSemester(\'' + opt.id + '\')" ' + disAttr + 'class="px-2.5 py-1 rounded-md text-[11px] cursor-pointer transition-colors ' + cls + '">' + window.escHtml(opt.label) + '</button>';
     }).join('');
@@ -332,12 +332,12 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     menuEl.innerHTML = cards.map(function (c) {
       var isActive = c.idx === selectedIdx && searchQuery.trim().length < 2;
       var stripCls = isActive
-        ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-        : 'bg-white text-slate-700 border-slate-200 hover:border-amber-400 hover:bg-amber-50/40';
+        ? 'bg-emerald-900 text-white border-emerald-900 shadow-xs'
+        : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50';
       var numCls = isActive
-        ? 'bg-amber-500 text-white'
+        ? 'bg-emerald-500 text-white'
         : 'bg-slate-100 text-slate-600 border border-slate-200';
-      var metaCls = isActive ? 'text-emerald-300' : 'text-slate-500';
+      var metaCls = isActive ? 'text-emerald-200' : 'text-slate-500';
       return '<button type="button" onclick="window.selectGlobalCard(' + c.idx + ')" class="w-full px-2.5 py-2.5 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer transition-colors ' + stripCls + '">' +
         '<div class="flex items-center gap-2 min-w-0">' +
           '<span class="font-mono text-[10px] font-black px-1.5 py-0.5 rounded shrink-0 ' + numCls + '">' + window.escHtml(c.num) + '</span>' +
@@ -390,12 +390,12 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
           limited.map(function (h) {
             return '<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">' +
               '<div>' +
-                '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">' + window.escHtml(h.tag) + '</span>' +
+                '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">' + window.escHtml(h.tag) + '</span>' +
                 '<h3 class="text-xs sm:text-sm font-black text-slate-900 mt-1.5">' + window.escHtml(h.title) + '</h3>' +
                 '<p class="text-[11.5px] text-slate-600 mt-1 leading-snug">' + window.escHtml(h.desc) + '</p>' +
               '</div>' +
               '<div class="pt-1.5 border-t border-slate-200/70 flex justify-end">' +
-                '<a href="' + window.escHtml(h.url) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold no-underline transition-colors">' + window.escHtml(h.btn) + ' &rarr;</a>' +
+                '<a href="' + window.escHtml(h.url) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold no-underline transition-colors">' + window.escHtml(h.btn) + ' &rarr;</a>' +
               '</div>' +
             '</div>';
           }).join('') +
@@ -404,7 +404,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     return '<div class="space-y-4">' +
       '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">' +
         '<div>' +
-          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">Quick Directory Search</span>' +
+          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">Quick Directory Search</span>' +
           '<h2 class="text-lg font-black text-slate-900 mt-1">Results (' + hits.length + ') for &ldquo;' + window.escHtml(searchQuery) + '&rdquo;</h2>' +
         '</div>' +
         '<button type="button" onclick="window.clearGlobalSearch()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-bold text-slate-800 cursor-pointer">Clear Search</button>' +
@@ -504,10 +504,10 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
   function renderFilterBanner(activeSem, countShown, totalLabel) {
     if (activeSem === 'all') return '';
     var resetBtn = !window.GSEA_HUB_STATE.locked
-      ? '<button type="button" onclick="window.setGlobalSemester(\'all\')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-[11px] font-bold text-amber-900 cursor-pointer">Show All Semesters</button>'
-      : '<span class="font-mono text-[10px] font-bold text-amber-800">Locked to Moodle Group</span>';
-    return '<div class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2">' +
-      '<span class="text-xs font-bold text-amber-950">Filtering for <strong>' + window.escHtml(activeSem.toUpperCase()) + '</strong> (' + countShown + ' ' + window.escHtml(totalLabel) + ')</span>' +
+      ? '<button type="button" onclick="window.setGlobalSemester(\'all\')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-300 text-[11px] font-bold text-emerald-900 cursor-pointer">Show All Semesters</button>'
+      : '<span class="font-mono text-[10px] font-bold text-emerald-800">Locked to Moodle Group</span>';
+    return '<div class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2">' +
+      '<span class="text-xs font-bold text-emerald-950">Filtering for <strong>' + window.escHtml(activeSem.toUpperCase()) + '</strong> (' + countShown + ' ' + window.escHtml(totalLabel) + ')</span>' +
       resetBtn +
     '</div>';
   }
@@ -523,25 +523,25 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
         '<div class="md:col-span-8 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-2.5">' +
           '<div class="space-y-1.5">' +
             '<div class="flex flex-wrap items-center justify-between gap-2">' +
-              '<span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">CARD 00 &bull; STUDENT PORTAL GATEWAY</span>' +
+              '<span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">CARD 00 &bull; STUDENT PORTAL GATEWAY</span>' +
               '<span class="font-mono text-[10.5px] font-bold text-emerald-700">ENAC e-Campus Linked</span>' +
             '</div>' +
             '<h2 class="text-lg sm:text-xl font-black text-slate-900 leading-tight">Everything You Need for GSEA English in One Place</h2>' +
             '<p class="text-xs text-slate-700 leading-relaxed">Access your semester course materials and administration, join your track forum, train independently in all 5 self-study hubs, and explore global news, cinema, and English immersion. ' + cohortNote + '</p>' +
           '</div>' +
-          '<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs">' +
+          '<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs">' +
             '<div class="min-w-0">' +
-              '<span class="font-mono text-[10px] font-bold uppercase text-amber-900 mr-2">' + window.escHtml(notice.week || 'Weekly Focus') + '</span>' +
+              '<span class="font-mono text-[10px] font-bold uppercase text-emerald-900 mr-2">' + window.escHtml(notice.week || 'Weekly Focus') + '</span>' +
               '<strong class="text-slate-900">' + window.escHtml(notice.headline || '') + '</strong>' +
             '</div>' +
-            '<span class="text-[11px] text-amber-900">' + window.escHtml(notice.statement || '') + '</span>' +
+            '<span class="text-[11px] text-emerald-900">' + window.escHtml(notice.statement || '') + '</span>' +
           '</div>' +
         '</div>' +
-        '<div class="md:col-span-4 relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 min-h-[150px]">' +
+        '<div class="md:col-span-4 relative rounded-2xl overflow-hidden border border-slate-200 bg-emerald-950 min-h-[150px]">' +
           '<img src="images/hub_home.jpg" alt="ENAC GSEA Global Student Hub" class="w-full h-full object-cover">' +
-          '<div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent"></div>' +
+          '<div class="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/30 to-transparent"></div>' +
           '<div class="absolute bottom-3 left-3 right-3 text-white">' +
-            '<div class="font-mono text-[10px] font-bold text-amber-300 uppercase">Département LH / LAN</div>' +
+            '<div class="font-mono text-[10px] font-bold text-emerald-300 uppercase">Département LH / LAN</div>' +
             '<div class="text-sm font-black leading-tight mt-0.5">Semesters 1–4 Portal</div>' +
           '</div>' +
         '</div>' +
@@ -550,28 +550,28 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
         '<div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1">' +
           '<div class="flex items-center gap-2">' +
-            '<span class="font-mono text-[10px] font-black px-2 py-0.5 rounded bg-slate-900 text-white">01</span>' +
+            '<span class="font-mono text-[10px] font-black px-2 py-0.5 rounded bg-emerald-900 text-white">01</span>' +
             '<h3 class="text-xs sm:text-sm font-black text-slate-900">Course Materials &amp; Admin</h3>' +
           '</div>' +
           '<p class="text-xs text-slate-600 leading-snug">Direct links to <strong>Semester 1–4</strong> lesson hubs, weekly timetables, and oral evaluation rotas.</p>' +
         '</div>' +
         '<div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1">' +
           '<div class="flex items-center gap-2">' +
-            '<span class="font-mono text-[10px] font-black px-2 py-0.5 rounded bg-slate-900 text-white">02</span>' +
+            '<span class="font-mono text-[10px] font-black px-2 py-0.5 rounded bg-emerald-900 text-white">02</span>' +
             '<h3 class="text-xs sm:text-sm font-black text-slate-900">Track Forums (6 Channels)</h3>' +
           '</div>' +
           '<p class="text-xs text-slate-600 leading-snug">Jump directly into <strong>S1 AG/AT</strong>, <strong>S2 AG/AAS</strong>, <strong>S3 AT</strong>, or <strong>S4 AP</strong> class discussion forums.</p>' +
         '</div>' +
         '<div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1">' +
           '<div class="flex items-center gap-2">' +
-            '<span class="font-mono text-[10px] font-black px-2 py-0.5 rounded bg-slate-900 text-white">03</span>' +
+            '<span class="font-mono text-[10px] font-black px-2 py-0.5 rounded bg-emerald-900 text-white">03</span>' +
             '<h3 class="text-xs sm:text-sm font-black text-slate-900">5 Independent Self-Study Bays</h3>' +
           '</div>' +
           '<p class="text-xs text-slate-600 leading-snug">Train anytime with <strong>Listening</strong>, <strong>AAS Vocab</strong>, <strong>AG Vocab</strong>, <strong>TOEIC</strong>, and <strong>MTF</strong>.</p>' +
         '</div>' +
         '<div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-1">' +
           '<div class="flex items-center gap-2">' +
-            '<span class="font-mono text-[10px] font-black px-2 py-0.5 rounded bg-slate-900 text-white">04–06</span>' +
+            '<span class="font-mono text-[10px] font-black px-2 py-0.5 rounded bg-emerald-900 text-white">04–06</span>' +
             '<h3 class="text-xs sm:text-sm font-black text-slate-900">News, Culture &amp; Immersion</h3>' +
           '</div>' +
           '<p class="text-xs text-slate-600 leading-snug">Read <strong>General &amp; Aviation News</strong>, explore weekly cinema picks, and join English Immersion activities.</p>' +
@@ -580,10 +580,10 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
 
       '<div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">' +
         '<div class="flex flex-wrap items-center gap-2">' +
-          '<button type="button" onclick="window.selectGlobalCard(1)" class="px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer transition-colors">Semesters &amp; Admin &rarr;</button>' +
-          '<button type="button" onclick="window.selectGlobalCard(2)" class="px-3 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer transition-colors">Track Forums (6)</button>' +
-          '<button type="button" onclick="window.selectGlobalCard(3)" class="px-3 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer transition-colors">Self-Study Bays (5)</button>' +
-          '<button type="button" onclick="window.selectGlobalCard(4)" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer transition-colors">Global News &amp; Culture</button>' +
+          '<button type="button" onclick="window.selectGlobalCard(1)" class="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer transition-colors">Semesters &amp; Admin &rarr;</button>' +
+          '<button type="button" onclick="window.selectGlobalCard(2)" class="px-3 py-2 rounded-lg bg-white hover:bg-emerald-50 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer transition-colors">Track Forums (6)</button>' +
+          '<button type="button" onclick="window.selectGlobalCard(3)" class="px-3 py-2 rounded-lg bg-white hover:bg-emerald-50 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer transition-colors">Self-Study Bays (5)</button>' +
+          '<button type="button" onclick="window.selectGlobalCard(4)" class="px-3 py-2 rounded-lg bg-emerald-950 hover:bg-emerald-900 text-white text-xs font-bold cursor-pointer transition-colors">Global News &amp; Culture</button>' +
         '</div>' +
         '<span class="font-mono text-[11px] text-slate-500">' + window.escHtml((d.meta && d.meta.groupFilterNote) || '') + '</span>' +
       '</div>' +
@@ -601,15 +601,15 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
       return '<div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">' +
         '<div class="space-y-1.5">' +
           '<div class="flex flex-wrap items-center justify-between gap-2">' +
-            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-slate-900 text-white">' + window.escHtml(s.code) + '</span>' +
-            '<span class="font-mono text-[10.5px] font-bold text-amber-800">' + window.escHtml(s.tracks) + '</span>' +
+            '<span class="font-mono text-[10.5px] font-black px-2 py-0.5 rounded bg-emerald-900 text-white">' + window.escHtml(s.code) + '</span>' +
+            '<span class="font-mono text-[10.5px] font-bold text-emerald-800">' + window.escHtml(s.tracks) + '</span>' +
           '</div>' +
           '<h3 class="text-base font-black text-slate-900">' + window.escHtml(s.title) + '</h3>' +
           '<p class="text-xs text-slate-600 leading-relaxed">' + window.escHtml(s.summary) + '</p>' +
         '</div>' +
         '<div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/80">' +
-          '<a href="' + window.escHtml(s.materialsUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold no-underline transition-colors">' + window.escHtml(s.materialsLabel) + ' &rarr;</a>' +
-          '<a href="' + window.escHtml(s.adminUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold no-underline transition-colors">' + window.escHtml(s.adminLabel) + '</a>' +
+          '<a href="' + window.escHtml(s.materialsUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold no-underline transition-colors">' + window.escHtml(s.materialsLabel) + ' &rarr;</a>' +
+          '<a href="' + window.escHtml(s.adminUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50 border border-slate-300 text-slate-800 text-xs font-bold no-underline transition-colors">' + window.escHtml(s.adminLabel) + '</a>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -617,7 +617,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     return '<div class="space-y-3.5">' +
       '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">' +
         '<div>' +
-          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">CARD 01 &bull; COURSE MATERIALS &amp; ADMIN</span>' +
+          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">CARD 01 &bull; COURSE MATERIALS &amp; ADMIN</span>' +
           '<h2 class="text-lg sm:text-xl font-black text-slate-900 mt-1">Semesters 1–4 Courses &amp; Administration</h2>' +
         '</div>' +
         '<span class="font-mono text-xs font-bold text-slate-500">Open Course Decks &amp; Timetables</span>' +
@@ -636,12 +636,12 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     var cardsHtml = visible.map(function (f) {
       return '<div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3">' +
         '<div class="space-y-1.5">' +
-          '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">' + window.escHtml(f.badge) + '</span>' +
+          '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">' + window.escHtml(f.badge) + '</span>' +
           '<h3 class="text-sm font-black text-slate-900 leading-snug">' + window.escHtml(f.title) + '</h3>' +
           '<p class="text-xs text-slate-600 leading-relaxed">' + window.escHtml(f.desc) + '</p>' +
         '</div>' +
         '<div class="pt-2 border-t border-slate-200/80">' +
-          '<a href="' + window.escHtml(f.url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold no-underline transition-colors">Open Forum on Moodle &rarr;</a>' +
+          '<a href="' + window.escHtml(f.url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold no-underline transition-colors">Open Forum on Moodle &rarr;</a>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -649,7 +649,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     return '<div class="space-y-3.5">' +
       '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">' +
         '<div>' +
-          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">CARD 02 &bull; TRACK FORUMS</span>' +
+          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">CARD 02 &bull; TRACK FORUMS</span>' +
           '<h2 class="text-lg sm:text-xl font-black text-slate-900 mt-1">Course Discussion &amp; Announcement Forums</h2>' +
         '</div>' +
         '<span class="font-mono text-xs font-bold text-slate-500">6 Track Forums (S1–S4)</span>' +
@@ -664,12 +664,12 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     var cardsHtml = list.map(function (ss) {
       return '<div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3">' +
         '<div class="space-y-1.5">' +
-          '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-200">' + window.escHtml(ss.tag) + '</span>' +
+          '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">' + window.escHtml(ss.tag) + '</span>' +
           '<h3 class="text-sm font-black text-slate-900 leading-snug">' + window.escHtml(ss.title) + '</h3>' +
           '<p class="text-xs text-slate-600 leading-relaxed">' + window.escHtml(ss.desc) + '</p>' +
         '</div>' +
         '<div class="pt-2 border-t border-slate-200/80">' +
-          '<a href="' + window.escHtml(ss.url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold no-underline transition-colors">' + window.escHtml(ss.btnLabel) + ' &rarr;</a>' +
+          '<a href="' + window.escHtml(ss.url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold no-underline transition-colors">' + window.escHtml(ss.btnLabel) + ' &rarr;</a>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -677,7 +677,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     return '<div class="space-y-3.5">' +
       '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">' +
         '<div>' +
-          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-200">CARD 03 &bull; SELF-STUDY TRAINING BAYS</span>' +
+          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">CARD 03 &bull; SELF-STUDY TRAINING BAYS</span>' +
           '<h2 class="text-lg sm:text-xl font-black text-slate-900 mt-1">Listening, Vocabulary, TOEIC &amp; MTF Hubs</h2>' +
         '</div>' +
         '<span class="font-mono text-xs font-bold text-slate-500">All 5 Open to S1–S4</span>' +
@@ -701,12 +701,12 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
             return '<div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1.5">' +
               '<div class="flex items-center justify-between gap-2">' +
                 '<span class="font-mono text-[10px] font-bold text-slate-500">' + window.escHtml(it.source) + '</span>' +
-                '<span class="font-mono text-[10px] text-amber-800 font-bold">' + window.escHtml(it.tag) + '</span>' +
+                '<span class="font-mono text-[10px] text-emerald-800 font-bold">' + window.escHtml(it.tag) + '</span>' +
               '</div>' +
               '<h4 class="text-xs sm:text-sm font-black text-slate-900 leading-snug">' + window.escHtml(it.title) + '</h4>' +
               '<p class="text-[11.5px] text-slate-600 leading-snug">' + window.escHtml(it.summary) + '</p>' +
               '<div class="pt-1">' +
-                '<a href="' + window.escHtml(it.url) + '" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-amber-700 hover:underline no-underline">Read Article / Open Feed &rarr;</a>' +
+                '<a href="' + window.escHtml(it.url) + '" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-700 hover:underline no-underline">Read Article / Open Feed &rarr;</a>' +
               '</div>' +
             '</div>';
           }).join('') +
@@ -717,14 +717,14 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     return '<div class="space-y-3.5">' +
       '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">' +
         '<div>' +
-          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">CARD 04 &bull; GLOBAL NEWS</span>' +
+          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">CARD 04 &bull; GLOBAL NEWS</span>' +
           '<h2 class="text-lg sm:text-xl font-black text-slate-900 mt-1">Global News — General &amp; Aviation</h2>' +
         '</div>' +
         '<span class="font-mono text-xs font-bold text-slate-500">Updated Weekly</span>' +
       '</div>' +
       '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
         colHtml('Global News — General', 'bg-sky-100 text-sky-900 border-sky-200', genList) +
-        colHtml('Global News — Aviation', 'bg-amber-100 text-amber-900 border-amber-200', avList) +
+        colHtml('Global News — Aviation', 'bg-emerald-100 text-emerald-900 border-emerald-200', avList) +
       '</div>' +
     '</div>';
   }
@@ -734,7 +734,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     return '<div class="space-y-3.5">' +
       '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">' +
         '<div>' +
-          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">CARD 05 &bull; CULTURE &amp; CINEMA</span>' +
+          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">CARD 05 &bull; CULTURE &amp; CINEMA</span>' +
           '<h2 class="text-lg sm:text-xl font-black text-slate-900 mt-1">Curated Cinema, Podcasts &amp; Culture Picks</h2>' +
         '</div>' +
         '<span class="font-mono text-xs font-bold text-slate-500">Broader Cultural Perspective</span>' +
@@ -745,11 +745,11 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
             '<div class="space-y-1">' +
               '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-200">' + window.escHtml(it.badge) + '</span>' +
               '<h3 class="text-sm font-black text-slate-900 mt-1">' + window.escHtml(it.title) + '</h3>' +
-              '<div class="text-[11px] font-semibold text-amber-800">' + window.escHtml(it.credits) + '</div>' +
+              '<div class="text-[11px] font-semibold text-emerald-800">' + window.escHtml(it.credits) + '</div>' +
               '<p class="text-xs text-slate-600 leading-relaxed">' + window.escHtml(it.desc) + '</p>' +
             '</div>' +
             '<div class="pt-2 border-t border-slate-200/80">' +
-              '<a href="' + window.escHtml(it.url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold no-underline transition-colors">Explore Pick &rarr;</a>' +
+              '<a href="' + window.escHtml(it.url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold no-underline transition-colors">Explore Pick &rarr;</a>' +
             '</div>' +
           '</div>';
         }).join('') +
@@ -764,8 +764,8 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     }).join('');
     var actionLinks = (im.actions || []).map(function (a) {
       var cls = a.primary
-        ? 'bg-amber-600 hover:bg-amber-700 text-white border-amber-600'
-        : 'bg-white hover:bg-slate-100 text-slate-800 border-slate-300';
+        ? 'bg-emerald-700 hover:bg-emerald-800 text-white border-emerald-700'
+        : 'bg-white hover:bg-emerald-50 text-slate-800 border-slate-300';
       return '<a href="' + window.escHtml(a.url) + '" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg border text-xs font-bold no-underline transition-colors ' + cls + '">' + window.escHtml(a.label) + ' &rarr;</a>';
     }).join('');
 
@@ -782,12 +782,12 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
             '<div class="flex flex-wrap gap-1.5">' + highlights + '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 min-h-[220px] max-h-[340px]">' +
+        '<div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-emerald-950 min-h-[220px] max-h-[340px]">' +
           '<img src="images/hub_immersion.jpg" alt="ENAC English Immersion" class="w-full h-full object-cover">' +
-          '<div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"></div>' +
+          '<div class="absolute inset-0 bg-gradient-to-t from-emerald-950/85 via-emerald-950/20 to-transparent"></div>' +
           '<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">' +
-            '<span class="font-mono text-[10.5px] font-black px-2.5 py-1 rounded bg-slate-950/85 text-white border border-white/20">CARD 06</span>' +
-            '<span class="font-mono text-[10.5px] font-bold text-amber-300">Active Spoken English</span>' +
+            '<span class="font-mono text-[10.5px] font-black px-2.5 py-1 rounded bg-emerald-950/90 text-white border border-white/20">CARD 06</span>' +
+            '<span class="font-mono text-[10.5px] font-bold text-emerald-300">Active Spoken English</span>' +
           '</div>' +
         '</div>' +
       '</div>' +

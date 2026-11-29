@@ -4,6 +4,8 @@ window.GSEA_GLOBAL_DATA = {
   meta: {
     programmeTitle: 'ENAC GSEA Global Student Hub',
     department: 'Département LH / LAN',
+    globalHubUrl: 'https://powerforcemotiondrive-pixel.github.io/GSEA_global/',
+    teachersHubUrl: 'https://powerforcemotiondrive-pixel.github.io/GSEA_teachers/',
     moodleBaseUrl: 'https://e-campus.enac.fr/moodle/my/',
     groupFilterNote: 'Semester materials and track forums follow your official ENAC Moodle group enrollment.'
   },
@@ -90,9 +92,9 @@ window.GSEA_GLOBAL_DATA = {
       title: 'Semester 2',
       tracks: 'AG (LV102E) & AAS (LV122E)',
       summary: 'Continuation of General English communication alongside Aeronautical & Airside English (AAS) modules.',
-      materialsUrl: 'https://powerforcemotiondrive-pixel.github.io/GSEA_semester_2/',
+      materialsUrl: 'https://powerforcemotiondrive-pixel.github.io/GSEA_Semester_2/',
       materialsLabel: 'S2 Course Materials',
-      adminUrl: 'https://powerforcemotiondrive-pixel.github.io/GSEA_semester_2/admin.html',
+      adminUrl: 'https://powerforcemotiondrive-pixel.github.io/GSEA_Semester_2/admin.html',
       adminLabel: 'S2 Course Admin & Rotas'
     },
     {
@@ -174,8 +176,8 @@ window.GSEA_GLOBAL_DATA = {
       tag: '270 AUDIO DRILLS',
       title: 'Self-Study Listening (GSEA Audio Lab)',
       desc: 'Real ATC recordings, ICAO ground operations gap-fills, and 100 cockpit pilot calls with 0.85x speed control.',
-      url: 'https://e-campus.enac.fr/moodle/mod/scorm/view.php?id=270051',
-      btnLabel: 'Launch Audio Lab (eCampus)'
+      url: 'https://powerforcemotiondrive-pixel.github.io/studio/',
+      btnLabel: 'Launch Audio Lab (Studio)'
     },
     {
       id: 'ss-aas-vocab',
@@ -237,7 +239,7 @@ window.GSEA_GLOBAL_DATA = {
       },
       {
         label: 'Launch Self-Study Listening Lab',
-        url: 'https://e-campus.enac.fr/moodle/mod/scorm/view.php?id=270051',
+        url: 'https://powerforcemotiondrive-pixel.github.io/studio/',
         primary: false
       },
       {

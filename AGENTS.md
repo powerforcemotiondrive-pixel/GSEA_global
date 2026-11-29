@@ -37,3 +37,11 @@ This repository houses the official **ENAC GSEA Global Student Hub & SCORM 1.2 P
 - Whenever instructed to `"Commit"` or `"Commit changes"`, execute `git commit` AND `git push origin main` together in one step after passing `npm test`.
 - Zero student PII anywhere in Git files or chat history.
 - Authorship attributed to **Phil PARRIS** (Département LH / LAN) cleanly under the hood (`<meta>`, `COPYRIGHT.md`, `CHECKSUMS.sha256`).
+
+### H. Automated Project Backups (`backup1`–`backup3`, `backupt`, `backupg`, `backupl`, `backups` & `backup all`)
+- **`backup1` / `backup2` / `backup3`**: Backs up `GSEA_semester_1`, `GSEA_semester_2`, or `GSEA_semester_3` into `/Users/philparris/Documents/moodle_backups/<project>/`.
+- **`backupt` (`backup teachers`)**: Backs up `GSEA_teachers` into `/Users/philparris/Documents/moodle_backups/GSEA_teachers/`.
+- **`backupg` (`backup global`)**: Backs up `GSEA_Global` into `/Users/philparris/Documents/moodle_backups/GSEA_global/`.
+- **`backupl` (`backup lexis`)**: Backs up `GSEA_aero_lexis` into `/Users/philparris/Documents/moodle_backups/GSEA_aero_lexis/`.
+- **`backups` (`backup studio`)**: Backs up `GSEA_studio` into `/Users/philparris/Documents/moodle_backups/GSEA_studio/`.
+- **`backup all`**: Runs `npm run backup:all` (or `node scripts/backup.js all`) to bundle dated archives across all seven active hubs into `/Users/philparris/Documents/moodle_backups/<project>/` and confirms their file paths and sizes.

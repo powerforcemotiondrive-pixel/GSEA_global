@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    ==========================================================================
+    ENAC GSEA Global Student Hub — Moodle & 7-Hub Integration Preview Sandbox
+    Author & Architect: Phil PARRIS (ENAC — Département LH / LAN)
+    Protected under French Intellectual Property Code (Articles L.111-1 & L.121-1).
+    NOTE: Standalone GitHub Pages preview tool — intentionally excluded from SCORM.
+    ==========================================================================
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="author" content="Phil PARRIS">
+  <title>ENAC e-Campus Preview — GSEA 7-Hub Sandbox</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      overflow: hidden;
+    }
+    .sandbox-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Simulated ENAC e-Campus (Moodle) Bar */
+    .moodle-topbar {
+      background: #0b1324;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      z-index: 40;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .moodle-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .moodle-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #10b981;
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .breadcrumb strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* 7-Hub Switcher Pills */
+    .hub-switcher {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 3px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .hub-pill {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hub-pill:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    .hub-pill.active {
+      color: #ffffff;
+      font-weight: 800;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+    .hub-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+
+    /* Right Controls */
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .btn-back-global {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #047857;
+      color: #ffffff;
+      border: 1px solid rgba(167, 243, 208, 0.35);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-back-global:hover:not(:disabled) {
+      background: #065f46;
+    }
+    .btn-back-global:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+    .ctrl-select, .ctrl-btn, .ctrl-link {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ctrl-btn:hover, .ctrl-link:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+    .ctrl-btn.active {
+      background: #064e3b;
+      border-color: #10b981;
+      color: #ecfdf5;
+    }
+
+    /* Experiment Drawer Bar */
+    .experiment-bar {
+      background: #111827;
+      border-bottom: 1px solid #334155;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #cbd5e1;
+      flex-shrink: 0;
+    }
+    .experiment-bar.hidden {
+      display: none;
+    }
+    .exp-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .exp-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #e2e8f0;
+      user-select: none;
+    }
+    .exp-check input {
+      accent-color: #10b981;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+    .exp-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    .exp-status {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+    .exp-status.warn {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+
+    /* Stage & Loading Bar */
+    .stage-wrap {
+      position: relative;
+      flex: 1 1 0%;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .loading-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #10b981, #38bdf8, #eab308);
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .loading-strip.visible {
+      opacity: 1;
+    }
+    #preview-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #f1f5f9;
+    }
+    @media (max-width: 960px) {
+      .breadcrumb { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sandbox-shell">
+    <header class="moodle-topbar">
+      <div class="topbar-left">
+        <div class="moodle-brand" title="Simulated ENAC e-Campus Preview Shell — Zero live files modified">
+          <span class="moodle-dot"></span>
+          <span>ENAC e-Campus Preview</span>
+        </div>
+        <div class="breadcrumb">
+          <span>GSEA English</span>
+          <span>&rsaquo;</span>
+          <strong id="crumb-active">Global Student Hub</strong>
+        </div>
+      </div>
+
+      <nav class="hub-switcher" id="hub-switcher" aria-label="7-Hub Switcher"></nav>
+
+      <div class="topbar-right">
+        <button type="button" id="btn-back-global" class="btn-back-global" onclick="loadHub('global')" title="Jump back to Global Student Hub">
+          <span>&larr; Back to Global Hub</span>
+        </button>
+
+        <select id="admin-jump" class="ctrl-select" onchange="onAdminJump(this)" aria-label="Course Administration Views">
+          <option value="">Course Admin Views...</option>
+          <option value="s1-admin">Semester 1 Admin &amp; Rotas</option>
+          <option value="s2-admin">Semester 2 Admin &amp; Rotas</option>
+          <option value="s3-admin">Semester 3 Admin &amp; Rotas</option>
+        </select>
+
+        <button type="button" id="btn-toggle-exp" class="ctrl-btn active" onclick="toggleExperiments()" title="Show or hide live browser-only experiment toggles">
+          <span>Experiments</span>
+        </button>
+
+        <a id="btn-open-direct" class="ctrl-link" href="https://powerforcemotiondrive-pixel.github.io/GSEA_global/" target="_blank" rel="noopener noreferrer" title="Open active hub directly in a new tab">
+          <span>Direct &nearr;</span>
+        </a>
+      </div>
+    </header>
+
+    <section id="experiment-bar" class="experiment-bar" aria-label="Browser-Only Preview Experiments">
+      <div class="exp-group">
+        <label class="exp-check" title="Route clicks inside the preview iframe to stay inside this sandbox">
+          <input type="checkbox" id="chk-intercept" checked onchange="reapplyLivePreview()">
+          <span>Intercept Hub Links in Sandbox</span>
+        </label>
+
+        <label class="exp-check" title="Temporarily preview a clickable BACK TO GLOBAL HUB popover on each hub top-left icon in browser memory only">
+          <input type="checkbox" id="chk-icon-hover" checked onchange="reapplyLivePreview()">
+          <span>Preview Top-Left Icon &ldquo;&larr; BACK TO GLOBAL HUB&rdquo;</span>
+        </label>
+
+        <label class="exp-check" title="Temporarily preview a subtle Global Hub pill inside the navigation ribbon">
+          <input type="checkbox" id="chk-ribbon-pill" checked onchange="reapplyLivePreview()">
+          <span>Preview Ribbon Pill</span>
+        </label>
+
+        <label class="exp-field">
+          <span>Tooltip Colour:</span>
+          <select id="sel-tooltip-theme" class="ctrl-select" onchange="reapplyLivePreview()">
+            <option value="emerald">Emerald Green (#047857)</option>
+            <option value="red">Aviation Red (#dc2626)</option>
+            <option value="slate">Dark Slate (#0f172a)</option>
+          </select>
+        </label>
+
+        <label class="exp-field">
+          <span>Cohort View (Global Hub):</span>
+          <select id="sel-cohort" class="ctrl-select" onchange="onCohortChange()">
+            <option value="all">All Semesters (S1–S4)</option>
+            <option value="s1">Semester 1 Only</option>
+            <option value="s2">Semester 2 Only</option>
+            <option value="s3">Semester 3 Only</option>
+            <option value="s4">Semester 4 Only</option>
+          </select>
+        </label>
+      </div>
+
+      <span id="exp-status" class="exp-status">Waiting for hub...</span>
+    </section>
+
+    <main class="stage-wrap">
+      <div id="loading-strip" class="loading-strip visible"></div>
+      <iframe id="preview-frame" title="ENAC GSEA Hub Preview Frame"></iframe>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var HUBS = [
+        {
+          id: 'global',
+          label: 'Global Hub',
+          fullName: 'Global Student Hub',
+          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_global/',
+          accent: '#047857',
+          dot: '#34d399',
+          primaryNav: true
+        },
+        {
+          id: 's1',
+          label: 'S1',
+          fullName: 'Semester 1 (AG + AT)',
+          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_semester_1/',
+          accent: '#c2410c',
+          dot: '#fb923c',
+          primaryNav: true
+        },
+        {
+          id: 's2',
+          label: 'S2',
+          fullName: 'Semester 2 (AG + AAS)',
+          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_Semester_2/',
+          accent: '#c2410c',
+          dot: '#fb923c',
+          primaryNav: true
+        },
+        {
+          id: 's3',
+          label: 'S3 (AT)',
+          fullName: 'Semester 3 (AT)',
+          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_semester_3/',
+          accent: '#b45309',
+          dot: '#fbbf24',
+          primaryNav: true
+        },
+        {
+          id: 'lexis',
+          label: 'Aero Lexis',
+          fullName: 'Aero Lexis Vocabulary Hub',
+          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_aero_lexis/',
+          accent: '#0369a1',
+          dot: '#38bdf8',
+          primaryNav: true
+        },
+        {
+          id: 'studio',
+          label: 'Audio Studio',
+          fullName: 'Audio Lab Studio',
+          url: 'https://powerforcemotiondrive-pixel.github.io/studio/',
+          accent: '#a16207',
+          dot: '#facc15',
+          primaryNav: true
+        },
+        {
+          id: 'teachers',
+          label: 'Teachers',
+          fullName: 'Teachers Hub',
+          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_teachers/',
+          accent: '#334155',
+          dot: '#94a3b8',
+          primaryNav: true
+        },
+        {
+          id: 's1-admin',
+          label: 'S1 Admin',
+          fullName: 'Semester 1 Admin & Rotas',
+          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_semester_1/admin.html',
+          accent: '#334155',
+          dot: '#94a3b8',
+          primaryNav: false
+        },
+        {
+          id: 's2-admin',
+          label: 'S2 Admin',
+          fullName: 'Semester 2 Admin & Rotas',
+          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_Semester_2/admin.html',
+          accent: '#334155',
+          dot: '#94a3b8',
+          primaryNav: false
+        },
+        {
+          id: 's3-admin',
+          label: 'S3 Admin',
+          fullName: 'Semester 3 Admin & Rotas',
+          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_semester_3/admin.html',
+          accent: '#334155',
+          dot: '#94a3b8',
+          primaryNav: false
+        }
+      ];
+
+      var THEME_MAP = {
+        emerald: { bg: '#047857', border: '#6ee7b7', text: '#ffffff' },
+        red: { bg: '#dc2626', border: '#fca5a5', text: '#ffffff' },
+        slate: { bg: '#0f172a', border: '#94a3b8', text: '#ffffff' }
+      };
+
+      var activeHubId = 'global';
+      var frame = document.getElementById('preview-frame');
+      var loadingStrip = document.getElementById('loading-strip');
+      var expStatus = document.getElementById('exp-status');
+
+      function getHubById(id) {
+        return HUBS.find(function (h) { return h.id === id; }) || HUBS[0];
+      }
+
+      function matchHubByUrl(rawHref) {
+        if (!rawHref) return null;
+        var norm = String(rawHref).trim().toLowerCase().replace(/\/+$/, '');
+        if (norm.indexOf('/gsea_global') !== -1) return getHubById('global');
+        if (norm.indexOf('/gsea_semester_1/admin.html') !== -1) return getHubById('s1-admin');
+        if (norm.indexOf('/gsea_semester_2/admin.html') !== -1) return getHubById('s2-admin');
+        if (norm.indexOf('/gsea_semester_3/admin.html') !== -1) return getHubById('s3-admin');
+        if (norm.indexOf('/gsea_semester_1') !== -1) return getHubById('s1');
+        if (norm.indexOf('/gsea_semester_2') !== -1) return getHubById('s2');
+        if (norm.indexOf('/gsea_semester_3') !== -1) return getHubById('s3');
+        if (norm.indexOf('/gsea_aero_lexis') !== -1) return getHubById('lexis');
+        if (norm.indexOf('/studio') !== -1) return getHubById('studio');
+        if (norm.indexOf('/gsea_teachers') !== -1) return getHubById('teachers');
+        return null;
+      }
+
+      function renderSwitcher() {
+        var nav = document.getElementById('hub-switcher');
+        nav.innerHTML = '';
+        HUBS.filter(function (h) { return h.primaryNav; }).forEach(function (hub) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'hub-pill' + (hub.id === activeHubId ? ' active' : '');
+          if (hub.id === activeHubId) {
+            btn.style.backgroundColor = hub.accent;
+            btn.style.borderColor = 'rgba(255,255,255,0.28)';
+          }
+          var dot = document.createElement('span');
+          dot.className = 'hub-pill-dot';
+          dot.style.backgroundColor = hub.dot;
+          var lbl = document.createElement('span');
+          lbl.textContent = hub.label;
+          btn.appendChild(dot);
+          btn.appendChild(lbl);
+          btn.onclick = function () { loadHub(hub.id); };
+          nav.appendChild(btn);
+        });
+      }
+
+      function buildTargetUrl(hub) {
+        var url = hub.url;
+        var cohort = document.getElementById('sel-cohort').value;
+        if (hub.id === 'global' && cohort && cohort !== 'all') {
+          url += '?semester=' + encodeURIComponent(cohort);
+        }
+        return url;
+      }
+
+      window.loadHub = function (id) {
+        var hub = getHubById(id);
+        activeHubId = hub.id;
+        var targetUrl = buildTargetUrl(hub);
+
+        document.getElementById('crumb-active').textContent = hub.fullName;
+        document.getElementById('btn-back-global').disabled = hub.id === 'global';
+        document.getElementById('btn-open-direct').href = targetUrl;
+
+        var adminSel = document.getElementById('admin-jump');
+        adminSel.value = hub.primaryNav ? '' : hub.id;
+
+        if (window.location.hash !== '#hub=' + hub.id) {
+          try { history.replaceState(null, '', '#hub=' + hub.id); } catch (e) {}
+        }
+
+        renderSwitcher();
+        loadingStrip.classList.add('visible');
+        frame.src = targetUrl;
+      };
+
+      window.onAdminJump = function (sel) {
+        if (sel.value) {
+          loadHub(sel.value);
+        }
+      };
+
+      window.onCohortChange = function () {
+        if (activeHubId === 'global') {
+          loadHub('global');
+        }
+      };
+
+      window.toggleExperiments = function () {
+        var bar = document.getElementById('experiment-bar');
+        var btn = document.getElementById('btn-toggle-exp');
+        var isHidden = bar.classList.toggle('hidden');
+        btn.classList.toggle('active', !isHidden);
+      };
+
+      function injectPreviewFeatures() {
+        var doc;
+        try {
+          doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+          if (!doc || !doc.head || !doc.body) throw new Error('Document unavailable');
+          void doc.location.href;
+        } catch (err) {
+          expStatus.textContent = 'Frame-Only Mode (Same-Origin Injection Needs GitHub Pages)';
+          expStatus.className = 'exp-status warn';
+          return;
+        }
+
+        expStatus.textContent = 'Same-Origin Live Preview Active (Zero Live Files Edited)';
+        expStatus.className = 'exp-status';
+
+        var wantIntercept = document.getElementById('chk-intercept').checked;
+        var wantIconHover = document.getElementById('chk-icon-hover').checked;
+        var wantRibbonPill = document.getElementById('chk-ribbon-pill').checked;
+        var themeKey = document.getElementById('sel-tooltip-theme').value;
+        var theme = THEME_MAP[themeKey] || THEME_MAP.emerald;
+
+        // 1. Intercept hub links inside the iframe so navigation stays inside the sandbox
+        if (!doc.documentElement.dataset.gseaSandboxListener) {
+          doc.documentElement.dataset.gseaSandboxListener = '1';
+          doc.addEventListener('click', function (ev) {
+            if (!document.getElementById('chk-intercept').checked) return;
+            var link = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+            if (!link) return;
+            var matched = matchHubByUrl(link.getAttribute('href') || link.href);
+            if (matched) {
+              ev.preventDefault();
+              ev.stopPropagation();
+              window.loadHub(matched.id);
+            }
+          }, true);
+        }
+
+        // Remove previous injected artifacts so toggles update cleanly
+        var prevStyle = doc.getElementById('gsea-preview-style');
+        if (prevStyle) prevStyle.remove();
+        var prevPill = doc.getElementById('gsea-preview-ribbon-pill');
+        if (prevPill) prevPill.remove();
+        var prevTeachersIcon = doc.getElementById('gsea-preview-teachers-icon');
+        if (prevTeachersIcon) prevTeachersIcon.remove();
+        doc.querySelectorAll('[data-gsea-preview-icon="1"]').forEach(function (el) {
+          delete el.dataset.gseaPreviewIcon;
+        });
+
+        // Stop here if viewing the Global Hub itself (no "Back to Global Hub" needed on itself)
+        if (activeHubId === 'global') {
+          return;
+        }
+
+        // 2. Inject dynamic hover popover CSS for top-left hub icon + header overflow guard
+        if (wantIconHover) {
+          var styleEl = doc.createElement('style');
+          styleEl.id = 'gsea-preview-style';
+          styleEl.textContent = [
+            '#deck-header, #portal-header, header.textured-surface { overflow: visible !important; z-index: 30 !important; }',
+            '[data-gsea-preview-icon="1"] {',
+            '  position: relative !important;',
+            '  cursor: pointer !important;',
+            '  transition: transform 0.15s ease, box-shadow 0.15s ease !important;',
+            '}',
+            '[data-gsea-preview-icon="1"]:hover {',
+            '  transform: translateY(-1px) scale(1.04) !important;',
+            '  box-shadow: 0 0 0 2px ' + theme.border + ', 0 8px 18px rgba(0,0,0,0.35) !important;',
+            '}',
+            '[data-gsea-preview-icon="1"]::after {',
+            '  content: "\\2190  BACK TO GLOBAL HUB";',
+            '  position: absolute;',
+            '  left: calc(100% + 10px);',
+            '  top: 50%;',
+            '  transform: translateY(-50%) translateX(-4px);',
+            '  background: ' + theme.bg + ';',
+            '  color: ' + theme.text + ';',
+            '  border: 1px solid ' + theme.border + ';',
+            '  border-radius: 8px;',
+            '  padding: 6px 11px;',
+            '  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;',
+            '  font-size: 11px;',
+            '  font-weight: 800;',
+            '  letter-spacing: 0.06em;',
+            '  white-space: nowrap;',
+            '  pointer-events: none;',
+            '  opacity: 0;',
+            '  z-index: 9999;',
+            '  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);',
+            '  transition: opacity 0.15s ease, transform 0.15s ease;',
+            '}',
+            '[data-gsea-preview-icon="1"]:hover::after {',
+            '  opacity: 1;',
+            '  transform: translateY(-50%) translateX(0);',
+            '}'
+          ].join('\n');
+          doc.head.appendChild(styleEl);
+
+          var iconEl = doc.getElementById('deck-icon-box')
+            || doc.querySelector('.header-icon-box')
+            || doc.querySelector('#deck-header .bg-sky-500');
+
+          if (!iconEl && activeHubId === 'teachers') {
+            var portalHeader = doc.getElementById('portal-header');
+            var titleWrap = portalHeader ? portalHeader.querySelector('.min-w-0') : null;
+            if (portalHeader && titleWrap) {
+              var teachersBtn = doc.createElement('button');
+              teachersBtn.type = 'button';
+              teachersBtn.id = 'gsea-preview-teachers-icon';
+              teachersBtn.setAttribute('aria-label', 'Back to Global Hub');
+              teachersBtn.style.cssText = 'background:' + theme.bg + ';padding:9px;border-radius:8px;border:1px solid rgba(255,255,255,0.22);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:12px;';
+              teachersBtn.innerHTML = '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>';
+              portalHeader.style.justifyContent = 'flex-start';
+              portalHeader.insertBefore(teachersBtn, titleWrap);
+              iconEl = teachersBtn;
+            }
+          }
+
+          if (iconEl) {
+            iconEl.dataset.gseaPreviewIcon = '1';
+            if (!iconEl.dataset.gseaPreviewClickBound) {
+              iconEl.dataset.gseaPreviewClickBound = '1';
+              iconEl.addEventListener('click', function (ev) {
+                if (!document.getElementById('chk-icon-hover').checked) return;
+                ev.preventDefault();
+                ev.stopPropagation();
+                window.loadHub('global');
+              });
+            }
+          }
+        }
+
+        // 3. Inject subtle "← Global Hub" pill into the ribbon (for tablet/touch users)
+        if (wantRibbonPill) {
+          var ribbon = doc.getElementById('flight-deck-ribbon') || doc.getElementById('semester-nav-bar');
+          if (ribbon) {
+            var pill = doc.createElement('button');
+            pill.type = 'button';
+            pill.id = 'gsea-preview-ribbon-pill';
+            pill.innerHTML = '&larr; Global Hub';
+            pill.style.cssText = 'display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:9999px;background:' + theme.bg + ';border:1px solid ' + theme.border + ';color:#ffffff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;font-weight:800;letter-spacing:0.04em;cursor:pointer;white-space:nowrap;flex-shrink:0;margin-left:8px;';
+            pill.onclick = function () { window.loadHub('global'); };
+            var centerBadge = ribbon.querySelector('#promo-callsign-badge, .ribbon-callsign');
+            if (centerBadge && centerBadge.parentNode) {
+              centerBadge.parentNode.insertBefore(pill, centerBadge.nextSibling);
+            } else {
+              ribbon.appendChild(pill);
+            }
+          }
+        }
+      }
+
+      window.reapplyLivePreview = function () {
+        injectPreviewFeatures();
+      };
+
+      frame.addEventListener('load', function () {
+        loadingStrip.classList.remove('visible');
+        injectPreviewFeatures();
+      });
+
+      // Boot from URL hash if present
+      var hashMatch = (window.location.hash || '').match(/hub=([a-z0-9-]+)/i);
+      loadHub(hashMatch ? hashMatch[1].toLowerCase() : 'global');
+    })();
+  </script>
+</body>
+</html>

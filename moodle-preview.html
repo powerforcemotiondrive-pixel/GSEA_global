@@ -321,6 +321,20 @@
 
     <section id="experiment-bar" class="experiment-bar" aria-label="Browser-Only Preview Experiments">
       <div class="exp-group">
+        <label class="exp-field">
+          <span>Colour Scheme:</span>
+          <select id="sel-palette" class="ctrl-select" onchange="reapplyLivePreview()">
+            <option value="option-a" selected>Option A: Soft Airy Pastels (Charcoal Teachers)</option>
+            <option value="option-b">Option B: Muted Dusty Tones (Charcoal Teachers)</option>
+            <option value="live">Current Live Colours</option>
+          </select>
+        </label>
+
+        <label class="exp-check" title="Leave Semesters 1, 2, and 3 in their original colours while previewing new colours on the rest">
+          <input type="checkbox" id="chk-keep-semesters" onchange="reapplyLivePreview()">
+          <span>Keep S1–S3 Unchanged</span>
+        </label>
+
         <label class="exp-check" title="Route clicks inside the preview iframe to stay inside this sandbox">
           <input type="checkbox" id="chk-intercept" checked onchange="reapplyLivePreview()">
           <span>Intercept Hub Links in Sandbox</span>
@@ -467,6 +481,194 @@
         slate: { bg: '#0f172a', border: '#94a3b8', text: '#ffffff' }
       };
 
+      var PALETTES = {
+        'option-a': {
+          global: {
+            headerBg: '#d8f3dc', headerBorder: '#b7e4c7', headerText: '#1b4332', subText: '#2d6a4f',
+            ribbonBg: '#ebf8ee', ribbonBorder: '#b7e4c7', ribbonText: '#1b4332',
+            iconBg: '#52b788', iconText: '#ffffff', accentBg: '#2d6a4f', accentText: '#ffffff',
+            chipBg: 'rgba(255,255,255,0.82)', chipBorder: 'rgba(27,67,50,0.22)', chipText: '#1b4332',
+            footerBg: '#ebf8ee', footerText: '#2d6a4f', isLight: true
+          },
+          lexis: {
+            headerBg: '#dbeafe', headerBorder: '#bfdbfe', headerText: '#1e3a5f', subText: '#2c5282',
+            ribbonBg: '#eff6ff', ribbonBorder: '#bfdbfe', ribbonText: '#1e3a5f',
+            iconBg: '#60a5fa', iconText: '#ffffff', accentBg: '#2563eb', accentText: '#ffffff',
+            chipBg: 'rgba(255,255,255,0.85)', chipBorder: 'rgba(30,58,95,0.2)', chipText: '#1e3a5f',
+            footerBg: '#eff6ff', footerText: '#2c5282', isLight: true
+          },
+          studio: {
+            headerBg: '#fef3c7', headerBorder: '#fde68a', headerText: '#451a03', subText: '#78350f',
+            ribbonBg: '#fffbeb', ribbonBorder: '#fde68a', ribbonText: '#451a03',
+            iconBg: '#d97706', iconText: '#ffffff', accentBg: '#92400e', accentText: '#ffffff',
+            chipBg: 'rgba(255,255,255,0.86)', chipBorder: 'rgba(69,26,3,0.2)', chipText: '#451a03',
+            footerBg: '#fffbeb', footerText: '#78350f', isLight: true
+          },
+          semester: {
+            headerBg: '#ede9fe', headerBorder: '#ddd6fe', headerText: '#2e1065', subText: '#4c1d95',
+            ribbonBg: '#f5f3ff', ribbonBorder: '#ddd6fe', ribbonText: '#2e1065',
+            iconBg: '#8b5cf6', iconText: '#ffffff', accentBg: '#5b21b6', accentText: '#ffffff',
+            chipBg: 'rgba(255,255,255,0.84)', chipBorder: 'rgba(46,16,101,0.2)', chipText: '#2e1065',
+            footerBg: '#f5f3ff', footerText: '#4c1d95', isLight: true
+          },
+          teachers: {
+            headerBg: '#334155', headerBorder: '#1e293b', headerText: '#f8fafc', subText: '#cbd5e1',
+            ribbonBg: '#1e293b', ribbonBorder: '#0f172a', ribbonText: '#e2e8f0',
+            iconBg: '#64748b', iconText: '#ffffff', accentBg: '#475569', accentText: '#ffffff',
+            chipBg: 'rgba(255,255,255,0.1)', chipBorder: 'rgba(255,255,255,0.2)', chipText: '#f8fafc',
+            footerBg: '#1e293b', footerText: '#cbd5e1', isLight: false
+          }
+        },
+        'option-b': {
+          global: {
+            headerBg: '#3d6356', headerBorder: '#2a463c', headerText: '#f8fafc', subText: '#d1fae5',
+            ribbonBg: '#2a463c', ribbonBorder: '#1f342d', ribbonText: '#ecfdf5',
+            iconBg: '#5a8f7b', iconText: '#ffffff', accentBg: '#528773', accentText: '#ffffff',
+            chipBg: 'rgba(0,0,0,0.28)', chipBorder: 'rgba(255,255,255,0.2)', chipText: '#f8fafc',
+            footerBg: '#2a463c', footerText: '#d1fae5', isLight: false
+          },
+          lexis: {
+            headerBg: '#466582', headerBorder: '#30475e', headerText: '#f8fafc', subText: '#dbeafe',
+            ribbonBg: '#30475e', ribbonBorder: '#223344', ribbonText: '#eff6ff',
+            iconBg: '#698db0', iconText: '#ffffff', accentBg: '#5b81a6', accentText: '#ffffff',
+            chipBg: 'rgba(0,0,0,0.28)', chipBorder: 'rgba(255,255,255,0.2)', chipText: '#f8fafc',
+            footerBg: '#30475e', footerText: '#dbeafe', isLight: false
+          },
+          studio: {
+            headerBg: '#7d6b47', headerBorder: '#594b31', headerText: '#fffbeb', subText: '#fef3c7',
+            ribbonBg: '#594b31', ribbonBorder: '#423724', ribbonText: '#fef9c3',
+            iconBg: '#b89f6b', iconText: '#1c1917', accentBg: '#a18652', accentText: '#ffffff',
+            chipBg: 'rgba(0,0,0,0.28)', chipBorder: 'rgba(255,255,255,0.2)', chipText: '#fffbeb',
+            footerBg: '#594b31', footerText: '#fef3c7', isLight: false
+          },
+          semester: {
+            headerBg: '#554e68', headerBorder: '#3c364a', headerText: '#f8fafc', subText: '#ede9fe',
+            ribbonBg: '#3c364a', ribbonBorder: '#2b2636', ribbonText: '#f5f3ff',
+            iconBg: '#7b7196', iconText: '#ffffff', accentBg: '#6a6085', accentText: '#ffffff',
+            chipBg: 'rgba(0,0,0,0.28)', chipBorder: 'rgba(255,255,255,0.2)', chipText: '#f8fafc',
+            footerBg: '#3c364a', footerText: '#ede9fe', isLight: false
+          },
+          teachers: {
+            headerBg: '#2d333b', headerBorder: '#1f242a', headerText: '#f8fafc', subText: '#cbd5e1',
+            ribbonBg: '#1f242a', ribbonBorder: '#161a1f', ribbonText: '#e2e8f0',
+            iconBg: '#525c68', iconText: '#ffffff', accentBg: '#444c56', accentText: '#ffffff',
+            chipBg: 'rgba(255,255,255,0.08)', chipBorder: 'rgba(255,255,255,0.18)', chipText: '#f8fafc',
+            footerBg: '#1f242a', footerText: '#cbd5e1', isLight: false
+          }
+        }
+      };
+
+      function getPaletteSpec(paletteId, hubId) {
+        var set = PALETTES[paletteId];
+        if (!set) return null;
+        if (hubId === 'global') return set.global;
+        if (hubId === 'lexis') return set.lexis;
+        if (hubId === 'studio') return set.studio;
+        if (hubId === 'teachers') return set.teachers;
+        if (hubId === 's1' || hubId === 's2' || hubId === 's3' || hubId === 's1-admin' || hubId === 's2-admin' || hubId === 's3-admin') {
+          if (document.getElementById('chk-keep-semesters').checked) return null;
+          return set.semester;
+        }
+        return null;
+      }
+
+      function buildPaletteCss(p) {
+        var gridInk = p.isLight ? 'rgba(15, 23, 42, 0.045)' : 'rgba(255, 255, 255, 0.05)';
+        var bgTexture = 'linear-gradient(to right, ' + gridInk + ' 1px, transparent 1px), linear-gradient(to bottom, ' + gridInk + ' 1px, transparent 1px)';
+        return [
+          '#deck-header, #portal-header, header.textured-surface, .textured-header, .textured-surface {',
+          '  background-color: ' + p.headerBg + ' !important;',
+          '  background-image: ' + bgTexture + ' !important;',
+          '  background-size: 16px 16px !important;',
+          '  border-color: ' + p.headerBorder + ' !important;',
+          '  color: ' + p.headerText + ' !important;',
+          '  box-shadow: none !important;',
+          '}',
+          '#deck-header h1, #portal-header h1, header.textured-surface .brand, #deck-main-title, #header-main-title {',
+          '  color: ' + p.headerText + ' !important;',
+          '}',
+          '#deck-subtitle, #portal-header span, header.textured-surface .deck-subtitle {',
+          '  color: ' + p.subText + ' !important;',
+          '}',
+          '#deck-icon-box, .header-icon-box, #deck-header .bg-sky-500, #deck-header .bg-emerald-600 {',
+          '  background: ' + p.iconBg + ' !important;',
+          '  background-color: ' + p.iconBg + ' !important;',
+          '  color: ' + p.iconText + ' !important;',
+          '}',
+          '#deck-icon-box svg, .header-icon-box svg, #deck-header .bg-sky-500 svg, #deck-header .bg-emerald-600 svg {',
+          '  color: ' + p.iconText + ' !important;',
+          '}',
+          '#deck-header .beta-pill {',
+          '  background: ' + p.accentBg + ' !important;',
+          '  color: ' + p.accentText + ' !important;',
+          '}',
+          '#prev-btn, #counter-badge, #deck-portfolio-btn, #header-mastery-pill, #cohort-status-pill, .deck-nav-btn:not(.primary), .deck-counter, .deck-progress-pill, #deck-header button[onclick*="openCardDrawer"] {',
+          '  background: ' + p.chipBg + ' !important;',
+          '  background-color: ' + p.chipBg + ' !important;',
+          '  border-color: ' + p.chipBorder + ' !important;',
+          '  color: ' + p.chipText + ' !important;',
+          '}',
+          '#next-btn, #next-card-btn, .deck-nav-btn.primary {',
+          '  background: ' + p.accentBg + ' !important;',
+          '  background-color: ' + p.accentBg + ' !important;',
+          '  border-color: ' + p.accentBg + ' !important;',
+          '  color: ' + p.accentText + ' !important;',
+          '}',
+          '#flight-deck-ribbon, #semester-nav-bar, .flight-deck-ribbon {',
+          '  background: ' + p.ribbonBg + ' !important;',
+          '  background-color: ' + p.ribbonBg + ' !important;',
+          '  border-color: ' + p.ribbonBorder + ' !important;',
+          '  color: ' + p.ribbonText + ' !important;',
+          '}',
+          '#flight-deck-ribbon span, #flight-deck-ribbon .ribbon-label, #flight-deck-ribbon .ribbon-meta {',
+          '  color: ' + p.ribbonText + ' !important;',
+          '}',
+          '#flight-deck-ribbon a.ribbon-callsign, #flight-deck-ribbon #promo-callsign-badge, #flight-deck-ribbon a[href*="e-campus"] {',
+          '  background: ' + p.chipBg + ' !important;',
+          '  border-color: ' + p.chipBorder + ' !important;',
+          '  color: ' + p.chipText + ' !important;',
+          '}',
+          '#flight-deck-ribbon a[href*="e-campus"] span, #flight-deck-ribbon #promo-badge-text {',
+          '  color: ' + p.chipText + ' !important;',
+          '}',
+          '#flight-deck-ribbon [role="tablist"], #semester-selector-group, .flight-deck-ribbon nav {',
+          '  background: ' + p.chipBg + ' !important;',
+          '  border-color: ' + p.chipBorder + ' !important;',
+          '}',
+          '#flight-deck-ribbon [role="tablist"] button, #flight-deck-ribbon nav button {',
+          '  color: ' + p.ribbonText + ' !important;',
+          '}',
+          '#flight-deck-ribbon [role="tablist"] button[aria-selected="true"], #flight-deck-ribbon nav button.active, #flight-deck-ribbon .bg-emerald-600, #flight-deck-ribbon .bg-sky-500, #flight-deck-ribbon .bg-sky-600 {',
+          '  background: ' + p.accentBg + ' !important;',
+          '  background-color: ' + p.accentBg + ' !important;',
+          '  color: ' + p.accentText + ' !important;',
+          '}',
+          '#flight-deck-ribbon [role="tablist"] button[aria-selected="true"] *, #flight-deck-ribbon nav button.active * {',
+          '  color: ' + p.accentText + ' !important;',
+          '}',
+          '#global-lex-search, #global-quick-search {',
+          '  background: ' + p.chipBg + ' !important;',
+          '  border-color: ' + p.chipBorder + ' !important;',
+          '  color: ' + p.chipText + ' !important;',
+          '}',
+          '.menu-card-item.active, .flight-strip.active {',
+          '  background: ' + p.accentBg + ' !important;',
+          '  border-color: ' + p.accentBg + ' !important;',
+          '  color: ' + p.accentText + ' !important;',
+          '}',
+          '.menu-card-item.active *, .flight-strip.active * {',
+          '  color: ' + p.accentText + ' !important;',
+          '}',
+          'footer, .deck-canvas-footer {',
+          '  background: ' + p.footerBg + ' !important;',
+          '  background-color: ' + p.footerBg + ' !important;',
+          '  border-color: ' + p.ribbonBorder + ' !important;',
+          '  color: ' + p.footerText + ' !important;',
+          '}',
+          'footer a { color: ' + (p.isLight ? p.accentBg : '#a7f3d0') + ' !important; }'
+        ].join('\n');
+      }
+
       var activeHubId = 'global';
       var frame = document.getElementById('preview-frame');
       var loadingStrip = document.getElementById('loading-strip');
@@ -602,6 +804,8 @@
         }
 
         // Remove previous injected artifacts so toggles update cleanly
+        var prevPaletteStyle = doc.getElementById('gsea-preview-palette-style');
+        if (prevPaletteStyle) prevPaletteStyle.remove();
         var prevStyle = doc.getElementById('gsea-preview-style');
         if (prevStyle) prevStyle.remove();
         var prevPill = doc.getElementById('gsea-preview-ribbon-pill');
@@ -611,6 +815,16 @@
         doc.querySelectorAll('[data-gsea-preview-icon="1"]').forEach(function (el) {
           delete el.dataset.gseaPreviewIcon;
         });
+
+        // 1b. Inject live palette preset (Option A / Option B) purely in-browser
+        var paletteId = document.getElementById('sel-palette').value;
+        var paletteSpec = getPaletteSpec(paletteId, activeHubId);
+        if (paletteSpec) {
+          var palStyle = doc.createElement('style');
+          palStyle.id = 'gsea-preview-palette-style';
+          palStyle.textContent = buildPaletteCss(paletteSpec);
+          doc.head.appendChild(palStyle);
+        }
 
         // Stop here if viewing the Global Hub itself (no "Back to Global Hub" needed on itself)
         if (activeHubId === 'global') {

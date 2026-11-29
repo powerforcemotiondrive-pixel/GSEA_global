@@ -322,11 +322,22 @@
     <section id="experiment-bar" class="experiment-bar" aria-label="Browser-Only Preview Experiments">
       <div class="exp-group">
         <label class="exp-field">
-          <span>Colour Scheme:</span>
+          <span>Listening Hub Colour Lab:</span>
+          <select id="sel-studio-theme" class="ctrl-select" onchange="onStudioThemeChange()">
+            <option value="indigo" selected>1. Deep Indigo / Soundwave (#312e81)</option>
+            <option value="teal">2. ATC Radar Teal (#115e59)</option>
+            <option value="plum">3. Muted Studio Plum (#4a2545)</option>
+            <option value="graphite">4. Warm Graphite + Terracotta (#292524)</option>
+            <option value="inherit">Use Current Live / Global Palette</option>
+          </select>
+        </label>
+
+        <label class="exp-field">
+          <span>All-Hub Palette:</span>
           <select id="sel-palette" class="ctrl-select" onchange="reapplyLivePreview()">
-            <option value="option-a" selected>Option A: Soft Airy Pastels (Charcoal Teachers)</option>
+            <option value="live" selected>Current Live Colours</option>
+            <option value="option-a">Option A: Soft Airy Pastels (Charcoal Teachers)</option>
             <option value="option-b">Option B: Muted Dusty Tones (Charcoal Teachers)</option>
-            <option value="live">Current Live Colours</option>
           </select>
         </label>
 
@@ -558,7 +569,52 @@
         }
       };
 
+      var STUDIO_LAB_THEMES = {
+        indigo: {
+          headerBg: '#312e81', headerBorder: '#1e1b4b', headerText: '#f8fafc', subText: '#c7d2fe',
+          ribbonBg: '#1e1b4b', ribbonBorder: '#151238', ribbonText: '#e0e7ff',
+          iconBg: '#6366f1', iconText: '#ffffff', accentBg: '#4f46e5', accentText: '#ffffff',
+          chipBg: 'rgba(15,13,45,0.55)', chipBorder: 'rgba(199,210,254,0.28)', chipText: '#e0e7ff',
+          footerBg: '#1e1b4b', footerText: '#c7d2fe',
+          badgeBg: '#eef2ff', badgeBorder: '#c7d2fe', badgeText: '#312e81', dotColor: '#818cf8',
+          isLight: false
+        },
+        teal: {
+          headerBg: '#115e59', headerBorder: '#0c3c3a', headerText: '#f8fafc', subText: '#99f6e4',
+          ribbonBg: '#0c3c3a', ribbonBorder: '#082928', ribbonText: '#ccfbf1',
+          iconBg: '#14b8a6', iconText: '#042f2e', accentBg: '#0d9488', accentText: '#ffffff',
+          chipBg: 'rgba(4,47,46,0.55)', chipBorder: 'rgba(153,246,228,0.28)', chipText: '#ccfbf1',
+          footerBg: '#0c3c3a', footerText: '#99f6e4',
+          badgeBg: '#f0fdfa', badgeBorder: '#99f6e4', badgeText: '#115e59', dotColor: '#2dd4bf',
+          isLight: false
+        },
+        plum: {
+          headerBg: '#4a2545', headerBorder: '#30172d', headerText: '#faf5ff', subText: '#f5d0fe',
+          ribbonBg: '#30172d', ribbonBorder: '#210f1f', ribbonText: '#fae8ff',
+          iconBg: '#a855f7', iconText: '#ffffff', accentBg: '#9333ea', accentText: '#ffffff',
+          chipBg: 'rgba(33,15,31,0.58)', chipBorder: 'rgba(245,208,254,0.28)', chipText: '#fae8ff',
+          footerBg: '#30172d', footerText: '#f5d0fe',
+          badgeBg: '#faf5ff', badgeBorder: '#e9d5ff', badgeText: '#581c87', dotColor: '#c084fc',
+          isLight: false
+        },
+        graphite: {
+          headerBg: '#292524', headerBorder: '#1c1917', headerText: '#fafaf9', subText: '#d6d3d1',
+          ribbonBg: '#1c1917', ribbonBorder: '#0c0a09', ribbonText: '#e7e5e4',
+          iconBg: '#c26d53', iconText: '#ffffff', accentBg: '#c26d53', accentText: '#ffffff',
+          chipBg: 'rgba(12,10,9,0.55)', chipBorder: 'rgba(214,211,209,0.22)', chipText: '#e7e5e4',
+          footerBg: '#1c1917', footerText: '#d6d3d1',
+          badgeBg: '#fef2ee', badgeBorder: '#f0c4b6', badgeText: '#7c2d12', dotColor: '#d98a70',
+          isLight: false
+        }
+      };
+
       function getPaletteSpec(paletteId, hubId) {
+        if (hubId === 'studio') {
+          var studioChoice = document.getElementById('sel-studio-theme').value;
+          if (studioChoice && studioChoice !== 'inherit' && STUDIO_LAB_THEMES[studioChoice]) {
+            return STUDIO_LAB_THEMES[studioChoice];
+          }
+        }
         var set = PALETTES[paletteId];
         if (!set) return null;
         if (hubId === 'global') return set.global;
@@ -595,8 +651,20 @@
           '  background-color: ' + p.iconBg + ' !important;',
           '  color: ' + p.iconText + ' !important;',
           '}',
-          '#deck-icon-box svg, .header-icon-box svg, #deck-header .bg-sky-500 svg, #deck-header .bg-emerald-600 svg {',
+          '#deck-icon-box svg, .header-icon-box svg, #deck-header .bg-sky-500 svg, #deck-header .bg-emerald-600 svg, .brand-icon {',
           '  color: ' + p.iconText + ' !important;',
+          '}',
+          '.callsign-dot {',
+          '  background: ' + (p.dotColor || p.iconBg) + ' !important;',
+          '}',
+          '.guide-tag {',
+          '  background: ' + (p.badgeBg || p.chipBg) + ' !important;',
+          '  border-color: ' + (p.badgeBorder || p.chipBorder) + ' !important;',
+          '  color: ' + (p.badgeText || p.headerText) + ' !important;',
+          '}',
+          '.guide-step-badge {',
+          '  background: ' + p.accentBg + ' !important;',
+          '  color: ' + p.accentText + ' !important;',
           '}',
           '#deck-header .beta-pill {',
           '  background: ' + p.accentBg + ' !important;',
@@ -663,6 +731,9 @@
           '  background: ' + p.footerBg + ' !important;',
           '  background-color: ' + p.footerBg + ' !important;',
           '  border-color: ' + p.ribbonBorder + ' !important;',
+          '  color: ' + p.footerText + ' !important;',
+          '}',
+          '.deck-footer-right {',
           '  color: ' + p.footerText + ' !important;',
           '}',
           'footer a { color: ' + (p.isLight ? p.accentBg : '#a7f3d0') + ' !important; }'
@@ -756,6 +827,14 @@
       window.onCohortChange = function () {
         if (activeHubId === 'global') {
           loadHub('global');
+        }
+      };
+
+      window.onStudioThemeChange = function () {
+        if (activeHubId !== 'studio') {
+          loadHub('studio');
+        } else {
+          reapplyLivePreview();
         }
       };
 

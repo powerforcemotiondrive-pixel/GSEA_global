@@ -1,0 +1,13 @@
+# Build & Dependency Artifacts
+node_modules/
+dist/
+*.zip
+*.iso
+*.dmg
+.DS_Store
+*.log
+
+# Private Student Mapping & Weekly CSV Inputs
+data/*.csv
+*.private.*
+students.private.json

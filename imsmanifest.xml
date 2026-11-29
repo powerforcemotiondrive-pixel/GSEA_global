@@ -1,0 +1,36 @@
+<?xml version="1.0" standalone="no" ?>
+<manifest identifier="ENAC_GSEA_GLOBAL_HUB_SCORM12" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                      http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="ORG_ENAC_GLOBAL">
+    <organization identifier="ORG_ENAC_GLOBAL">
+      <title>ENAC GSEA Global Student Hub — Semesters 1–4</title>
+      <item identifier="ITEM_GLOBAL_1" identifierref="RES_GLOBAL_1" isvisible="true">
+        <title>ENAC GSEA Global Student Hub (Cockpit Deck)</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES_GLOBAL_1" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html" />
+      <file href="output.css" />
+      <file href="data/hub-links.js" />
+      <file href="COPYRIGHT.md" />
+      <file href="CHECKSUMS.sha256" />
+      <file href="images/hub_home.jpg" />
+      <file href="images/hub_semesters.jpg" />
+      <file href="images/hub_forums.jpg" />
+      <file href="images/hub_selfstudy.jpg" />
+      <file href="images/hub_news.jpg" />
+      <file href="images/hub_culture.jpg" />
+      <file href="images/hub_immersion.jpg" />
+    </resource>
+  </resources>
+</manifest>

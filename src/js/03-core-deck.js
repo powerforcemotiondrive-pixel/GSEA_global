@@ -134,6 +134,11 @@
       statusEl.textContent = activeSem === 'all' ? 'Filter: All Semesters' : 'Cohort Filter: ' + activeSem.toUpperCase();
     }
 
+    var footerStatusEl = document.getElementById('footer-status');
+    if (footerStatusEl) {
+      footerStatusEl.textContent = 'Active: ' + activeCard.shortTitle;
+    }
+
     var prevBtn = document.getElementById('prev-btn');
     if (prevBtn) prevBtn.disabled = selectedIdx === 0;
     var nextBtn = document.getElementById('next-btn');

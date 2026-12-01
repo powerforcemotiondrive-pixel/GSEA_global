@@ -176,7 +176,7 @@ window.GSEA_GLOBAL_DATA = {
       tag: '270 AUDIO DRILLS',
       title: 'Self-Study Listening (GSEA Audio Lab)',
       desc: 'Real ATC recordings, ICAO ground operations gap-fills, and 100 cockpit pilot calls with 0.85x speed control.',
-      url: 'https://powerforcemotiondrive-pixel.github.io/studio/',
+      url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_studio/',
       btnLabel: 'Launch Audio Lab (Studio)'
     },
     {
@@ -239,7 +239,7 @@ window.GSEA_GLOBAL_DATA = {
       },
       {
         label: 'Launch Self-Study Listening Lab',
-        url: 'https://powerforcemotiondrive-pixel.github.io/studio/',
+        url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_studio/',
         primary: false
       },
       {

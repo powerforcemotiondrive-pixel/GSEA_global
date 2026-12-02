@@ -1,0 +1,258 @@
+================================================================================
+ENAC GSEA ENGLISH ECOSYSTEM — FULL PROJECT ARCHITECTURE & TECHNICAL BRIEF
+================================================================================
+Author: Phil PARRIS
+Institution: ENAC (École Nationale de l'Aviation Civile) — GSEA English Programme
+Purpose: Comprehensive structural, conceptual, and technical specification for
+         external AI strengths-and-weaknesses analysis.
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE CONCEPT & PEDAGOGICAL MISSION
+--------------------------------------------------------------------------------
+The ENAC GSEA English Ecosystem is an offline-first, multi-semester digital
+learning and course-management platform for GSEA (Gestion de la Sécurité et
+Exploitation Aéronautique) students and the Teaching Team.
+
+Core Concept:
+- Deliver a complete, self-contained English learning suite across 3 semesters
+  plus specialized self-study, listening, vocabulary, adaptation, attendance,
+  and aviation-intelligence tools.
+- Eliminate external runtime dependencies (no CDNs, no external fonts, no
+  external icon libraries) so every package works identically across three
+  distribution targets:
+  1. ENAC Moodle / eCampus (SCORM 1.2 .zip packages)
+  2. GitHub Pages (live static web portals)
+  3. Write-protected offline disk images (Universal Hybrid .iso for Windows/Mac
+     and Native Mac .dmg)
+
+Pedagogical & Design Principles:
+- B2 Plain-English Communicative Focus: Lessons are practical, spoken-English
+  activities designed to build fluency and confidence—never linguistics
+  lectures or academic theory.
+- Zero Pedagogical/Academic Jargon: Student and teacher materials avoid meta-
+  labels (e.g., no "scaffolding", "discourse markers", "syntactic complexity")
+  and instead use direct terms ("Useful phrases", "Connecting words", "Example
+  story").
+- Standard Lesson Flow: Objective -> Warm-up -> Core Spoken Task -> Useful
+  Phrases -> Debrief.
+- Visual Restraint: Clean neutral base (white/slate/charcoal) + 1 primary
+  accent colour per hub, minimal functional UI icons only (no decorative emoji
+  or rainbow badge clutter), and high-resolution .jpg photography assets.
+
+--------------------------------------------------------------------------------
+2. COMPLETE 11-FOLDER ECOSYSTEM MAP
+--------------------------------------------------------------------------------
+All 11 active folders live side-by-side under /Users/philparris/Documents/:
+
+1) GSEA_Global
+   - Role: Master student portal and cross-hub launcher linking all semesters,
+     forums, self-study hubs, and immersion resources.
+   - GitHub Remote: https://github.com/powerforcemotiondrive-pixel/GSEA_global.git
+   - Stack: Modular src/ (src/template.html + src/js/01..05) compiled into
+     index.html, Tailwind CSS v4 (output.css), Node.js validation & packaging.
+   - Key Files: data/hub-links.js, moodle-preview.html (sandbox preview excluded
+     from imsmanifest.xml), imsmanifest.xml, CHECKSUMS.sha256, COPYRIGHT.md.
+   - Outputs: SCORM 1.2 (.zip), Offline Hybrid (.iso), Mac (.dmg).
+
+2) GSEA_semester_1
+   - Role: Semester 1 Student Hub — General English (AG / LV101E) + Technical
+     English (AT / LV121E).
+   - GitHub Remote: https://github.com/powerforcemotiondrive-pixel/GSEA_semester_1.git
+   - Stack: Modular src/ (src/template.html + src/js/01-scorm-engine.js through
+     12-footer-init.js) compiled into index.html, Tailwind CSS v4, Node.js.
+   - Key Files: admin.html (standalone Course Administration portal),
+     portfolio.html, immersion.html, GoogleAppsScript_Backend.js,
+     PROMO_SETUP.private.md (git-ignored), students.private.example.json,
+     ENAC.code-workspace, imsmanifest.xml, CHECKSUMS.sha256.
+   - Outputs: Anonymized SCORM.zip, Moodle PII-injected SCORM_MOODLE.zip, .iso,
+     .dmg.
+
+3) GSEA_semester_2
+   - Role: Semester 2 Student Hub — General English (AG / LV102E) + Aeronautical
+     English (AAS / LV122E).
+   - GitHub Remote: https://github.com/powerforcemotiondrive-pixel/GSEA_Semester_2.git
+   - Stack: Same modular src/ -> index.html + Tailwind CSS v4 + Node.js pipeline
+     as GSEA_semester_1.
+   - Key Files: admin.html, portfolio.html, immersion.html, presentation.html,
+     GoogleAppsScript_Backend.js, PROMO_SETUP.private.md, imsmanifest.xml.
+   - Outputs: Anonymized SCORM.zip, SCORM_MOODLE.zip, .iso, .dmg.
+
+4) GSEA_semester_3
+   - Role: Semester 3 Student Hub — Technical English / AT (LV125E) only
+     (AG disabled; strictly uses "Technical English" / "AT", never
+     "Aeronautical English").
+   - GitHub Remote: https://github.com/powerforcemotiondrive-pixel/GSEA_semester_3.git
+   - Stack: Same modular src/ -> index.html + Tailwind CSS v4 + Node.js pipeline.
+   - Key Files: admin.html, portfolio.html, immersion.html, presentation.html,
+     lesson updates/, GoogleAppsScript_Backend.js, PROMO_SETUP.private.md.
+   - Outputs: Anonymized SCORM.zip, SCORM_MOODLE.zip, .iso, .dmg.
+
+5) GSEA_teachers
+   - Role: Multi-Semester Teachers Hub & Grading Portal for the Teaching Team.
+     Aggregates student portfolio reflections across S1/S2/S3 and provides
+     weekly curated media updates (BBC aviation/general articles + IMDb films).
+   - GitHub Remote: https://github.com/powerforcemotiondrive-pixel/GSEA_teachers.git
+   - Stack: Modular src/ -> index.html + Tailwind CSS v4 + Node.js pipeline.
+   - Key Files: ARCHITECTURE.md, scripts/update-portfolio.js (portfolio:s1/s2/s3),
+     scripts/update-media.js, students.private.json (git-ignored), CHECKSUMS.sha256.
+   - Outputs: SCORM.zip, .iso, .dmg.
+
+6) GSEA_aero_lexis
+   - Role: Operational Technical English Vocabulary Hub — 306 terms across 9
+     aviation domains, 5 engineering schematics/blueprints, collocations, and
+     timed exams.
+   - GitHub Remote: https://github.com/powerforcemotiondrive-pixel/GSEA_aero_lexis.git
+   - Stack: Modular src/ -> index.html + Tailwind CSS v4 + Node.js validation &
+     packaging.
+   - Key Files: data/, assets/, images/, scripts/validate-syntax.js, imsmanifest.xml.
+   - Outputs: SCORM.zip, .iso, .dmg.
+
+7) GSEA_studio
+   - Role: ATC Listening Comprehension & Audio Lab Studio — 270+ audio drills,
+     ICAO ground operations gap-fills, 100 cockpit pilot calls, 0.85x speed
+     playback control.
+   - GitHub Remote: https://github.com/powerforcemotiondrive-pixel/GSEA_studio.git
+   - Stack: Lightweight static HTML/JS (index.html) + Node.js audio & packaging
+     scripts (scripts/ingest.js, scripts/optimize-audio.js, scripts/validate.js).
+   - Key Files: index.html, audio/, assets/, imsmanifest.xml.
+   - Outputs: SCORM.zip, .iso, .dmg.
+
+8) GSEA_adaptation
+   - Role: Adaptation / bridge courseware and vocabulary slide deck.
+   - GitHub Remote: https://github.com/powerforcemotiondrive-pixel/GSEA_adaptation.git
+   - Stack: Modular src/ -> index.html + Tailwind CSS v4 + Node.js packaging.
+   - Key Files: index.html, vocabulary-slides.html, vocab/, images/, imsmanifest.xml.
+   - Outputs: SCORM.zip, .iso (via package-scorm.js & package-iso.js).
+
+9) GSEA_attendance
+   - Role: Course attendance tracking tool for Moodle and web.
+   - GitHub Remote: https://github.com/powerforcemotiondrive-pixel/gsea-attendance.git
+   - Stack: Tailwind CSS v4 + Safari compatibility post-processor
+     (scripts/safari-compat.js) + zip packaging.
+   - Key Files: index.html, ie.html, backend/, data/, gform-config.json,
+     imsmanifest.xml.
+   - Outputs: gsea-attendance-moodle.zip (via npm run package:moodle).
+
+10) GSEA_flightwire
+    - Role: FlightWire Aviation Intelligence Hub (static GitHub Pages & Moodle
+      edition).
+    - GitHub Remote: https://github.com/powerforcemotiondrive-pixel/GSEA_flightwire.git
+    - Stack (Divergent Modern Stack): TypeScript + Vite + PWA + tsx
+      (server.ts, vite.config.ts, tsconfig.json, manifest.webmanifest, sw.js).
+    - Key Files: index.html, app.html, src/, data/, public/, scripts/.
+    - Outputs: Vite static bundle (dist/), flightwire-platform.zip.
+
+11) GSEA_audio
+    - Role: Local master raw audio asset archive (LiveATC recordings, cockpit
+      and tower .mp3 clips) feeding GSEA_studio.
+    - GitHub Remote: None (not a Git repository; raw binary media store).
+
+--------------------------------------------------------------------------------
+3. CORE TECHNICAL ARCHITECTURE & ENGINEERING PATTERNS
+--------------------------------------------------------------------------------
+A. Custom Build & Compilation Pipeline (Main Hubs)
+   - Rather than a runtime SPA bundler (Webpack/Vite), 7 of the hubs use a
+     custom Node.js build script (scripts/build-html.js) that concatenates
+     src/template.html and numbered src/js/*.js modules into a single compiled
+     index.html, alongside Tailwind CSS v4 CLI (@tailwindcss/cli --minify ->
+     output.css).
+   - Pre-package validation (scripts/validate-syntax.js) parses compiled script
+     tags for AST/syntax validity and verifies that every file listed in
+     imsmanifest.xml exists on disk.
+
+B. Strict Offline SCORM 1.2 Self-Containment & Dual Packaging
+   - All hubs run 100% offline inside Moodle/eCampus iframes or local mounted
+     ISOs/DMGs using a local SCORM 1.2 runtime wrapper (01-scorm-engine.js).
+   - Privacy Split: Git repositories and AI chat conversations strictly use
+     anonymous student IDs (GRPA001-GRPB009). Real student names live only in
+     local git-ignored students.private.json files.
+   - Two packaging modes in semester hubs:
+     1. npm run package -> outputs anonymized SCORM.zip + .iso + .dmg.
+     2. npm run package:moodle -> injects real names from students.private.json
+        strictly into dist/GSEA_Semester_X_SCORM_MOODLE.zip without modifying
+        working-tree source files.
+
+C. Dual Course Administration Synchronization
+   - Course rosters, weekly calendars, room allocations, and Formative
+     Evaluation rotas exist in two places:
+     1. In-deck slide-over drawer (src/js/11-admin-hub.js -> index.html)
+     2. Standalone admin.html
+   - Both are synchronized from PROMO_SETUP.private.md via scripts/update-promo.js,
+     which also enforces 1:1 session title parity between calendar schedules and
+     lesson deck cards.
+
+D. Lightweight External Integrations (Optional/Online Features)
+   - GoogleAppsScript_Backend.js: Handles student portfolio submissions and
+     data collection for semester hubs.
+   - gform-config.json: Powers attendance submission in GSEA_attendance.
+
+E. Invisible Authorship & Cryptographic Integrity
+   - Copyright (Phil PARRIS, French IP Law Articles L.111-1 & L.121-1 CPI) is
+     embedded invisibly via <meta> tags, HTML comments, frozen JS tokens,
+     COPYRIGHT.md, SHA-256 manifests (CHECKSUMS.sha256), and an INPI e-Soleau
+     source archiver (package:esoleau).
+
+F. Stack Divergence Across Ecosystem
+   - Group 1 (Modular Vanilla + Node Build + Tailwind v4): GSEA_Global,
+     GSEA_semester_1/2/3, GSEA_teachers, GSEA_aero_lexis, GSEA_adaptation.
+   - Group 2 (Lightweight Vanilla HTML/JS + Node Scripts): GSEA_studio,
+     GSEA_attendance.
+   - Group 3 (TypeScript + Vite + PWA): GSEA_flightwire.
+   - Group 4 (Binary Asset Store): GSEA_audio.
+
+--------------------------------------------------------------------------------
+4. OPERATIONS, GOVERNANCE & AI-ASSISTED MAINTENANCE
+--------------------------------------------------------------------------------
+- Global Rules (~/.gemini/config/rules/):
+  Split into 4 focused files (~1.3-2.2 KB each, avoiding the 24 KB per-file
+  context truncation limit) that apply across all 11 folders:
+  - 01-core-workflow.md (PX approval gate, concise replies, zero PII, no
+    "faculty", atomic commit+push, sandbox-first testing, backup* triggers)
+  - 02-design-formatting.md (minimal icons, neutral + 1 accent colour, clean
+    layout, protected .jpg photography)
+  - 03-pedagogy-lessons.md (plain B2 English, zero jargon, 5-step lesson flow,
+    title parity, track invariants)
+  - 04-architecture-index.md (src/ vs lightweight index.html, offline SCORM
+    1.2, dual admin sync, mandatory package rebuilds, invisible copyright)
+- Per-Project AGENTS.md: Retains hub-specific operational runbooks and triggers
+  (Promo Admin, Semester X Update, Dual Portfolio Update, Media Update).
+- Backup Automation: scripts/backup.js supports targeted or full-ecosystem
+  timestamped archives (backup1..3, backupt, backupg, backupl, backups,
+  backup all) excluding node_modules, .git, dist, and binary images.
+
+--------------------------------------------------------------------------------
+5. AUDIT BRIEF: KEY AREAS FOR AI STRENGTHS & WEAKNESSES ANALYSIS
+--------------------------------------------------------------------------------
+When evaluating this architecture, please assess the following trade-offs:
+
+1. Multi-Repo Independence vs. Code Duplication:
+   - 10 separate Git repositories allow independent Moodle/GitHub Pages
+     deployment, but duplicate build scripts (build-html.js, package-scorm.js,
+     package-iso.js, backup.js), SCORM 1.2 engine code, Tailwind setup, and
+     Admin Hub logic across hubs. Evaluate monorepo/shared-package vs. current
+     multi-repo governance.
+
+2. Custom HTML/JS Concatenation vs. Modern Bundler:
+   - Concatenating src/js/*.js into a monolithic index.html guarantees zero-build
+     portability on file://, ISO, DMG, and Moodle SCORM iframes, but lacks
+     module scoping, tree-shaking, and TypeScript type safety (unlike
+     GSEA_flightwire's Vite/TS stack).
+
+3. Dual-File Course Administration Sync:
+   - Maintaining both in-deck 11-admin-hub.js and standalone admin.html doubles
+     the surface area for drift unless update-promo.js is always used.
+
+4. Binary Artifacts Tracked in Repo Roots:
+   - Compiled .zip, .iso, and .dmg files sit in repo roots alongside source
+     files, inflating Git history and working directories compared to CI/CD
+     release artifacts.
+
+5. Offline Resilience & Privacy vs. Analytics Limitations:
+   - Zero-CDN + anonymized Git + local PII injection solves GDPR/Moodle
+     constraints cleanly, while reliance on Google Apps Script for portfolio
+     collection introduces a single external dependency for online features.
+
+6. Single-Maintainer Bus Factor & AI Governance:
+   - High operational velocity via AI-assisted triggers and global rules,
+     weighed against onboarding complexity for another developer or teacher.
+================================================================================

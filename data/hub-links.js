@@ -77,7 +77,7 @@ window.GSEA_GLOBAL_DATA = {
   semesters: [
     {
       id: 's1',
-      code: 'S1',
+      code: 'GSEA26A',
       title: 'Semester 1',
       tracks: 'AG (LV101E) & AT (LV121E)',
       summary: 'Module 1–3 foundations in General English communication and introductory Aeronautical / Technical English.',
@@ -88,7 +88,7 @@ window.GSEA_GLOBAL_DATA = {
     },
     {
       id: 's2',
-      code: 'S2',
+      code: 'GSEA25B',
       title: 'Semester 2',
       tracks: 'AG (LV102E) & AAS (LV122E)',
       summary: 'Continuation of General English communication alongside Aeronautical & Airside English (AAS) modules.',
@@ -99,7 +99,7 @@ window.GSEA_GLOBAL_DATA = {
     },
     {
       id: 's3',
-      code: 'S3',
+      code: 'GSEA25A',
       title: 'Semester 3',
       tracks: 'AT (LV125E — Technical English)',
       summary: 'Focused Technical English (AT) modules, live operational briefings, and practical workplace scenarios.',
@@ -110,7 +110,7 @@ window.GSEA_GLOBAL_DATA = {
     },
     {
       id: 's4',
-      code: 'S4',
+      code: 'GSEA24B',
       title: 'Semester 4',
       tracks: 'AP (Professional English)',
       summary: 'Advanced Professional English (AP) for workplace readiness, final oral evaluations, and mobility transition.',

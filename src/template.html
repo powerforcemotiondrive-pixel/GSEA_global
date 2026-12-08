@@ -39,27 +39,16 @@
 
       <!-- Flight Deck Navigation Ribbon -->
       <nav id="flight-deck-ribbon" class="bg-[#1f2937] text-white px-2 sm:px-5 py-1.5 sm:py-2 border-b border-[#111827] flex items-center justify-between gap-2 sm:gap-3 shrink-0 z-10 transition-colors duration-200 overflow-x-auto no-scrollbar">
-        <!-- Left: Box-Free Cohort Filter Tabs -->
+        <!-- Left: Quick Search -->
         <div class="flex items-center gap-2 shrink-0 min-w-fit">
-          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mobile-hide">Cohort:</span>
-          <div id="semester-filter-group" class="inline-flex items-center gap-3" role="tablist" aria-label="Filter by Semester Group"></div>
+          <input id="global-quick-search" type="search" value="" oninput="window.onGlobalSearch(this.value)" placeholder="Find link or forum..." class="w-48 sm:w-64 px-2.5 py-1 rounded-none border border-slate-600/80 bg-white/5 text-xs text-white placeholder-slate-400 focus:border-[#009FE3] focus:bg-[#111827] focus:outline-none">
         </div>
 
-        <!-- Right: Quick Search, Teachers Hub & Program Hub Button -->
+        <!-- Right: Teachers Hub -->
         <div class="flex items-center justify-end gap-2 sm:gap-2.5 shrink-0 min-w-fit">
-          <input id="global-quick-search" type="search" value="" oninput="window.onGlobalSearch(this.value)" placeholder="Find link or forum..." class="w-36 sm:w-52 px-2.5 py-1 rounded-none border border-slate-600/80 bg-white/5 text-xs text-white placeholder-slate-400 focus:border-[#009FE3] focus:bg-[#111827] focus:outline-none">
           <a href="https://powerforcemotiondrive-pixel.github.io/GSEA_teachers/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-none border border-slate-600/80 hover:border-[#009FE3] bg-white/5 hover:bg-white/10 font-mono text-[11px] font-semibold tracking-wider text-slate-200 hover:text-white transition-colors duration-200 whitespace-nowrap shrink-0 no-underline cursor-pointer" title="Open GSEA Teachers Hub">
             <span>Teachers Hub</span>
             <span aria-hidden="true">&rarr;</span>
-          </a>
-          <a id="program-hub-btn"
-             href="https://e-campus.enac.fr"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none border border-slate-600/80 hover:border-[#009FE3] bg-white/5 hover:bg-white/10 font-mono text-[11px] font-semibold tracking-wider text-slate-200 hover:text-white transition-colors duration-200 whitespace-nowrap shrink-0 no-underline cursor-pointer"
-             title="Return to Program Hub (https://e-campus.enac.fr)">
-            <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="square" stroke-linejoin="miter" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"/></svg>
-            <span>Program Hub</span>
           </a>
         </div>
       </nav>

@@ -3,31 +3,6 @@
   var selectedIdx = 0;
   var searchQuery = '';
 
-  function renderSemesterFilterBar() {
-    var groupEl = document.getElementById('semester-filter-group');
-    if (!groupEl) return;
-    var activeSem = window.GSEA_HUB_STATE.semester || 'all';
-    var locked = !!window.GSEA_HUB_STATE.locked;
-    var options = locked
-      ? [{ id: activeSem, label: activeSem.toUpperCase() + ' (Group)' }]
-      : [
-          { id: 'all', label: 'All' },
-          { id: 's1', label: 'S1' },
-          { id: 's2', label: 'S2' },
-          { id: 's3', label: 'S3' },
-          { id: 's4', label: 'S4' }
-        ];
-
-    groupEl.innerHTML = options.map(function (opt) {
-      var isAct = activeSem === opt.id;
-      var cls = isAct
-        ? 'text-white font-semibold border-b-2 border-[#009FE3]'
-        : 'text-slate-400 hover:text-white font-medium border-b-2 border-transparent';
-      var disAttr = locked ? 'disabled ' : '';
-      return '<button type="button" role="tab" aria-selected="' + (isAct ? 'true' : 'false') + '" onclick="window.setGlobalSemester(\'' + opt.id + '\')" ' + disAttr + 'class="px-1 py-1 rounded-none text-xs font-mono transition-colors cursor-pointer ' + cls + '">' + window.escHtml(opt.label) + '</button>';
-    }).join('');
-  }
-
   function renderSidebarMenu(cards) {
     var menuEl = document.getElementById('deck-menu');
     if (!menuEl) return;
@@ -136,11 +111,9 @@
 
     var footerStatusEl = document.getElementById('footer-status');
     if (footerStatusEl) {
-      var semLabel = activeSem === 'all' ? 'All Semesters' : activeSem.toUpperCase();
-      footerStatusEl.textContent = 'Active: ' + activeCard.shortTitle + ' (' + semLabel + ')';
+      footerStatusEl.textContent = 'Active: ' + activeCard.shortTitle;
     }
 
-    renderSemesterFilterBar();
     renderSidebarMenu(cards);
 
     var mainPanel = document.getElementById('deck-main-panel');

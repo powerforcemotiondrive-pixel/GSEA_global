@@ -13,11 +13,22 @@
 
   function renderCard00Guide(d, activeSem) {
     var notice = d.weeklyNotice || {};
-    var cohortNote = activeSem === 'all'
-      ? 'Select your semester (<strong>S1–S4</strong>) in the ribbon above to filter course decks and forums for your group.'
-      : 'Currently filtered for <strong>' + window.escHtml(activeSem.toUpperCase()) + '</strong>. Use the ribbon above to switch semesters anytime.';
+    var semesters = d.semesters || [];
 
-    return '<div class="space-y-3.5 flex-1 flex flex-col justify-between">' +
+    var semesterTiles = semesters.map(function (s) {
+      return '<a href="' + window.escHtml(s.materialsUrl) + '" target="_blank" rel="noopener noreferrer" class="min-h-[145px] sm:min-h-[165px] p-4 sm:p-5 rounded-none bg-[#009FE3] hover:bg-[#0284c7] active:bg-[#0369a1] text-white border border-[#0284c7] flex flex-col justify-between transition-colors no-underline">' +
+        '<div class="flex items-center justify-between gap-2">' +
+          '<span class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-100">' + window.escHtml(s.code) + '</span>' +
+          '<span class="font-mono text-sm text-white" aria-hidden="true">&rarr;</span>' +
+        '</div>' +
+        '<div>' +
+          '<div class="text-base sm:text-lg font-bold tracking-tight leading-snug text-white">Access ' + window.escHtml(s.title) + '</div>' +
+          '<div class="font-mono text-[11px] text-sky-100 mt-1">' + window.escHtml(s.tracks) + '</div>' +
+        '</div>' +
+      '</a>';
+    }).join('');
+
+    return '<div class="space-y-4 flex-1 flex flex-col justify-between">' +
       '<div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-3.5 items-stretch">' +
         '<div class="md:col-span-8 bg-slate-50/60 border border-slate-200 rounded-none px-3 py-4 sm:p-5 flex flex-col justify-between space-y-3">' +
           '<div class="space-y-2">' +
@@ -26,7 +37,7 @@
               '<span class="font-mono text-[10.5px] font-semibold text-[#0284c7]">ENAC e-Campus Linked</span>' +
             '</div>' +
             '<h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 leading-snug">Everything You Need for GSEA English in One Place</h2>' +
-            '<p class="text-xs text-slate-700 leading-relaxed">Access your semester course materials and administration, join your track forum, train independently in all 5 self-study hubs, and explore global news, cinema, and English immersion. ' + cohortNote + '</p>' +
+            '<p class="text-xs text-slate-700 leading-relaxed">Access your semester course materials and administration, join your track forum, train independently in all 5 self-study hubs, and explore global news, cinema, and English immersion. Choose your semester below to open your course hub directly.</p>' +
           '</div>' +
           '<div class="p-2.5 rounded-none bg-sky-50 border border-sky-200 border-l-2 border-l-[#009FE3] flex flex-wrap items-center justify-between gap-2 text-xs">' +
             '<div class="min-w-0">' +
@@ -41,45 +52,8 @@
         '</div>' +
       '</div>' +
 
-      '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
-        '<div class="p-3.5 rounded-none bg-white border border-slate-200 space-y-1">' +
-          '<div class="flex items-center gap-2">' +
-            '<span class="font-mono tabular-nums text-[10px] font-semibold px-2 py-0.5 rounded-none bg-sky-50 text-[#0284c7] border border-sky-200">01</span>' +
-            '<h3 class="text-xs sm:text-sm font-bold text-slate-900">Course Materials &amp; Admin</h3>' +
-          '</div>' +
-          '<p class="text-xs text-slate-600 leading-snug">Direct links to <strong>Semester 1–4</strong> lesson hubs, weekly timetables, and oral evaluation rotas.</p>' +
-        '</div>' +
-        '<div class="p-3.5 rounded-none bg-white border border-slate-200 space-y-1">' +
-          '<div class="flex items-center gap-2">' +
-            '<span class="font-mono tabular-nums text-[10px] font-semibold px-2 py-0.5 rounded-none bg-sky-50 text-[#0284c7] border border-sky-200">02</span>' +
-            '<h3 class="text-xs sm:text-sm font-bold text-slate-900">Track Forums (6 Channels)</h3>' +
-          '</div>' +
-          '<p class="text-xs text-slate-600 leading-snug">Jump directly into <strong>S1 AG/AT</strong>, <strong>S2 AG/AAS</strong>, <strong>S3 AT</strong>, or <strong>S4 AP</strong> class discussion forums.</p>' +
-        '</div>' +
-        '<div class="p-3.5 rounded-none bg-white border border-slate-200 space-y-1">' +
-          '<div class="flex items-center gap-2">' +
-            '<span class="font-mono tabular-nums text-[10px] font-semibold px-2 py-0.5 rounded-none bg-sky-50 text-[#0284c7] border border-sky-200">03</span>' +
-            '<h3 class="text-xs sm:text-sm font-bold text-slate-900">5 Independent Self-Study Bays</h3>' +
-          '</div>' +
-          '<p class="text-xs text-slate-600 leading-snug">Train anytime with <strong>Listening</strong>, <strong>AAS Vocab</strong>, <strong>AG Vocab</strong>, <strong>TOEIC</strong>, and <strong>MTF</strong>.</p>' +
-        '</div>' +
-        '<div class="p-3.5 rounded-none bg-white border border-slate-200 space-y-1">' +
-          '<div class="flex items-center gap-2">' +
-            '<span class="font-mono tabular-nums text-[10px] font-semibold px-2 py-0.5 rounded-none bg-sky-50 text-[#0284c7] border border-sky-200">04–06</span>' +
-            '<h3 class="text-xs sm:text-sm font-bold text-slate-900">News, Culture &amp; Immersion</h3>' +
-          '</div>' +
-          '<p class="text-xs text-slate-600 leading-snug">Read <strong>General &amp; Aviation News</strong>, explore weekly cinema picks, and join English Immersion activities.</p>' +
-        '</div>' +
-      '</div>' +
-
-      '<div class="bg-slate-50/60 border border-slate-200 rounded-none p-3.5 flex flex-wrap items-center justify-between gap-2">' +
-        '<div class="flex flex-wrap items-center gap-2">' +
-          '<button type="button" onclick="window.selectGlobalCard(1)" class="px-3.5 py-2 rounded-none bg-[#009FE3] hover:bg-[#0284c7] active:bg-[#0369a1] text-white text-xs font-semibold cursor-pointer transition-colors">Semesters &amp; Admin &rarr;</button>' +
-          '<button type="button" onclick="window.selectGlobalCard(2)" class="px-3 py-2 rounded-none bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold cursor-pointer transition-colors">Track Forums (6)</button>' +
-          '<button type="button" onclick="window.selectGlobalCard(3)" class="px-3 py-2 rounded-none bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold cursor-pointer transition-colors">Self-Study Bays (5)</button>' +
-          '<button type="button" onclick="window.selectGlobalCard(4)" class="px-3 py-2 rounded-none bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold cursor-pointer transition-colors">Global News &amp; Culture</button>' +
-        '</div>' +
-        '<span class="font-mono text-[11px] text-slate-500">' + window.escHtml((d.meta && d.meta.groupFilterNote) || '') + '</span>' +
+      '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">' +
+        semesterTiles +
       '</div>' +
     '</div>';
   }

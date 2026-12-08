@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>V2 Blueprint Pattern Sandbox Trial — GSEA Semester 3</title>
+  <style>
+    :root {
+      --bp-opacity: 0.16;
+      --bp-bg-image: none;
+      --card-bg: #ffffff;
+      --tip-bg: #f0f7ff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Sandbox Control Bar */
+    .sandbox-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: #0f172a;
+      color: #f8fafc;
+      border-bottom: 1px solid #334155;
+      padding: 0.625rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 12px;
+    }
+
+    .sandbox-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #f8fafc;
+    }
+
+    .sandbox-pill {
+      background: #0ea5e9;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    .sandbox-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: #1e293b;
+      padding: 3px;
+      border: 1px solid #334155;
+      border-radius: 3px;
+    }
+
+    .ctrl-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      padding: 0 6px;
+    }
+
+    .ctrl-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+
+    .ctrl-btn.active {
+      background: #0ea5e9;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Stage Wrapper */
+    .stage-wrapper {
+      padding: 1.25rem;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: calc(100vh - 52px);
+    }
+
+    /* V2 Deck Shell */
+    .moodle-deck-canvas {
+      width: 100%;
+      max-width: 1280px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: max-width 0.2s ease;
+    }
+
+    .moodle-deck-canvas.mobile-preview-frame {
+      max-width: 390px !important;
+      border: 6px solid #1e293b;
+      border-radius: 16px;
+    }
+
+    /* Header & Ribbon */
+    .deck-header {
+      background-color: #2b3648;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+      background-size: 16px 16px;
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      min-width: 0;
+    }
+
+    .enac-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: #1e293b;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      border-left: 3px solid #0ea5e9;
+      flex-shrink: 0;
+    }
+
+    .header-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .header-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .code-tag {
+      background: rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .header-right {
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .flight-deck-ribbon {
+      background-color: #1b2434;
+      color: #94a3b8;
+      padding: 0.45rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 11px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      flex-wrap: wrap;
+    }
+
+    .ribbon-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .ribbon-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ribbon-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #64748b;
+    }
+
+    .ribbon-item {
+      color: #64748b;
+      font-weight: 600;
+      padding: 2px 4px;
+    }
+
+    .ribbon-item.active {
+      color: #ffffff;
+      border-bottom: 2px solid #0ea5e9;
+    }
+
+    .ribbon-divider {
+      width: 1px;
+      height: 14px;
+      background: #334155;
+    }
+
+    .hub-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+    }
+
+    /* Workspace Split */
+    .workspace-split {
+      display: flex;
+      flex-direction: column;
+      min-height: 540px;
+    }
+
+    .sidebar-menu {
+      width: 100%;
+      background-color: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.625rem 0.75rem;
+      display: flex;
+      flex-direction: row;
+      gap: 0.5rem;
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .sidebar-section-label {
+      display: none;
+    }
+
+    .nav-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.65rem;
+      font-size: 12px;
+      color: #475569;
+      white-space: nowrap;
+      border-left: 2px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      border-left: 3px solid #0ea5e9;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-num {
+      font-size: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .nav-item.active .nav-num {
+      color: #0ea5e9;
+    }
+
+    /* Main Content Panel with Seamless Blueprint Layer */
+    .content-panel {
+      position: relative;
+      flex: 1 1 0%;
+      background-color: #f8fafc;
+      padding: 1.5rem;
+      overflow-y: auto;
+      isolation: isolate;
+    }
+
+    .content-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: var(--bp-bg-image);
+      background-repeat: repeat;
+      background-position: 0 0;
+      background-size: 480px 480px;
+      opacity: var(--bp-opacity);
+      transition: opacity 0.2s ease;
+    }
+
+    .content-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Cards Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .v2-card {
+      background-color: var(--card-bg);
+      border: 1px solid #e2e8f0;
+      padding: 1.5rem;
+      backdrop-filter: blur(2px);
+    }
+
+    .v2-tip-card {
+      background-color: var(--tip-bg);
+      border: 1px solid #dbeafe;
+      padding: 1.25rem 1.5rem;
+      backdrop-filter: blur(2px);
+    }
+
+    .eyebrow-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0284c7;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      padding: 3px 8px;
+      margin-bottom: 0.875rem;
+    }
+
+    .hero-title {
+      margin: 0 0 0.75rem 0;
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-copy {
+      margin: 0 0 0.625rem 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .hero-subcopy {
+      margin: 0 0 1.25rem 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    .primary-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: #0ea5e9;
+      color: #ffffff;
+      border: none;
+      padding: 0.6rem 1.15rem;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .visual-card {
+      background-color: var(--card-bg);
+      border: 1px solid #e2e8f0;
+      padding: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-scene {
+      width: 100%;
+      height: 100%;
+      min-height: 195px;
+      background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 58%, #cbd5e1 58%, #94a3b8 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0.75rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    .visual-caption {
+      position: relative;
+      z-index: 2;
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      text-transform: uppercase;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .mini-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .v2-tip-card .mini-tag {
+      background: #ffffff;
+      border-color: #bfdbfe;
+      color: #0284c7;
+    }
+
+    .tip-link {
+      color: #0284c7;
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .deck-footer {
+      background-color: #1b2434;
+      color: #94a3b8;
+      padding: 0.625rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 11px;
+      flex-wrap: wrap;
+    }
+
+    .footer-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+    }
+
+    /* Desktop Layout (>= 768px) unless Mobile Preview Frame is forced */
+    @media (min-width: 768px) {
+      .moodle-deck-canvas:not(.mobile-preview-frame) .workspace-split {
+        flex-direction: row;
+        height: 590px;
+      }
+
+      .moodle-deck-canvas:not(.mobile-preview-frame) .sidebar-menu {
+        width: 240px;
+        flex-direction: column;
+        border-bottom: none;
+        border-right: 1px solid #e2e8f0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 0.875rem 0;
+        gap: 0.125rem;
+      }
+
+      .moodle-deck-canvas:not(.mobile-preview-frame) .sidebar-section-label {
+        display: block;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #94a3b8;
+        padding: 0.65rem 1rem 0.25rem;
+      }
+
+      .moodle-deck-canvas:not(.mobile-preview-frame) .nav-item {
+        padding: 0.45rem 1rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .moodle-deck-canvas:not(.mobile-preview-frame) .hero-grid {
+        grid-template-columns: 2fr 1.15fr;
+      }
+
+      .moodle-deck-canvas:not(.mobile-preview-frame) .lower-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Responsive Mobile Tuning (Real Mobile OR Simulated 390px Frame) */
+    @media (max-width: 767px) {
+      .stage-wrapper {
+        padding: 0.5rem;
+      }
+      .header-right {
+        display: none;
+      }
+      .content-panel {
+        padding: 1rem;
+      }
+      .content-panel::before {
+        background-size: 340px 340px;
+        opacity: calc(var(--bp-opacity) * 0.8);
+      }
+      .v2-card {
+        padding: 1.125rem;
+      }
+      .hero-title {
+        font-size: 19px;
+      }
+    }
+
+    .mobile-preview-frame .header-right {
+      display: none;
+    }
+    .mobile-preview-frame .content-panel {
+      padding: 1rem;
+    }
+    .mobile-preview-frame .content-panel::before {
+      background-size: 340px 340px;
+      opacity: calc(var(--bp-opacity) * 0.8);
+    }
+    .mobile-preview-frame .v2-card {
+      padding: 1.125rem;
+    }
+    .mobile-preview-frame .hero-title {
+      font-size: 19px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Sandbox Controls -->
+  <div class="sandbox-toolbar">
+    <div class="sandbox-brand">
+      <span class="sandbox-pill">Sandbox Trial</span>
+      <span>Aviation Blueprint Background — V2 Responsive Test</span>
+    </div>
+
+    <div class="sandbox-controls">
+      <div class="ctrl-group" role="group" aria-label="Pattern Style">
+        <span class="ctrl-label">Style</span>
+        <button class="ctrl-btn active" data-style="geometry" onclick="setStyle('geometry', this)">Geometry Only (Rec.)</button>
+        <button class="ctrl-btn" data-style="full" onclick="setStyle('full', this)">Full (+Labels &amp; Amber)</button>
+        <button class="ctrl-btn" data-style="off" onclick="setStyle('off', this)">Off (Flat)</button>
+      </div>
+
+      <div class="ctrl-group" role="group" aria-label="Pattern Opacity">
+        <span class="ctrl-label">Opacity</span>
+        <button class="ctrl-btn active" data-opacity="0.16" onclick="setOpacity(0.16, this)">Subtle (12%)</button>
+        <button class="ctrl-btn" data-opacity="0.25" onclick="setOpacity(0.25, this)">Medium (20%)</button>
+        <button class="ctrl-btn" data-opacity="0.36" onclick="setOpacity(0.36, this)">Strong (30%)</button>
+      </div>
+
+      <div class="ctrl-group" role="group" aria-label="Card Surface">
+        <span class="ctrl-label">Cards</span>
+        <button class="ctrl-btn active" onclick="setCards('solid', this)">Solid White</button>
+        <button class="ctrl-btn" onclick="setCards('translucent', this)">90% Frosted</button>
+      </div>
+
+      <div class="ctrl-group" role="group" aria-label="Viewport Mode">
+        <span class="ctrl-label">View</span>
+        <button class="ctrl-btn active" onclick="setView('auto', this)">Responsive (Auto)</button>
+        <button class="ctrl-btn" onclick="setView('mobile', this)">Mobile (390px)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trial Stage -->
+  <div class="stage-wrapper">
+    <main id="deck-shell" class="moodle-deck-canvas">
+      <!-- Top Navy Header -->
+      <header class="deck-header">
+        <div class="header-left">
+          <div class="enac-badge">ENAC</div>
+          <div class="header-title-wrap">
+            <span class="header-title">GSEA Semester 3 AT</span>
+            <span class="code-tag">LV125E</span>
+          </div>
+        </div>
+        <div class="header-right">Module 1 &middot; EASA Docs, Safety &amp; Audits</div>
+      </header>
+
+      <!-- Secondary Flight Deck Ribbon -->
+      <div class="flight-deck-ribbon">
+        <div class="ribbon-left">
+          <div class="ribbon-group">
+            <span class="ribbon-label">TRACK:</span>
+            <span class="ribbon-item">AG</span>
+            <span class="ribbon-item active">&#9992; AT</span>
+          </div>
+          <span class="ribbon-divider"></span>
+          <div class="ribbon-group">
+            <span class="ribbon-label">MODULE:</span>
+            <span class="ribbon-item active">MOD 1</span>
+            <span class="ribbon-item">MOD 2</span>
+          </div>
+        </div>
+        <div class="hub-btn">Program Hub</div>
+      </div>
+
+      <!-- Main Split Workspace -->
+      <div class="workspace-split">
+        <aside class="sidebar-menu" aria-label="Course Modules">
+          <div class="sidebar-section-label">Contents Menu</div>
+          <a class="nav-item"><span class="nav-num">00</span> Student Noticeboard</a>
+
+          <div class="sidebar-section-label">Core Lessons</div>
+          <a class="nav-item"><span class="nav-num">01</span> EASA Rules &amp; Modal Precision</a>
+          <a class="nav-item active"><span class="nav-num">02</span> Safety Alerts &amp; Ramp Briefings</a>
+          <a class="nav-item"><span class="nav-num">03</span> Special Requests &amp; Runway Safety</a>
+          <a class="nav-item"><span class="nav-num">04</span> Ground Inspection &amp; Audit Findings</a>
+          <a class="nav-item"><span class="nav-num">05</span> Multi-Source Incident Investigation</a>
+          <a class="nav-item"><span class="nav-num">06</span> The Corrective Action Plan &amp; Closure</a>
+          <a class="nav-item"><span class="nav-num">07</span> EASA Regulatory Extract &amp; Class Prep</a>
+
+          <div class="sidebar-section-label">Admin &amp; Guides</div>
+          <a class="nav-item"><span class="nav-num">08</span> Course Admin</a>
+          <a class="nav-item"><span class="nav-num">09</span> Student Guide &amp; Objectives</a>
+          <a class="nav-item"><span class="nav-num">10</span> Module 1 Student Book &amp; Docs</a>
+
+          <div class="sidebar-section-label">Portfolio</div>
+          <a class="nav-item"><span class="nav-num">11</span> Learning Portfolio</a>
+        </aside>
+
+        <section class="content-panel" aria-label="Lesson Content">
+          <div class="content-inner">
+            <!-- Top Row: Hero + Apron Visual -->
+            <div class="hero-grid">
+              <div class="v2-card">
+                <span class="eyebrow-pill">MODULE 1 &bull; EASA DOCS &bull; SESSION 2</span>
+                <h1 class="hero-title">Session 2 - Safety Alerts &amp; Ramp Briefings</h1>
+                <p class="hero-copy">
+                  Welcome to Session 2! Today we examine an official EASA Safety Information Bulletin on ramp collision risks and vehicle speed limits.
+                </p>
+                <p class="hero-subcopy">
+                  Click the tabs below for the lesson plan, classroom activities, vocabulary, and study materials.
+                </p>
+                <button class="primary-cta" type="button">Open Resources &rarr;</button>
+              </div>
+
+              <div class="visual-card">
+                <div class="visual-scene" aria-hidden="true">
+                  <!-- Clean SVG Apron Illustration matching screenshot proportions -->
+                  <svg viewBox="0 0 320 190" style="position:absolute;inset:0;width:100%;height:100%;" preserveAspectRatio="xMidYMid slice">
+                    <rect width="320" height="110" fill="#dbeafe"/>
+                    <rect y="110" width="320" height="80" fill="#94a3b8"/>
+                    <line x1="0" y1="145" x2="320" y2="145" stroke="#facc15" stroke-width="3" stroke-dasharray="16 10"/>
+                    <line x1="210" y1="110" x2="255" y2="190" stroke="#facc15" stroke-width="2.5"/>
+                    <!-- Stylized Aircraft Silhouette -->
+                    <path d="M165 88 L265 84 L295 62 L305 62 L288 86 L305 89 L290 96 L180 98 Z" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+                    <path d="M210 92 L245 106 L256 106 L232 92 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+                    <ellipse cx="222" cy="99" rx="7" ry="4" fill="#334155"/>
+                    <!-- Ramp Officer Icon -->
+                    <circle cx="88" cy="76" r="10" fill="#334155"/>
+                    <path d="M72 90 L104 90 L108 135 L68 135 Z" fill="#eab308" stroke="#1e293b" stroke-width="1.2"/>
+                    <rect x="76" y="100" width="24" height="5" fill="#cbd5e1"/>
+                    <rect x="76" y="112" width="24" height="5" fill="#cbd5e1"/>
+                    <rect x="68" y="135" width="40" height="32" fill="#1e293b"/>
+                  </svg>
+                  <span class="visual-caption">Apron Safety &amp; Ramp Operations</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lower Row: Focus + FE Tip -->
+            <div class="lower-grid">
+              <div class="v2-card">
+                <div class="info-row">
+                  <span class="mini-tag">Focus</span>
+                  <div>
+                    <strong>Document skill:</strong> Scanning a dense safety bulletin quickly, finding the core danger, and delivering a punchy 90-second spoken ramp briefing.
+                  </div>
+                </div>
+              </div>
+
+              <div class="v2-tip-card">
+                <div class="info-row">
+                  <span class="mini-tag">FE Tip</span>
+                  <div>
+                    Everything we practice in class helps you build practical confidence for your evaluation in Session 7. Remember that your teacher will adapt the pace and omit parts as needed&mdash;active speaking comes first. If you need help with your English at any time, contact: <a class="tip-link" href="mailto:philip.parris@enac.fr">philip.parris@enac.fr</a>.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Footer -->
+      <footer class="deck-footer">
+        <div>Active: Module 1 - Session 2 - Safety Alerts &amp; Ramp Briefings</div>
+        <div class="footer-badges">
+          <span>GSEA Semester 3 Technical English (AT) &bull; Phil PARRIS (LH/LAN)</span>
+          <span class="footer-pill">GSEA25A</span>
+          <span class="footer-pill">V2.0.1</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function buildBlueprintSvg(includeLabelsAndAmber) {
+      const baseGrid = `
+        <defs>
+          <pattern id="dotMatrix" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="12" cy="12" r="0.85" fill="#7c98b6" opacity="0.55"/>
+          </pattern>
+          <pattern id="cmGrid" width="120" height="120" patternUnits="userSpaceOnUse">
+            <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#9fb7d0" stroke-width="0.65" opacity="0.55"/>
+            <path d="M 60 0 L 60 120 M 0 60 L 120 60" fill="none" stroke="#b6cae0" stroke-width="0.45" stroke-dasharray="2 4" opacity="0.55"/>
+          </pattern>
+        </defs>
+        <rect width="480" height="480" fill="url(#dotMatrix)"/>
+        <rect width="480" height="480" fill="url(#cmGrid)"/>
+      `;
+
+      const aviationGeometry = `
+        <!-- Seamless Horizontal Runway & Parallel Taxiway Network -->
+        <g stroke="#5b7fa6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="0" y1="96" x2="480" y2="96" stroke-width="1.3"/>
+          <line x1="0" y1="116" x2="480" y2="116" stroke-width="1.3"/>
+          <line x1="0" y1="106" x2="480" y2="106" stroke-width="0.75" stroke-dasharray="10 8"/>
+          <!-- Runway threshold bars -->
+          <path d="M22 99v14 M28 99v14 M34 99v14 M446 99v14 M452 99v14 M458 99v14" stroke-width="0.9"/>
+
+          <!-- Parallel Taxiway + High-Speed Turnoffs -->
+          <line x1="0" y1="158" x2="480" y2="158" stroke-width="0.95"/>
+          <path d="M110 116 C126 116 134 158 156 158" stroke-width="0.95"/>
+          <path d="M312 116 C328 116 336 158 358 158" stroke-width="0.95"/>
+
+          <!-- Terminal Apron Bay & Lead-in Lines -->
+          <path d="M40 158 V210 H210 V158" stroke-width="0.85" stroke-dasharray="4 3"/>
+          <path d="M84 158 V196 M125 158 V196 M166 158 V196" stroke-width="0.8"/>
+          <path d="M78 196 H90 M119 196 H131 M160 196 H172" stroke-width="0.9"/>
+        </g>
+
+        <!-- Navigational Compass Rose & Concentric Range Circles -->
+        <g transform="translate(360, 320)" stroke="#5b7fa6" fill="none">
+          <circle r="86" stroke-width="0.8" stroke-dasharray="4 4"/>
+          <circle r="60" stroke-width="1.0"/>
+          <circle r="32" stroke-width="0.7"/>
+          <circle r="6" stroke-width="0.9"/>
+          <!-- Cardinal & Intercardinal Axes -->
+          <line x1="-96" y1="0" x2="96" y2="0" stroke-width="0.75"/>
+          <line x1="0" y1="-96" x2="0" y2="96" stroke-width="0.75"/>
+          <line x1="-68" y1="-68" x2="68" y2="68" stroke-width="0.55" stroke-dasharray="3 4"/>
+          <line x1="-68" y1="68" x2="68" y2="-68" stroke-width="0.55" stroke-dasharray="3 4"/>
+          <!-- Azimuth Ticks -->
+          <path d="M0 -86 V-78 M86 0 H78 M0 86 V78 M-86 0 H-78" stroke-width="1.1"/>
+          <path d="M43 -74.5 L39 -67.5 M74.5 -43 L67.5 -39 M74.5 43 L67.5 39 M43 74.5 L39 67.5 M-43 74.5 L-39 67.5 M-74.5 43 L-67.5 39 M-74.5 -43 L-67.5 -39 M-43 -74.5 L-39 -67.5" stroke-width="0.75"/>
+          <!-- North Pointer -->
+          <polygon points="0,-68 -4,-56 4,-56" fill="#5b7fa6" opacity="0.6"/>
+        </g>
+
+        <!-- Flight Path Vector & Elevation Contours -->
+        <g stroke="#6f90b4" fill="none">
+          <path d="M0 360 Q 120 310 240 340 T 480 300" stroke-width="0.9" stroke-dasharray="6 5"/>
+          <path d="M0 405 Q 150 370 280 415 T 480 385" stroke-width="0.7" stroke-dasharray="2 5"/>
+          <!-- Vector Arrow -->
+          <path d="M18 352 L175 275" stroke-width="0.95" stroke-dasharray="5 3"/>
+          <polygon points="178,273 169,274 173,281" fill="#5b7fa6"/>
+        </g>
+
+        <!-- CAD Crosshairs, Measurement Lines & Sparse Safety Chevrons -->
+        <g stroke="#6486ab" fill="none" stroke-width="0.75">
+          <!-- Crosshairs -->
+          <path d="M54 48 H66 M60 42 V54"/>
+          <path d="M234 234 H246 M240 228 V240"/>
+          <path d="M114 414 H126 M120 408 V420"/>
+          <path d="M414 48 H426 M420 42 V54"/>
+          <!-- CAD Dimension Bracket -->
+          <line x1="250" y1="68" x2="410" y2="68" stroke-width="0.65"/>
+          <line x1="250" y1="63" x2="250" y2="73"/>
+          <line x1="410" y1="63" x2="410" y2="73"/>
+          <!-- Sparse Safety Zone Boundary & Delicate Chevrons -->
+          <rect x="28" y="255" width="110" height="46" stroke-dasharray="5 4" stroke-width="0.75"/>
+          <path d="M36 296 l6 -6 M46 296 l6 -6 M56 296 l6 -6 M66 296 l6 -6" stroke-width="0.7" opacity="0.7"/>
+        </g>
+      `;
+
+      const labelsAndAmber = includeLabelsAndAmber ? `
+        <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="600" fill="#4f749c" letter-spacing="0.08em">
+          <text x="48" y="88">RWY 27L / 09R</text>
+          <text x="178" y="151">TAXIWAY H</text>
+          <text x="88" y="224">APRON STANDS 01-03</text>
+          <text x="338" y="226">AZIMUTH 360°</text>
+          <text x="304" y="61">NAV GRID 43°37'N</text>
+          <text x="34" y="271" font-size="7.5">SAFETY ZONE ECA</text>
+        </g>
+        <!-- Tiny Muted Amber-Gold Telemetry Accents -->
+        <g fill="#f59e0b" stroke="#f59e0b">
+          <circle cx="60" cy="48" r="2.2" stroke="none"/>
+          <circle cx="360" cy="320" r="2.5" stroke="none"/>
+          <circle cx="240" cy="234" r="2" stroke="none"/>
+          <path d="M32 259 h8 v8" fill="none" stroke-width="1.2"/>
+          <path d="M134 297 h-8 v-8" fill="none" stroke-width="1.2"/>
+        </g>
+      ` : '';
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">${baseGrid}${aviationGeometry}${labelsAndAmber}</svg>`;
+      return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    }
+
+    const PATTERNS = {
+      geometry: buildBlueprintSvg(false),
+      full: buildBlueprintSvg(true),
+      off: 'none'
+    };
+
+    function activateGroupBtn(btn) {
+      const group = btn.parentElement;
+      group.querySelectorAll('.ctrl-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function setStyle(mode, btn) {
+      activateGroupBtn(btn);
+      document.documentElement.style.setProperty('--bp-bg-image', PATTERNS[mode]);
+    }
+
+    function setOpacity(val, btn) {
+      activateGroupBtn(btn);
+      document.documentElement.style.setProperty('--bp-opacity', String(val));
+    }
+
+    function setCards(mode, btn) {
+      activateGroupBtn(btn);
+      if (mode === 'translucent') {
+        document.documentElement.style.setProperty('--card-bg', 'rgba(255, 255, 255, 0.88)');
+        document.documentElement.style.setProperty('--tip-bg', 'rgba(240, 247, 255, 0.88)');
+      } else {
+        document.documentElement.style.setProperty('--card-bg', '#ffffff');
+        document.documentElement.style.setProperty('--tip-bg', '#f0f7ff');
+      }
+    }
+
+    function setView(mode, btn) {
+      activateGroupBtn(btn);
+      const shell = document.getElementById('deck-shell');
+      if (mode === 'mobile') {
+        shell.classList.add('mobile-preview-frame');
+      } else {
+        shell.classList.remove('mobile-preview-frame');
+      }
+    }
+
+    // Initialize default recommended pattern
+    document.documentElement.style.setProperty('--bp-bg-image', PATTERNS.geometry);
+  </script>
+</body>
+</html>

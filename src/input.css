@@ -1,35 +1,76 @@
 @import "tailwindcss";
 
-/* Cockpit Deck Chassis & Technical Background */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Solid Neutral Canvas Backdrop (No body dot-matrix) */
 body {
-  background-color: #f0fdf4;
-  background-image: radial-gradient(rgba(6, 78, 59, 0.09) 1.25px, transparent 1.25px);
-  background-size: 20px 20px;
-  background-attachment: fixed;
+  background-color: #f1f5f9;
 }
 
-.textured-header {
-  background-color: #064e3b;
-}
-
+/* Subtle Cockpit Dot-Matrix Surface (Header & Footer Chassis Only) */
 .textured-surface,
-.textured-header {
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 75%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.2) 100%);
-  background-size: 100% 100%, 16px 16px, 16px 16px, 100% 100%;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+#deck-header {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0) !important;
+  background-size: 16px 16px !important;
 }
 
 button,
 a[role="button"],
-#deck-header button,
-#prev-btn,
-#next-btn,
-#deck-icon-box,
-#counter-badge {
+#deck-header button {
   background-image: none !important;
 }
 
@@ -64,7 +105,7 @@ a[role="button"],
   scrollbar-width: none;
 }
 
-/* Semester 1/2/3 Fixed-Depth Split-Screen Cockpit Chassis */
+/* ENAC V2 Fixed-Depth Split-Screen Cockpit Chassis */
 .moodle-deck-canvas {
   display: flex;
   flex-direction: column;
@@ -82,7 +123,7 @@ a[role="button"],
 
 .sidebar-menu {
   width: 100%;
-  background-color: #f8fafc;
+  background-color: #f1f5f9;
   border-bottom: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
@@ -112,7 +153,7 @@ a[role="button"],
     max-height: none;
   }
   .sidebar-menu {
-    width: 16rem;
+    width: 15rem;
     height: 100%;
     max-height: none;
     border-bottom: none;
@@ -135,7 +176,7 @@ a[role="button"],
 .content-panel::-webkit-scrollbar-thumb,
 .sidebar-menu::-webkit-scrollbar-thumb {
   background: #cbd5e1;
-  border-radius: 4px;
+  border-radius: 0;
 }
 .content-panel::-webkit-scrollbar-thumb:hover,
 .sidebar-menu::-webkit-scrollbar-thumb:hover {
@@ -148,4 +189,9 @@ a[role="button"],
 }
 .deck-card-fade {
   animation: deckFadeIn 160ms ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-card-fade {
+    animation: none !important;
+  }
 }

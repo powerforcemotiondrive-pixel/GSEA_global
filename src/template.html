@@ -18,109 +18,91 @@
   <link rel="stylesheet" href="output.css">
   <script src="data/hub-links.js"></script>
 </head>
-<body class="min-h-screen flex items-center justify-center text-slate-900 antialiased">
-  <div class="w-[98%] sm:w-[95%] lg:w-[90%] max-w-[1350px] mx-auto px-2 sm:px-4 py-3 font-sans">
+<body class="min-h-screen flex items-center justify-center font-sans antialiased text-slate-900" style="background-color: #f1f5f9;">
+  <div class="w-full sm:w-[96%] max-w-[1440px] mx-auto px-0 sm:px-4 py-0 sm:py-3 font-sans">
     <!-- 690px Split-Screen Cockpit Deck Container -->
-    <div id="deck-canvas" class="moodle-deck-canvas bg-white rounded-2xl shadow-xl border border-slate-300 flex flex-col overflow-hidden">
+    <div id="deck-canvas" class="moodle-deck-canvas bg-white rounded-none border border-slate-300 shadow-sm flex flex-col overflow-hidden">
 
-      <!-- Precision CAD Micro-Grid Header (Deep Emerald Global Theme) -->
-      <header id="deck-header" class="textured-surface textured-header text-white px-4 py-4 sm:px-6 sm:py-5 flex flex-wrap items-center justify-between gap-3 border-b border-emerald-950 shrink-0 relative overflow-hidden">
-        <div id="deck-header-info" class="flex items-center space-x-3 sm:space-x-4 min-w-0">
-          <div id="deck-icon-box" class="bg-emerald-600 p-2.5 rounded-lg text-white shadow-md flex items-center justify-center shrink-0">
-            <svg width="20" height="20" style="width: 20px; height: 20px;" class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-            </svg>
-          </div>
-          <div class="flex flex-col justify-center min-h-[40px] max-h-[40px] overflow-hidden">
-            <h1 id="deck-main-title" class="text-[13.5px] sm:text-[15px] font-semibold text-white tracking-wide uppercase leading-[19px] truncate">ENAC GSEA GLOBAL STUDENT HUB</h1>
-            <p id="deck-subtitle" class="text-[11.5px] sm:text-[12px] font-medium leading-[16px] truncate text-emerald-100/90 mt-0.5">00 — Programme Gateway &amp; Direct Moodle Links</p>
+      <!-- V2 Institutional Header -->
+      <header id="deck-header" class="textured-surface bg-[#374151] text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#1f2937] shrink-0 relative overflow-hidden font-sans">
+        <div id="deck-header-info" class="flex items-center gap-3 min-w-0">
+          <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="bg-white px-2 py-1 rounded-none inline-flex items-center shrink-0" title="ENAC">
+            <img src="images/enac_rf_logo.png" alt="République Française • ENAC" class="h-7 sm:h-8 w-auto object-contain block">
+          </a>
+          <div class="border-l border-white/20 pl-3 flex items-center gap-3 min-w-0">
+            <h1 id="deck-main-title" class="text-base sm:text-lg font-semibold tracking-tight text-white font-sans truncate">GSEA Global Student Hub</h1>
+            <span id="deck-course-code" class="font-mono text-xs leading-tight uppercase tracking-wider text-slate-300 bg-white/10 border border-slate-500/40 px-2 py-0.5 rounded-none shrink-0">S1–S4</span>
           </div>
         </div>
-
-        <!-- Navigation Controls -->
-        <div class="flex items-center space-x-2 flex-wrap">
-          <span id="cohort-status-pill" class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-950/90 border border-white/15 text-emerald-300 mr-1 shadow-xs">Filter: All Semesters</span>
-          <span id="counter-badge" class="text-xs font-medium text-white bg-emerald-950 px-2.5 py-1 rounded-md border border-black/30 mr-1 shadow-md">1 of 7</span>
-          <button id="prev-btn" type="button" onclick="window.stepDeck(-1)" class="flex items-center space-x-1 bg-emerald-950 hover:bg-emerald-900 text-emerald-50 px-3 py-1.5 rounded-lg font-semibold text-xs border border-black/30 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-all shadow-xs hover:shadow-sm hover:-translate-y-[1px] active:translate-y-0">
-            <span class="pointer-events-none">Previous</span>
-          </button>
-          <button id="next-btn" type="button" onclick="window.stepDeck(1)" class="flex items-center space-x-1 bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 rounded-lg font-semibold text-xs shadow-xs hover:shadow-sm disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-all hover:-translate-y-[1px] active:translate-y-0">
-            <span class="pointer-events-none">Next</span>
-          </button>
-        </div>
+        <p id="deck-subtitle" class="font-mono text-xs text-slate-300 truncate">00 — Programme Gateway &amp; Direct Moodle Links</p>
       </header>
 
       <!-- Flight Deck Navigation Ribbon -->
-      <nav id="flight-deck-ribbon" class="bg-emerald-950 text-white px-2 sm:px-5 py-1.5 sm:py-2 border-b border-black/40 flex items-center justify-between gap-1 sm:gap-3 shrink-0 z-10 transition-colors duration-200 overflow-x-auto no-scrollbar">
-        <!-- Left: Cohort Filter Capsule (Balanced Flex-1 Anchor) -->
-        <div class="flex-1 flex items-center justify-start gap-1.5 sm:gap-2 shrink-0 min-w-fit">
-          <span class="text-[10px] font-black uppercase tracking-wider text-emerald-200/90 mobile-hide">Cohort:</span>
-          <div id="semester-filter-group" class="inline-flex items-center bg-black/40 p-0.5 rounded-lg border border-white/15 shadow-inner" role="tablist" aria-label="Filter by Semester Group"></div>
+      <nav id="flight-deck-ribbon" class="bg-[#1f2937] text-white px-2 sm:px-5 py-1.5 sm:py-2 border-b border-[#111827] flex items-center justify-between gap-2 sm:gap-3 shrink-0 z-10 transition-colors duration-200 overflow-x-auto no-scrollbar">
+        <!-- Left: Box-Free Cohort Filter Tabs -->
+        <div class="flex items-center gap-2 shrink-0 min-w-fit">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mobile-hide">Cohort:</span>
+          <div id="semester-filter-group" class="inline-flex items-center gap-3" role="tablist" aria-label="Filter by Semester Group"></div>
         </div>
 
-        <!-- Center: Flight Deck HUD Callsign Badge (Locked to True 50% Center) -->
-        <div class="flex items-center justify-center shrink-0 px-2 mobile-hide">
-          <a id="promo-callsign-badge"
-             href="https://e-campus.enac.fr/moodle/my/"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-black/45 backdrop-blur-xs border border-white/15 shadow-inner transition-all duration-300 select-none group cursor-pointer hover:border-white/40 hover:bg-black/60 hover:-translate-y-[1px] active:translate-y-0 no-underline"
-             title="Open ENAC e-Campus Moodle (https://e-campus.enac.fr/moodle/my/) ↗">
-            <span id="promo-badge-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse transition-all duration-300"></span>
-            <span id="promo-badge-text" class="text-[10px] sm:text-[11px] font-mono font-black tracking-wider text-emerald-50 uppercase transition-colors duration-300 group-hover:text-white">ENAC e-CAMPUS</span>
-            <svg class="w-2.5 h-2.5 text-emerald-300 group-hover:text-white opacity-0 group-hover:opacity-100 -ml-0.5 transition-all duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
-          </a>
-        </div>
-
-        <!-- Right: Quick Search & Teachers Hub Link (Balanced Flex-1 Anchor) -->
-        <div class="flex-1 flex items-center justify-end gap-1.5 sm:gap-2 shrink-0 min-w-fit">
-          <input id="global-quick-search" type="search" value="" oninput="window.onGlobalSearch(this.value)" placeholder="Find link or forum..." class="w-40 sm:w-52 px-2.5 py-1 rounded-lg border border-white/15 bg-black/40 text-xs text-white placeholder-emerald-200/60 focus:bg-emerald-950 focus:outline-none focus:ring-1 focus:ring-emerald-400 shadow-inner">
-          <a href="https://powerforcemotiondrive-pixel.github.io/GSEA_teachers/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/40 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-emerald-100 hover:text-white transition-all no-underline shrink-0" title="Open GSEA Teachers Hub ↗">
+        <!-- Right: Quick Search, Teachers Hub & Program Hub Button -->
+        <div class="flex items-center justify-end gap-2 sm:gap-2.5 shrink-0 min-w-fit">
+          <input id="global-quick-search" type="search" value="" oninput="window.onGlobalSearch(this.value)" placeholder="Find link or forum..." class="w-36 sm:w-52 px-2.5 py-1 rounded-none border border-slate-600/80 bg-white/5 text-xs text-white placeholder-slate-400 focus:border-[#009FE3] focus:bg-[#111827] focus:outline-none">
+          <a href="https://powerforcemotiondrive-pixel.github.io/GSEA_teachers/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-none border border-slate-600/80 hover:border-[#009FE3] bg-white/5 hover:bg-white/10 font-mono text-[11px] font-semibold tracking-wider text-slate-200 hover:text-white transition-colors duration-200 whitespace-nowrap shrink-0 no-underline cursor-pointer" title="Open GSEA Teachers Hub">
             <span>Teachers Hub</span>
             <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a id="program-hub-btn"
+             href="https://e-campus.enac.fr"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none border border-slate-600/80 hover:border-[#009FE3] bg-white/5 hover:bg-white/10 font-mono text-[11px] font-semibold tracking-wider text-slate-200 hover:text-white transition-colors duration-200 whitespace-nowrap shrink-0 no-underline cursor-pointer"
+             title="Return to Program Hub (https://e-campus.enac.fr)">
+            <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="square" stroke-linejoin="miter" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"/></svg>
+            <span>Program Hub</span>
           </a>
         </div>
       </nav>
 
       <!-- Workspace Body: Left Contents Menu + Right Content Panel -->
-      <div class="workspace-split">
-        <aside class="sidebar-menu">
-          <div class="p-2.5 bg-slate-200/75 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600 shrink-0">
+      <div class="flex-1 flex flex-col md:flex-row overflow-hidden workspace-split">
+        <aside class="w-full md:w-60 bg-slate-100 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col shrink-0 max-h-32 md:max-h-none overflow-y-auto overflow-x-hidden sidebar-menu">
+          <div class="px-3 py-2 text-[10px] font-mono uppercase tracking-wider text-slate-500 border-b border-slate-200 bg-slate-100 shrink-0">
             Contents Menu
           </div>
-          <div id="deck-menu" class="p-2 space-y-1"></div>
+          <div id="deck-menu" class="py-1.5 flex flex-col"></div>
         </aside>
 
-        <main id="app" class="content-panel">
-          <div id="deck-main-panel" class="p-4 sm:p-6 flex-1 flex flex-col justify-between gap-4 deck-card-fade"></div>
+        <main id="app" class="flex-1 bg-white px-3 py-4 sm:p-6 flex flex-col justify-between overflow-y-auto content-panel">
+          <div id="deck-main-panel" class="flex-1 flex flex-col justify-between gap-4 deck-card-fade"></div>
         </main>
       </div>
 
       <!-- Bottom status footer -->
-      <footer class="textured-surface bg-emerald-950 border-t border-black/40 px-3.5 py-2 text-[11px] text-emerald-100/90 flex justify-between items-center shrink-0 rounded-b-2xl shadow-inner">
-        <!-- Left: Status indicator -->
+      <footer class="textured-surface bg-[#1f2937] border-t border-[#111827] px-3.5 py-2 text-[11px] text-slate-300 flex justify-between items-center shrink-0 rounded-none">
+        <!-- Left: Status text -->
         <div class="flex items-center justify-start gap-2 min-w-0 sm:flex-1 shrink-0">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-          <span id="footer-status" class="font-medium text-emerald-50 truncate mobile-hide">Ready</span>
+          <span id="footer-status" class="font-mono text-xs text-slate-200 truncate mobile-hide">Ready</span>
         </div>
 
         <!-- Center: Square Fullscreen Icon Button -->
         <div class="flex items-center justify-center shrink-0 px-2 mobile-hide">
-          <button id="deck-fullscreen-btn" type="button" onclick="window.toggleDeckFullScreen()" class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-black/40 hover:bg-black/60 active:bg-black/80 text-emerald-100 hover:text-white border border-white/15 shadow-inner transition-all duration-150 cursor-pointer hover:-translate-y-[0.5px] active:translate-y-0 select-none mobile-hide" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+          <button id="deck-fullscreen-btn" type="button" onclick="window.toggleDeckFullScreen()" class="w-7 h-7 inline-flex items-center justify-center rounded-none bg-black/40 hover:bg-black/60 text-slate-300 hover:text-white border border-white/15 transition-colors duration-150 cursor-pointer select-none mobile-hide" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
             <svg id="deck-fs-icon-expand" width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
             <svg id="deck-fs-icon-compress" width="14" height="14" class="w-3.5 h-3.5 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 4v4H4m0 0l5-5M16 4v4h4m0 0l-5-5M8 20v-4H4m0 0l5 5M16 20v-4h4m0 0l-5 5"/></svg>
           </button>
         </div>
 
-        <!-- Right: Curriculum label & ENAC Logo -->
+        <!-- Right: Curriculum label, Cohort, Version & ENAC Logo -->
         <div class="flex-1 flex items-center justify-end gap-2 sm:gap-3 min-w-0">
-          <span id="footer-curriculum-label" class="font-medium text-emerald-100/90 sm:truncate">
+          <span id="footer-curriculum-label" class="font-medium text-slate-300 sm:truncate">
             <span class="mobile-hide">GSEA Global Student Hub &bull; </span>
-            <span>Phil PARRIS <span class="text-emerald-200/70 font-mono text-[10px]">(LH/LAN)</span></span>
-            <span class="text-emerald-400/50">&bull;</span>
-            <span class="font-mono text-emerald-300 font-bold bg-black/40 px-1.5 py-0.5 rounded border border-white/10 text-[10px]">v1.0.0</span>
+            <span>Phil PARRIS <span class="text-slate-400 font-mono text-[10px]">(LH/LAN)</span></span>
+            <span class="text-slate-500">&bull;</span>
+            <span class="font-mono text-slate-200 font-semibold bg-black/30 px-1.5 py-0.5 rounded-none border border-white/10 text-[10px]">GSEA 26A</span>
+            <span class="font-mono text-[#009FE3] font-semibold bg-black/40 px-1.5 py-0.5 rounded-none border border-white/10 text-[10px]">V2.0.0</span>
           </span>
-          <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 select-none focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr) ↗">
+          <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 select-none focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr)">
             <img src="images/enac_logo_white.png" alt="ENAC" class="h-4.5 sm:h-5 w-auto object-contain shrink-0 opacity-80 hover:opacity-100 transition-opacity cursor-pointer" height="20">
           </a>
         </div>

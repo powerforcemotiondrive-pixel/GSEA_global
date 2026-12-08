@@ -50,6 +50,7 @@ const stageItems = [
   'index.html',
   'output.css',
   'data',
+  'fonts',
   'images',
   'imsmanifest.xml',
   'COPYRIGHT.md',

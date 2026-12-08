@@ -49,6 +49,7 @@ const includeList = [
   'index.html',
   'output.css',
   'data',
+  'fonts',
   'images'
 ].filter(item => fs.existsSync(path.join(rootDir, item)));
 

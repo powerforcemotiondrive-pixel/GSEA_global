@@ -1,6 +1,6 @@
 {
   "name": "enac-gsea-global",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "ENAC GSEA Global Student Hub — Unified Portal & SCORM 1.2 Package",
   "main": "index.html",
   "scripts": {

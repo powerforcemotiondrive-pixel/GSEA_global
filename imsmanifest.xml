@@ -32,6 +32,14 @@
       <file href="images/hub_culture.jpg" />
       <file href="images/hub_immersion.jpg" />
       <file href="images/enac_logo_white.png" />
+      <file href="images/enac_rf_logo.png" />
+      <file href="fonts/ibm-plex-sans-latin-400-normal.woff2" />
+      <file href="fonts/ibm-plex-sans-latin-500-normal.woff2" />
+      <file href="fonts/ibm-plex-sans-latin-600-normal.woff2" />
+      <file href="fonts/ibm-plex-sans-latin-700-normal.woff2" />
+      <file href="fonts/ibm-plex-mono-latin-400-normal.woff2" />
+      <file href="fonts/ibm-plex-mono-latin-500-normal.woff2" />
+      <file href="fonts/ibm-plex-mono-latin-600-normal.woff2" />
     </resource>
   </resources>
 </manifest>

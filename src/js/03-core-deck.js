@@ -21,33 +21,41 @@
     groupEl.innerHTML = options.map(function (opt) {
       var isAct = activeSem === opt.id;
       var cls = isAct
-        ? 'bg-emerald-600 text-white font-black shadow-xs'
-        : 'text-emerald-100/80 hover:text-white hover:bg-white/10 font-semibold';
+        ? 'text-white font-semibold border-b-2 border-[#009FE3]'
+        : 'text-slate-400 hover:text-white font-medium border-b-2 border-transparent';
       var disAttr = locked ? 'disabled ' : '';
-      return '<button type="button" onclick="window.setGlobalSemester(\'' + opt.id + '\')" ' + disAttr + 'class="px-2.5 py-1 rounded-md text-[11px] cursor-pointer transition-colors ' + cls + '">' + window.escHtml(opt.label) + '</button>';
+      return '<button type="button" role="tab" aria-selected="' + (isAct ? 'true' : 'false') + '" onclick="window.setGlobalSemester(\'' + opt.id + '\')" ' + disAttr + 'class="px-1 py-1 rounded-none text-xs font-mono transition-colors cursor-pointer ' + cls + '">' + window.escHtml(opt.label) + '</button>';
     }).join('');
   }
 
   function renderSidebarMenu(cards) {
     var menuEl = document.getElementById('deck-menu');
     if (!menuEl) return;
-    menuEl.innerHTML = cards.map(function (c) {
-      var isActive = c.idx === selectedIdx && searchQuery.trim().length < 2;
+    var searchActive = searchQuery.trim().length >= 2;
+    var html = [];
+
+    cards.forEach(function (c) {
+      if (c.idx === 0) {
+        html.push('<div class="px-3 pt-1 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">Gateway &amp; Courses</div>');
+      } else if (c.idx === 3) {
+        html.push('<div class="px-3 pt-2 mt-1.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-400 border-t border-slate-200/80">Study &amp; Media</div>');
+      }
+
+      var isActive = c.idx === selectedIdx && !searchActive;
       var stripCls = isActive
-        ? 'bg-emerald-900 text-white border-emerald-900 shadow-xs'
-        : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50';
-      var numCls = isActive
-        ? 'bg-emerald-500 text-white'
-        : 'bg-slate-100 text-slate-600 border border-slate-200';
-      var metaCls = isActive ? 'text-emerald-200' : 'text-slate-500';
-      return '<button type="button" onclick="window.selectGlobalCard(' + c.idx + ')" class="w-full px-2.5 py-2.5 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer transition-colors ' + stripCls + '">' +
-        '<div class="flex items-center gap-2 min-w-0">' +
-          '<span class="font-mono text-[10px] font-black px-1.5 py-0.5 rounded shrink-0 ' + numCls + '">' + window.escHtml(c.num) + '</span>' +
-          '<span class="text-xs font-bold truncate">' + window.escHtml(c.shortTitle) + '</span>' +
-        '</div>' +
-        '<span class="font-mono text-[10px] font-bold shrink-0 ' + metaCls + '">' + window.escHtml(c.meta) + '</span>' +
-      '</button>';
-    }).join('');
+        ? 'bg-white text-slate-900 font-semibold border-l-2 border-[#009FE3]'
+        : 'border-l-2 border-transparent text-slate-700 hover:bg-slate-200/70 hover:text-slate-900';
+      var numCls = isActive ? 'text-[#009FE3]' : 'text-slate-400';
+
+      html.push(
+        '<button type="button" onclick="window.selectGlobalCard(' + c.idx + ')" class="w-full px-3 py-1.5 rounded-none text-left flex items-baseline gap-2.5 text-[13px] cursor-pointer transition-colors ' + stripCls + '">' +
+          '<span class="font-mono tabular-nums text-[11px] shrink-0 ' + numCls + '">' + window.escHtml(c.num) + '</span>' +
+          '<span class="truncate">' + window.escHtml(c.shortTitle) + '</span>' +
+        '</button>'
+      );
+    });
+
+    menuEl.innerHTML = html.join('');
   }
 
   function renderSearchPanel(d) {
@@ -87,17 +95,17 @@
 
     var limited = hits.slice(0, 10);
     var gridHtml = limited.length === 0
-      ? '<div class="p-6 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-600">No links matched &ldquo;' + window.escHtml(searchQuery) + '&rdquo;. Try keywords such as <em>AG</em>, <em>AAS</em>, <em>AT</em>, <em>AP</em>, <em>TOEIC</em>, <em>Listening</em>, <em>Forum</em>, or <em>Immersion</em>.</div>'
+      ? '<div class="p-6 rounded-none bg-slate-50 border border-slate-200 text-center text-xs text-slate-600">No links matched &ldquo;' + window.escHtml(searchQuery) + '&rdquo;. Try keywords such as <em>AG</em>, <em>AAS</em>, <em>AT</em>, <em>AP</em>, <em>TOEIC</em>, <em>Listening</em>, <em>Forum</em>, or <em>Immersion</em>.</div>'
       : '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
           limited.map(function (h) {
-            return '<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">' +
+            return '<div class="px-3 py-4 sm:p-4 rounded-none bg-slate-50/60 border border-slate-200 flex flex-col justify-between gap-2">' +
               '<div>' +
-                '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">' + window.escHtml(h.tag) + '</span>' +
-                '<h3 class="text-xs sm:text-sm font-black text-slate-900 mt-1.5">' + window.escHtml(h.title) + '</h3>' +
+                '<span class="font-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-none bg-sky-50 text-[#0284c7] border border-sky-200">' + window.escHtml(h.tag) + '</span>' +
+                '<h3 class="text-xs sm:text-sm font-bold text-slate-900 mt-1.5">' + window.escHtml(h.title) + '</h3>' +
                 '<p class="text-[11.5px] text-slate-600 mt-1 leading-snug">' + window.escHtml(h.desc) + '</p>' +
               '</div>' +
-              '<div class="pt-1.5 border-t border-slate-200/70 flex justify-end">' +
-                '<a href="' + window.escHtml(h.url) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold no-underline transition-colors">' + window.escHtml(h.btn) + ' &rarr;</a>' +
+              '<div class="pt-2 border-t border-slate-200/70 flex justify-end">' +
+                '<a href="' + window.escHtml(h.url) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-none bg-[#009FE3] hover:bg-[#0284c7] active:bg-[#0369a1] text-white text-[11px] font-semibold no-underline transition-colors">' + window.escHtml(h.btn) + ' &rarr;</a>' +
               '</div>' +
             '</div>';
           }).join('') +
@@ -106,10 +114,10 @@
     return '<div class="space-y-4">' +
       '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">' +
         '<div>' +
-          '<span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">Quick Directory Search</span>' +
-          '<h2 class="text-lg font-black text-slate-900 mt-1">Results (' + hits.length + ') for &ldquo;' + window.escHtml(searchQuery) + '&rdquo;</h2>' +
+          '<span class="font-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-none bg-sky-50 text-[#0284c7] border border-sky-200">Quick Directory Search</span>' +
+          '<h2 class="text-lg font-bold tracking-tight text-slate-900 mt-1">Results (' + hits.length + ') for &ldquo;' + window.escHtml(searchQuery) + '&rdquo;</h2>' +
         '</div>' +
-        '<button type="button" onclick="window.clearGlobalSearch()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-bold text-slate-800 cursor-pointer">Clear Search</button>' +
+        '<button type="button" onclick="window.clearGlobalSearch()" class="px-3 py-1.5 rounded-none bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-semibold text-slate-800 cursor-pointer transition-colors">Clear Search</button>' +
       '</div>' +
       gridHtml +
     '</div>';
@@ -126,23 +134,11 @@
     var subEl = document.getElementById('deck-subtitle');
     if (subEl) subEl.textContent = activeCard.subtitle;
 
-    var badgeEl = document.getElementById('counter-badge');
-    if (badgeEl) badgeEl.textContent = (selectedIdx + 1) + ' of ' + cards.length;
-
-    var statusEl = document.getElementById('cohort-status-pill');
-    if (statusEl) {
-      statusEl.textContent = activeSem === 'all' ? 'Filter: All Semesters' : 'Cohort Filter: ' + activeSem.toUpperCase();
-    }
-
     var footerStatusEl = document.getElementById('footer-status');
     if (footerStatusEl) {
-      footerStatusEl.textContent = 'Active: ' + activeCard.shortTitle;
+      var semLabel = activeSem === 'all' ? 'All Semesters' : activeSem.toUpperCase();
+      footerStatusEl.textContent = 'Active: ' + activeCard.shortTitle + ' (' + semLabel + ')';
     }
-
-    var prevBtn = document.getElementById('prev-btn');
-    if (prevBtn) prevBtn.disabled = selectedIdx === 0;
-    var nextBtn = document.getElementById('next-btn');
-    if (nextBtn) nextBtn.disabled = selectedIdx === cards.length - 1;
 
     renderSemesterFilterBar();
     renderSidebarMenu(cards);

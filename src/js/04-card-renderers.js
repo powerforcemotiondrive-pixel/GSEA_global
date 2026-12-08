@@ -16,7 +16,7 @@
     var semesters = d.semesters || [];
 
     var semesterTiles = semesters.map(function (s) {
-      return '<a href="' + window.escHtml(s.materialsUrl) + '" target="_blank" rel="noopener noreferrer" class="min-h-[145px] sm:min-h-[165px] p-4 sm:p-5 rounded-none bg-[#009FE3] hover:bg-[#0284c7] active:bg-[#0369a1] text-white border border-[#0284c7] flex flex-col justify-between transition-colors no-underline">' +
+      return '<a href="' + window.escHtml(s.materialsUrl) + '" target="_blank" rel="noopener noreferrer" class="min-h-[115px] sm:min-h-[130px] p-3.5 sm:p-4 rounded-none bg-[#009FE3] hover:bg-[#0284c7] active:bg-[#0369a1] text-white border border-[#0284c7] flex flex-col justify-between transition-colors no-underline">' +
         '<div class="flex items-center justify-between gap-2">' +
           '<span class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-100">' + window.escHtml(s.code) + '</span>' +
           '<span class="font-mono text-sm text-white" aria-hidden="true">&rarr;</span>' +
@@ -52,7 +52,7 @@
         '</div>' +
       '</div>' +
 
-      '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">' +
+      '<div class="semester-access-grid grid grid-cols-2 sm:grid-cols-4 gap-3">' +
         semesterTiles +
       '</div>' +
     '</div>';

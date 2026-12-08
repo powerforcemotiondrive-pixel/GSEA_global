@@ -16,6 +16,18 @@
   <meta name="copyright" content="© 2026 Phil PARRIS. All Rights Reserved.">
   <title>ENAC GSEA Global Student Hub — Semesters 1–4</title>
   <link rel="stylesheet" href="output.css">
+  <style>
+    .semester-access-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .semester-access-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  </style>
   <script src="data/hub-links.js"></script>
 </head>
 <body class="min-h-screen flex items-center justify-center font-sans antialiased text-slate-900" style="background-color: #f1f5f9;">

@@ -24,6 +24,18 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
   <meta name="copyright" content="© 2026 Phil PARRIS. All Rights Reserved.">
   <title>ENAC GSEA Global Student Hub — Semesters 1–4</title>
   <link rel="stylesheet" href="output.css">
+  <style>
+    .semester-access-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .semester-access-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  </style>
   <script src="data/hub-links.js"></script>
 </head>
 <body class="min-h-screen flex items-center justify-center font-sans antialiased text-slate-900" style="background-color: #f1f5f9;">
@@ -498,7 +510,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
     var semesters = d.semesters || [];
 
     var semesterTiles = semesters.map(function (s) {
-      return '<a href="' + window.escHtml(s.materialsUrl) + '" target="_blank" rel="noopener noreferrer" class="min-h-[145px] sm:min-h-[165px] p-4 sm:p-5 rounded-none bg-[#009FE3] hover:bg-[#0284c7] active:bg-[#0369a1] text-white border border-[#0284c7] flex flex-col justify-between transition-colors no-underline">' +
+      return '<a href="' + window.escHtml(s.materialsUrl) + '" target="_blank" rel="noopener noreferrer" class="min-h-[115px] sm:min-h-[130px] p-3.5 sm:p-4 rounded-none bg-[#009FE3] hover:bg-[#0284c7] active:bg-[#0369a1] text-white border border-[#0284c7] flex flex-col justify-between transition-colors no-underline">' +
         '<div class="flex items-center justify-between gap-2">' +
           '<span class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-100">' + window.escHtml(s.code) + '</span>' +
           '<span class="font-mono text-sm text-white" aria-hidden="true">&rarr;</span>' +
@@ -534,7 +546,7 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
         '</div>' +
       '</div>' +
 
-      '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">' +
+      '<div class="semester-access-grid grid grid-cols-2 sm:grid-cols-4 gap-3">' +
         semesterTiles +
       '</div>' +
     '</div>';

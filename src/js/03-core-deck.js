@@ -67,10 +67,18 @@
     if (d.immersion && (d.immersion.title + ' ' + d.immersion.description).toLowerCase().indexOf(q) !== -1) {
       hits.push({ tag: 'IMMERSION', title: d.immersion.title, desc: d.immersion.description, url: d.immersion.actions[0].url, btn: 'Open Immersion Hub' });
     }
+    (d.documents || []).forEach(function (sec) {
+      (sec.items || []).forEach(function (item) {
+        var hay = (sec.category + ' ' + sec.title + ' ' + item.code + ' ' + item.title + ' ' + item.desc).toLowerCase();
+        if (hay.indexOf(q) !== -1) {
+          hits.push({ tag: sec.category + ' • ' + item.code, title: item.title, desc: item.desc, url: item.url, btn: 'Open PDF' });
+        }
+      });
+    });
 
     var limited = hits.slice(0, 10);
     var gridHtml = limited.length === 0
-      ? '<div class="p-6 rounded-none bg-slate-50 border border-slate-200 text-center text-xs text-slate-600">No links matched &ldquo;' + window.escHtml(searchQuery) + '&rdquo;. Try keywords such as <em>AG</em>, <em>AAS</em>, <em>AT</em>, <em>AP</em>, <em>TOEIC</em>, <em>Listening</em>, <em>Forum</em>, or <em>Immersion</em>.</div>'
+      ? '<div class="p-6 rounded-none bg-slate-50 border border-slate-200 text-center text-xs text-slate-600">No links matched &ldquo;' + window.escHtml(searchQuery) + '&rdquo;. Try keywords such as <em>AG</em>, <em>AAS</em>, <em>AT</em>, <em>AP</em>, <em>EASA</em>, <em>SERA</em>, <em>TOEIC</em>, <em>Listening</em>, <em>Forum</em>, or <em>Immersion</em>.</div>'
       : '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
           limited.map(function (h) {
             return '<div class="px-3 py-4 sm:p-4 rounded-none bg-slate-50/60 border border-slate-200 flex flex-col justify-between gap-2">' +

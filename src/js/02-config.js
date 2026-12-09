@@ -5,6 +5,9 @@
     var forumCount = (d.forums || []).length;
     var ssCount = (d.selfStudy || []).length;
     var semCount = (d.semesters || []).length;
+    var docCount = (d.documents || []).reduce(function (sum, sec) {
+      return sum + ((sec.items || []).length);
+    }, 0);
     return [
       {
         idx: 0,
@@ -75,6 +78,16 @@
         subtitle: '06 — Speaking Events, Mobility Prep & Daily Exposure',
         image: 'images/hub_immersion.jpg',
         meta: 'Immersion'
+      },
+      {
+        idx: 7,
+        num: '07',
+        tag: 'DOCUMENTS',
+        shortTitle: 'Documents',
+        title: 'ENAC Documents & Regulatory Reference Library',
+        subtitle: '07 — Documents & EASA Easy Access Rules',
+        image: 'images/hub_home.jpg',
+        meta: docCount + ' Docs'
       }
     ];
   }

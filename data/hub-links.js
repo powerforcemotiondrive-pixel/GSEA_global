@@ -248,5 +248,51 @@ window.GSEA_GLOBAL_DATA = {
         primary: false
       }
     ]
-  }
+  },
+  documents: [
+    {
+      id: 'easa',
+      category: 'EASA',
+      tag: 'EASA EASY ACCESS RULES',
+      title: 'EASA Regulatory Reference Library',
+      description: 'Official European Union Aviation Safety Agency (EASA) Easy Access Rules PDFs hosted on the ENAC Document Repository.',
+      items: [
+        {
+          code: 'REG. (EU) NO 139/2014',
+          title: 'Easy Access Rules for Aerodromes',
+          meta: 'Revision from April 2022 • 16.4 MB PDF',
+          desc: 'Requirements and administrative procedures related to aerodromes, certification, operations, and safety compliance.',
+          url: 'https://powerforcemotiondrive-pixel.github.io/ENAC_docs/EASA/EASA_EAR_Aerodromes_139-2014_Apr2022.pdf'
+        },
+        {
+          code: 'ATM / ANS',
+          title: 'Easy Access Rules for ATM/ANS',
+          meta: 'PDF Reference • 17.1 MB PDF',
+          desc: 'Common requirements for Air Traffic Management and Air Navigation Services providers and oversight.',
+          url: 'https://powerforcemotiondrive-pixel.github.io/ENAC_docs/EASA/EASA_EAR_ATM-ANS.pdf'
+        },
+        {
+          code: 'ATCO LICENSING',
+          title: 'Easy Access Rules for Air Traffic Controllers’ Licensing & Certification',
+          meta: 'November 2026 • 6.2 MB PDF',
+          desc: 'Technical requirements and administrative procedures relating to air traffic controllers’ licences, ratings, and certificates.',
+          url: 'https://powerforcemotiondrive-pixel.github.io/ENAC_docs/EASA/EASA_EAR_ATCO_Licensing_Certification_Nov2026.pdf'
+        },
+        {
+          code: 'SERA',
+          title: 'Easy Access Rules for Standardised European Rules of the Air (SERA)',
+          meta: 'PDF Reference • 4.4 MB PDF',
+          desc: 'Standardised European rules of the air and operational provisions regarding services and procedures in air navigation.',
+          url: 'https://powerforcemotiondrive-pixel.github.io/ENAC_docs/EASA/EASA_EAR_SERA.pdf'
+        },
+        {
+          code: 'REG. (EU) NO 376/2014',
+          title: 'Easy Access Rules for Occurrence Reporting',
+          meta: 'Revision from December 2022 • 2.0 MB PDF',
+          desc: 'Reporting, analysis, and follow-up of occurrences in civil aviation safety management.',
+          url: 'https://powerforcemotiondrive-pixel.github.io/ENAC_docs/EASA/EASA_EAR_Occurrence_Reporting_376-2014_Dec2022.pdf'
+        }
+      ]
+    }
+  ]
 };

@@ -261,6 +261,53 @@
     '</div>';
   }
 
+  function renderCard07Documents(d) {
+    var sections = d.documents || [];
+    var sectionHtml = sections.map(function (sec) {
+      var itemsHtml = (sec.items || []).map(function (item) {
+        return '<div class="bg-slate-50/60 border border-slate-200 rounded-none px-3 py-4 sm:p-4 flex flex-col justify-between gap-3">' +
+          '<div class="space-y-1.5">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-sky-50 text-[#0284c7] border border-sky-200">' + window.escHtml(item.code) + '</span>' +
+              '<span class="font-mono text-[10.5px] font-semibold text-slate-500">' + window.escHtml(item.meta || '') + '</span>' +
+            '</div>' +
+            '<h4 class="text-sm font-bold text-slate-900 leading-snug">' + window.escHtml(item.title) + '</h4>' +
+            '<p class="text-xs text-slate-600 leading-relaxed">' + window.escHtml(item.desc) + '</p>' +
+          '</div>' +
+          '<div class="pt-2.5 border-t border-slate-200/80 flex items-center justify-between gap-2">' +
+            '<span class="font-mono text-[10px] uppercase tracking-wider text-slate-400">' + window.escHtml(sec.category) + ' &bull; PDF</span>' +
+            '<a href="' + window.escHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-none bg-[#009FE3] hover:bg-[#0284c7] active:bg-[#0369a1] text-white text-xs font-semibold no-underline transition-colors">Open PDF &rarr;</a>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      return '<div class="space-y-3">' +
+        '<div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-none bg-white border border-slate-200 border-l-2 border-l-[#009FE3]">' +
+          '<div class="min-w-0">' +
+            '<div class="flex flex-wrap items-center gap-2">' +
+              '<span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-sky-50 text-[#0284c7] border border-sky-200">' + window.escHtml(sec.category) + '</span>' +
+              '<h3 class="text-sm sm:text-base font-bold text-slate-900">' + window.escHtml(sec.title) + '</h3>' +
+            '</div>' +
+            '<p class="text-xs text-slate-600 mt-1">' + window.escHtml(sec.description || '') + '</p>' +
+          '</div>' +
+          '<span class="font-mono text-[11px] font-semibold text-slate-500 shrink-0">' + (sec.items || []).length + ' PDFs</span>' +
+        '</div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">' + itemsHtml + '</div>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="space-y-4">' +
+      '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">' +
+        '<div>' +
+          '<span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-sky-50 text-[#0284c7] border border-sky-200">CARD 07 &bull; DOCUMENTS</span>' +
+          '<h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1">ENAC Documents &amp; Regulatory Reference Library</h2>' +
+        '</div>' +
+        '<span class="font-mono text-xs font-semibold text-slate-500">ENAC Docs Repository</span>' +
+      '</div>' +
+      sectionHtml +
+    '</div>';
+  }
+
   window.renderGlobalCard = function (card, activeSem, containerEl) {
     var d = window.GSEA_GLOBAL_DATA || {};
     if (card.idx === 0) containerEl.innerHTML = renderCard00Guide(d, activeSem);
@@ -269,6 +316,7 @@
     else if (card.idx === 3) containerEl.innerHTML = renderCard03SelfStudy(d);
     else if (card.idx === 4) containerEl.innerHTML = renderCard04News(d);
     else if (card.idx === 5) containerEl.innerHTML = renderCard05Culture(d);
-    else containerEl.innerHTML = renderCard06Immersion(d);
+    else if (card.idx === 6) containerEl.innerHTML = renderCard06Immersion(d);
+    else containerEl.innerHTML = renderCard07Documents(d);
   };
 })();

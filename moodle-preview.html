@@ -1,1026 +1,496 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!--
-    ==========================================================================
-    ENAC GSEA Global Student Hub — Moodle & 7-Hub Integration Preview Sandbox
-    Author & Architect: Phil PARRIS (ENAC — Département LH / LAN)
-    Protected under French Intellectual Property Code (Articles L.111-1 & L.121-1).
-    NOTE: Standalone GitHub Pages preview tool — intentionally excluded from SCORM.
-    ==========================================================================
-  -->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="author" content="Phil PARRIS">
-  <title>ENAC e-Campus Preview — GSEA 7-Hub Sandbox</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENAC GSEA Sandbox — Typographic Technical Plates</title>
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
+    *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+    body {
       margin: 0;
-      padding: 0;
-      height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      overflow: hidden;
+      color: #0f172a;
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(0, 159, 227, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 159, 227, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
     }
-    .sandbox-shell {
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sandbox-bar {
+      background: #0b1426;
+      color: #ffffff;
+      border-bottom: 2px solid #009fe3;
+      padding: 12px 24px;
       display: flex;
-      flex-direction: column;
-      height: 100vh;
-      width: 100vw;
-    }
-
-    /* Simulated ENAC e-Campus (Moodle) Bar */
-    .moodle-topbar {
-      background: #0b1324;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 8px 14px;
-      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
-      z-index: 40;
+      gap: 12px;
     }
-    .topbar-left {
+    .sandbox-title { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+    .sandbox-sub { font-size: 11px; color: #94a3b8; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      border: 1px solid #334155;
+      background: #162238;
+      color: #e2e8f0;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: #009fe3; color: #ffffff; }
+    .btn.active { background: #009fe3; border-color: #009fe3; color: #ffffff; }
+
+    .container { max-width: 1180px; margin: 24px auto; padding: 0 20px 40px; }
+    .section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0284c7;
+      margin-bottom: 10px;
+    }
+
+    /* Realistic Deck Card Context */
+    .deck-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 900px) { .deck-grid { grid-template-columns: 1fr; } }
+
+    .hero-text-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 22px 24px;
       display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .moodle-brand {
+    .eyebrow-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0284c7;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      padding: 4px 8px;
+      margin-bottom: 10px;
+    }
+    .hero-title { margin: 0 0 8px; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: #0f172a; }
+    .hero-desc { margin: 0 0 10px; font-size: 13.5px; line-height: 1.55; color: #334155; }
+    .hero-note { margin: 0; font-size: 12px; color: #64748b; }
+    .cta-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #a7f3d0;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .moodle-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 9999px;
-      background: #10b981;
-    }
-    .breadcrumb {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: #94a3b8;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .breadcrumb strong {
+      background: #009fe3;
       color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      font-size: 12.5px;
       font-weight: 700;
+      cursor: pointer;
+      align-self: flex-start;
     }
 
-    /* 7-Hub Switcher Pills */
-    .hub-switcher {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 3px;
-      overflow-x: auto;
-      max-width: 100%;
-    }
-    .hub-pill {
-      border: 1px solid transparent;
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 7px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .hub-pill:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-    }
-    .hub-pill.active {
-      color: #ffffff;
-      font-weight: 800;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
-    }
-    .hub-pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 9999px;
-      flex-shrink: 0;
-    }
-
-    /* Right Controls */
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .btn-back-global {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #047857;
-      color: #ffffff;
-      border: 1px solid rgba(167, 243, 208, 0.35);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, opacity 0.15s ease;
-    }
-    .btn-back-global:hover:not(:disabled) {
-      background: #065f46;
-    }
-    .btn-back-global:disabled {
-      opacity: 0.42;
-      cursor: default;
-    }
-    .ctrl-select, .ctrl-btn, .ctrl-link {
-      background: #1e293b;
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .ctrl-btn:hover, .ctrl-link:hover {
-      background: #334155;
-      color: #ffffff;
-    }
-    .ctrl-btn.active {
-      background: #064e3b;
-      border-color: #10b981;
-      color: #ecfdf5;
-    }
-
-    /* Experiment Drawer Bar */
-    .experiment-bar {
-      background: #111827;
-      border-bottom: 1px solid #334155;
-      padding: 8px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      color: #cbd5e1;
-      flex-shrink: 0;
-    }
-    .experiment-bar.hidden {
-      display: none;
-    }
-    .exp-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .exp-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      color: #e2e8f0;
-      user-select: none;
-    }
-    .exp-check input {
-      accent-color: #10b981;
-      width: 14px;
-      height: 14px;
-      cursor: pointer;
-    }
-    .exp-field {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-      color: #94a3b8;
-    }
-    .exp-status {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 9999px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #6ee7b7;
-      white-space: nowrap;
-    }
-    .exp-status.warn {
-      background: rgba(245, 158, 11, 0.15);
-      border-color: rgba(245, 158, 11, 0.4);
-      color: #fcd34d;
-    }
-
-    /* Stage & Loading Bar */
-    .stage-wrap {
+    /* Plate Slot */
+    .plate {
       position: relative;
-      flex: 1 1 0%;
-      background: #e2e8f0;
       overflow: hidden;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 24px;
     }
-    .loading-strip {
+    /* Option A: Dark Navy (Mockup Style) */
+    .plate-dark {
+      background: #0b1426;
+      border: 1px solid #1e293b;
+      border-left: 5px solid #009fe3;
+      color: #ffffff;
+    }
+    .plate-dark .plate-kicker {
+      display: inline-block;
+      border: 1px solid #334155;
+      color: #7dd3fc;
+      padding: 4px 10px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .plate-dark .plate-main { font-size: 32px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; color: #ffffff; margin: 12px 0 10px; }
+    .plate-dark .plate-pill {
+      display: inline-block;
+      background: #009fe3;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+    }
+    .plate-dark .plate-footer {
+      border-top: 1px solid #1e293b;
+      padding-top: 10px;
+      margin-top: 14px;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+    .plate-dark .plate-motif { color: rgba(0, 159, 227, 0.22); }
+
+    /* Option B: Light Blueprint */
+    .plate-light {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, rgba(0, 159, 227, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 159, 227, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #009fe3;
+      color: #0f172a;
+    }
+    .plate-light .plate-kicker {
+      display: inline-block;
+      border: 1px solid #bae6fd;
+      background: #f0f9ff;
+      color: #0284c7;
+      padding: 4px 10px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .plate-light .plate-main { font-size: 32px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; color: #0b1426; margin: 12px 0 10px; }
+    .plate-light .plate-pill {
+      display: inline-block;
+      background: #0b1426;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+    }
+    .plate-light .plate-footer {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 10px;
+      margin-top: 14px;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: #475569;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .plate-light .plate-motif { color: rgba(11, 20, 38, 0.1); }
+
+    /* Option C: Split Technical Dossier */
+    .plate-split {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #009fe3;
+      padding: 0;
+    }
+    .plate-split-top { padding: 20px 22px 14px; position: relative; flex: 1; }
+    .plate-split .plate-kicker {
+      display: inline-block;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      padding: 4px 10px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .plate-split .plate-main { font-size: 30px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; color: #0f172a; margin: 12px 0 10px; }
+    .plate-split .plate-pill {
+      display: inline-block;
+      background: #009fe3;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+    }
+    .plate-split .plate-footer {
+      background: #0b1426;
+      color: #cbd5e1;
+      padding: 10px 22px;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .plate-split .plate-motif { color: rgba(0, 159, 227, 0.16); }
+
+    .plate-motif {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #10b981, #38bdf8, #eab308);
-      z-index: 20;
-      opacity: 0;
+      right: 18px;
+      top: 18px;
+      width: 112px;
+      height: 112px;
       pointer-events: none;
-      transition: opacity 0.18s ease;
     }
-    .loading-strip.visible {
-      opacity: 1;
+
+    /* 4-Box Callouts Preview */
+    .callouts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 28px; }
+    @media (max-width: 760px) { .callouts-grid { grid-template-columns: 1fr; } }
+    .callout {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 3px solid #64748b;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
-    #preview-frame {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
+    .callout.sky { background: #f0f9ff; border-color: #bae6fd; border-left-color: #009fe3; }
+    .callout.emerald { border-left-color: #10b981; }
+    .callout.amber { background: #fffbeb; border-color: #fde68a; border-left-color: #f59e0b; }
+    .badge {
+      align-self: flex-start;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
       background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
     }
-    @media (max-width: 960px) {
-      .breadcrumb { display: none; }
-    }
+    .callout.sky .badge { background: #e0f2fe; border-color: #bae6fd; color: #0284c7; }
+    .callout.emerald .badge { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+    .callout.amber .badge { background: #fef3c7; border-color: #fde68a; color: #b45309; }
+    .callout p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #334155; }
+
+    /* Side-by-side comparison */
+    .compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 960px) { .compare-grid { grid-template-columns: 1fr; } }
+    .compare-label { font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; }
   </style>
 </head>
 <body>
-  <div class="sandbox-shell">
-    <header class="moodle-topbar">
-      <div class="topbar-left">
-        <div class="moodle-brand" title="Simulated ENAC e-Campus Preview Shell — Zero live files modified">
-          <span class="moodle-dot"></span>
-          <span>ENAC e-Campus Preview</span>
+  <div class="sandbox-bar">
+    <div>
+      <div class="sandbox-title">ENAC GSEA V2 &bull; Typographic Card Plate Sandbox</div>
+      <div class="sandbox-sub">Zero-image, zero-AI-look SVG/HTML plates &bull; Safe preview (no live hubs modified)</div>
+    </div>
+    <div class="controls">
+      <span class="mono" style="font-size:10.5px;color:#94a3b8;">STYLE:</span>
+      <button class="btn active" data-style="dark" onclick="setStyle('dark')">A: Dark Navy</button>
+      <button class="btn" data-style="light" onclick="setStyle('light')">B: Light Blueprint</button>
+      <button class="btn" data-style="split" onclick="setStyle('split')">C: Split Dossier</button>
+      <span class="mono" style="font-size:10.5px;color:#94a3b8;margin-left:8px;">CARD:</span>
+      <button class="btn active" data-card="0" onclick="setCard(0)">Noticeboard</button>
+      <button class="btn" data-card="1" onclick="setCard(1)">S1</button>
+      <button class="btn" data-card="2" onclick="setCard(2)">S2</button>
+      <button class="btn" data-card="3" onclick="setCard(3)">S3</button>
+      <button class="btn" data-card="4" onclick="setCard(4)">S4</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="mono section-label">Live Context Preview &bull; Landing Card + Plate + Aligned 4-Box Callouts</div>
+
+    <div class="deck-grid">
+      <div class="hero-text-card">
+        <div>
+          <span id="ctx-eyebrow" class="mono eyebrow-pill"></span>
+          <h2 id="ctx-title" class="hero-title"></h2>
+          <p id="ctx-desc" class="hero-desc"></p>
+          <p class="hero-note">Click the tabs below for the lesson plan, classroom activities, vocabulary, and study materials.</p>
         </div>
-        <div class="breadcrumb">
-          <span>GSEA English</span>
-          <span>&rsaquo;</span>
-          <strong id="crumb-active">Global Student Hub</strong>
-        </div>
+        <button class="cta-btn" type="button">Open Resources &rarr;</button>
       </div>
 
-      <nav class="hub-switcher" id="hub-switcher" aria-label="7-Hub Switcher"></nav>
+      <div id="main-plate-slot"></div>
+    </div>
 
-      <div class="topbar-right">
-        <button type="button" id="btn-back-global" class="btn-back-global" onclick="loadHub('global')" title="Jump back to Global Student Hub">
-          <span>&larr; Back to Global Hub</span>
-        </button>
-
-        <select id="admin-jump" class="ctrl-select" onchange="onAdminJump(this)" aria-label="Course Administration Views">
-          <option value="">Course Admin Views...</option>
-          <option value="s1-admin">Semester 1 Admin &amp; Rotas</option>
-          <option value="s2-admin">Semester 2 Admin &amp; Rotas</option>
-          <option value="s3-admin">Semester 3 Admin &amp; Rotas</option>
-        </select>
-
-        <button type="button" id="btn-toggle-exp" class="ctrl-btn active" onclick="toggleExperiments()" title="Show or hide live browser-only experiment toggles">
-          <span>Experiments</span>
-        </button>
-
-        <a id="btn-open-direct" class="ctrl-link" href="https://powerforcemotiondrive-pixel.github.io/GSEA_global/" target="_blank" rel="noopener noreferrer" title="Open active hub directly in a new tab">
-          <span>Direct &nearr;</span>
-        </a>
+    <div class="callouts-grid">
+      <div class="callout">
+        <span class="mono badge">Focus</span>
+        <p id="c-focus"></p>
       </div>
-    </header>
-
-    <section id="experiment-bar" class="experiment-bar" aria-label="Browser-Only Preview Experiments">
-      <div class="exp-group">
-        <label class="exp-field">
-          <span>Listening Hub Colour Lab:</span>
-          <select id="sel-studio-theme" class="ctrl-select" onchange="onStudioThemeChange()">
-            <option value="inherit" selected>Use Current Live (ATC Radar Teal)</option>
-            <option value="indigo">1. Deep Indigo / Soundwave (#312e81)</option>
-            <option value="teal">2. ATC Radar Teal (#115e59)</option>
-            <option value="plum">3. Muted Studio Plum (#4a2545)</option>
-            <option value="graphite">4. Warm Graphite + Terracotta (#292524)</option>
-          </select>
-        </label>
-
-        <label class="exp-field">
-          <span>All-Hub Palette:</span>
-          <select id="sel-palette" class="ctrl-select" onchange="reapplyLivePreview()">
-            <option value="live" selected>Current Live Colours</option>
-            <option value="option-a">Option A: Soft Airy Pastels (Charcoal Teachers)</option>
-            <option value="option-b">Option B: Muted Dusty Tones (Charcoal Teachers)</option>
-          </select>
-        </label>
-
-        <label class="exp-check" title="Leave Semesters 1, 2, and 3 in their original colours while previewing new colours on the rest">
-          <input type="checkbox" id="chk-keep-semesters" onchange="reapplyLivePreview()">
-          <span>Keep S1–S3 Unchanged</span>
-        </label>
-
-        <label class="exp-check" title="Route clicks inside the preview iframe to stay inside this sandbox">
-          <input type="checkbox" id="chk-intercept" checked onchange="reapplyLivePreview()">
-          <span>Intercept Hub Links in Sandbox</span>
-        </label>
-
-        <label class="exp-check" title="Temporarily preview a clickable BACK TO GLOBAL HUB popover on each hub top-left icon in browser memory only">
-          <input type="checkbox" id="chk-icon-hover" checked onchange="reapplyLivePreview()">
-          <span>Preview Top-Left Icon &ldquo;&larr; BACK TO GLOBAL HUB&rdquo;</span>
-        </label>
-
-        <label class="exp-check" title="Temporarily preview a subtle Global Hub pill inside the navigation ribbon">
-          <input type="checkbox" id="chk-ribbon-pill" checked onchange="reapplyLivePreview()">
-          <span>Preview Ribbon Pill</span>
-        </label>
-
-        <label class="exp-field">
-          <span>Tooltip Colour:</span>
-          <select id="sel-tooltip-theme" class="ctrl-select" onchange="reapplyLivePreview()">
-            <option value="emerald">Emerald Green (#047857)</option>
-            <option value="red">Aviation Red (#dc2626)</option>
-            <option value="slate">Dark Slate (#0f172a)</option>
-          </select>
-        </label>
-
-        <label class="exp-field">
-          <span>Cohort View (Global Hub):</span>
-          <select id="sel-cohort" class="ctrl-select" onchange="onCohortChange()">
-            <option value="all">All Semesters (S1–S4)</option>
-            <option value="s1">Semester 1 Only</option>
-            <option value="s2">Semester 2 Only</option>
-            <option value="s3">Semester 3 Only</option>
-            <option value="s4">Semester 4 Only</option>
-          </select>
-        </label>
+      <div class="callout sky">
+        <span class="mono badge">APC (Approche par Compétences)</span>
+        <p id="c-apc"></p>
       </div>
+      <div class="callout emerald">
+        <span class="mono badge">Why We Are Doing This</span>
+        <p id="c-why"></p>
+      </div>
+      <div class="callout amber">
+        <span class="mono badge">MTF</span>
+        <p id="c-mtf"></p>
+      </div>
+    </div>
 
-      <span id="exp-status" class="exp-status">Waiting for hub...</span>
-    </section>
-
-    <main class="stage-wrap">
-      <div id="loading-strip" class="loading-strip visible"></div>
-      <iframe id="preview-frame" title="ENAC GSEA Hub Preview Frame"></iframe>
-    </main>
+    <div class="mono section-label">Side-by-Side Plate Comparison (Current Card Across All 3 Styles)</div>
+    <div class="compare-grid">
+      <div>
+        <div class="mono compare-label">OPTION A &bull; DARK NAVY PLATE (MOCKUP)</div>
+        <div id="cmp-dark"></div>
+      </div>
+      <div>
+        <div class="mono compare-label">OPTION B &bull; LIGHT BLUEPRINT PLATE</div>
+        <div id="cmp-light"></div>
+      </div>
+      <div>
+        <div class="mono compare-label">OPTION C &bull; SPLIT TECHNICAL DOSSIER</div>
+        <div id="cmp-split"></div>
+      </div>
+    </div>
   </div>
 
   <script>
-    (function () {
-      var HUBS = [
-        {
-          id: 'global',
-          label: 'Global Hub',
-          fullName: 'Global Student Hub',
-          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_global/',
-          accent: '#047857',
-          dot: '#34d399',
-          primaryNav: true
-        },
-        {
-          id: 's1',
-          label: 'S1',
-          fullName: 'Semester 1 (AG + AT)',
-          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_semester_1/',
-          accent: '#c2410c',
-          dot: '#fb923c',
-          primaryNav: true
-        },
-        {
-          id: 's2',
-          label: 'S2',
-          fullName: 'Semester 2 (AG + AAS)',
-          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_Semester_2/',
-          accent: '#c2410c',
-          dot: '#fb923c',
-          primaryNav: true
-        },
-        {
-          id: 's3',
-          label: 'S3 (AT)',
-          fullName: 'Semester 3 (AT)',
-          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_semester_3/',
-          accent: '#b45309',
-          dot: '#fbbf24',
-          primaryNav: true
-        },
-        {
-          id: 'lexis',
-          label: 'Aero Lexis',
-          fullName: 'Aero Lexis Vocabulary Hub',
-          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_aero_lexis/',
-          accent: '#0369a1',
-          dot: '#38bdf8',
-          primaryNav: true
-        },
-        {
-          id: 'studio',
-          label: 'Audio Studio',
-          fullName: 'Audio Lab Studio',
-          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_studio/',
-          accent: '#0f766e',
-          dot: '#2dd4bf',
-          primaryNav: true
-        },
-        {
-          id: 'teachers',
-          label: 'Teachers',
-          fullName: 'Teachers Hub',
-          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_teachers/',
-          accent: '#334155',
-          dot: '#94a3b8',
-          primaryNav: true
-        },
-        {
-          id: 's1-admin',
-          label: 'S1 Admin',
-          fullName: 'Semester 1 Admin & Rotas',
-          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_semester_1/admin.html',
-          accent: '#334155',
-          dot: '#94a3b8',
-          primaryNav: false
-        },
-        {
-          id: 's2-admin',
-          label: 'S2 Admin',
-          fullName: 'Semester 2 Admin & Rotas',
-          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_Semester_2/admin.html',
-          accent: '#334155',
-          dot: '#94a3b8',
-          primaryNav: false
-        },
-        {
-          id: 's3-admin',
-          label: 'S3 Admin',
-          fullName: 'Semester 3 Admin & Rotas',
-          url: 'https://powerforcemotiondrive-pixel.github.io/GSEA_semester_3/admin.html',
-          accent: '#334155',
-          dot: '#94a3b8',
-          primaryNav: false
-        }
-      ];
-
-      var THEME_MAP = {
-        emerald: { bg: '#047857', border: '#6ee7b7', text: '#ffffff' },
-        red: { bg: '#dc2626', border: '#fca5a5', text: '#ffffff' },
-        slate: { bg: '#0f172a', border: '#94a3b8', text: '#ffffff' }
-      };
-
-      var PALETTES = {
-        'option-a': {
-          global: {
-            headerBg: '#d8f3dc', headerBorder: '#b7e4c7', headerText: '#1b4332', subText: '#2d6a4f',
-            ribbonBg: '#ebf8ee', ribbonBorder: '#b7e4c7', ribbonText: '#1b4332',
-            iconBg: '#52b788', iconText: '#ffffff', accentBg: '#2d6a4f', accentText: '#ffffff',
-            chipBg: 'rgba(255,255,255,0.82)', chipBorder: 'rgba(27,67,50,0.22)', chipText: '#1b4332',
-            footerBg: '#ebf8ee', footerText: '#2d6a4f', isLight: true
-          },
-          lexis: {
-            headerBg: '#dbeafe', headerBorder: '#bfdbfe', headerText: '#1e3a5f', subText: '#2c5282',
-            ribbonBg: '#eff6ff', ribbonBorder: '#bfdbfe', ribbonText: '#1e3a5f',
-            iconBg: '#60a5fa', iconText: '#ffffff', accentBg: '#2563eb', accentText: '#ffffff',
-            chipBg: 'rgba(255,255,255,0.85)', chipBorder: 'rgba(30,58,95,0.2)', chipText: '#1e3a5f',
-            footerBg: '#eff6ff', footerText: '#2c5282', isLight: true
-          },
-          studio: {
-            headerBg: '#fef3c7', headerBorder: '#fde68a', headerText: '#451a03', subText: '#78350f',
-            ribbonBg: '#fffbeb', ribbonBorder: '#fde68a', ribbonText: '#451a03',
-            iconBg: '#d97706', iconText: '#ffffff', accentBg: '#92400e', accentText: '#ffffff',
-            chipBg: 'rgba(255,255,255,0.86)', chipBorder: 'rgba(69,26,3,0.2)', chipText: '#451a03',
-            footerBg: '#fffbeb', footerText: '#78350f', isLight: true
-          },
-          semester: {
-            headerBg: '#ede9fe', headerBorder: '#ddd6fe', headerText: '#2e1065', subText: '#4c1d95',
-            ribbonBg: '#f5f3ff', ribbonBorder: '#ddd6fe', ribbonText: '#2e1065',
-            iconBg: '#8b5cf6', iconText: '#ffffff', accentBg: '#5b21b6', accentText: '#ffffff',
-            chipBg: 'rgba(255,255,255,0.84)', chipBorder: 'rgba(46,16,101,0.2)', chipText: '#2e1065',
-            footerBg: '#f5f3ff', footerText: '#4c1d95', isLight: true
-          },
-          teachers: {
-            headerBg: '#334155', headerBorder: '#1e293b', headerText: '#f8fafc', subText: '#cbd5e1',
-            ribbonBg: '#1e293b', ribbonBorder: '#0f172a', ribbonText: '#e2e8f0',
-            iconBg: '#64748b', iconText: '#ffffff', accentBg: '#475569', accentText: '#ffffff',
-            chipBg: 'rgba(255,255,255,0.1)', chipBorder: 'rgba(255,255,255,0.2)', chipText: '#f8fafc',
-            footerBg: '#1e293b', footerText: '#cbd5e1', isLight: false
-          }
-        },
-        'option-b': {
-          global: {
-            headerBg: '#3d6356', headerBorder: '#2a463c', headerText: '#f8fafc', subText: '#d1fae5',
-            ribbonBg: '#2a463c', ribbonBorder: '#1f342d', ribbonText: '#ecfdf5',
-            iconBg: '#5a8f7b', iconText: '#ffffff', accentBg: '#528773', accentText: '#ffffff',
-            chipBg: 'rgba(0,0,0,0.28)', chipBorder: 'rgba(255,255,255,0.2)', chipText: '#f8fafc',
-            footerBg: '#2a463c', footerText: '#d1fae5', isLight: false
-          },
-          lexis: {
-            headerBg: '#466582', headerBorder: '#30475e', headerText: '#f8fafc', subText: '#dbeafe',
-            ribbonBg: '#30475e', ribbonBorder: '#223344', ribbonText: '#eff6ff',
-            iconBg: '#698db0', iconText: '#ffffff', accentBg: '#5b81a6', accentText: '#ffffff',
-            chipBg: 'rgba(0,0,0,0.28)', chipBorder: 'rgba(255,255,255,0.2)', chipText: '#f8fafc',
-            footerBg: '#30475e', footerText: '#dbeafe', isLight: false
-          },
-          studio: {
-            headerBg: '#7d6b47', headerBorder: '#594b31', headerText: '#fffbeb', subText: '#fef3c7',
-            ribbonBg: '#594b31', ribbonBorder: '#423724', ribbonText: '#fef9c3',
-            iconBg: '#b89f6b', iconText: '#1c1917', accentBg: '#a18652', accentText: '#ffffff',
-            chipBg: 'rgba(0,0,0,0.28)', chipBorder: 'rgba(255,255,255,0.2)', chipText: '#fffbeb',
-            footerBg: '#594b31', footerText: '#fef3c7', isLight: false
-          },
-          semester: {
-            headerBg: '#554e68', headerBorder: '#3c364a', headerText: '#f8fafc', subText: '#ede9fe',
-            ribbonBg: '#3c364a', ribbonBorder: '#2b2636', ribbonText: '#f5f3ff',
-            iconBg: '#7b7196', iconText: '#ffffff', accentBg: '#6a6085', accentText: '#ffffff',
-            chipBg: 'rgba(0,0,0,0.28)', chipBorder: 'rgba(255,255,255,0.2)', chipText: '#f8fafc',
-            footerBg: '#3c364a', footerText: '#ede9fe', isLight: false
-          },
-          teachers: {
-            headerBg: '#2d333b', headerBorder: '#1f242a', headerText: '#f8fafc', subText: '#cbd5e1',
-            ribbonBg: '#1f242a', ribbonBorder: '#161a1f', ribbonText: '#e2e8f0',
-            iconBg: '#525c68', iconText: '#ffffff', accentBg: '#444c56', accentText: '#ffffff',
-            chipBg: 'rgba(255,255,255,0.08)', chipBorder: 'rgba(255,255,255,0.18)', chipText: '#f8fafc',
-            footerBg: '#1f242a', footerText: '#cbd5e1', isLight: false
-          }
-        }
-      };
-
-      var STUDIO_LAB_THEMES = {
-        indigo: {
-          headerBg: '#312e81', headerBorder: '#1e1b4b', headerText: '#f8fafc', subText: '#c7d2fe',
-          ribbonBg: '#1e1b4b', ribbonBorder: '#151238', ribbonText: '#e0e7ff',
-          iconBg: '#6366f1', iconText: '#ffffff', accentBg: '#4f46e5', accentText: '#ffffff',
-          chipBg: 'rgba(15,13,45,0.55)', chipBorder: 'rgba(199,210,254,0.28)', chipText: '#e0e7ff',
-          footerBg: '#1e1b4b', footerText: '#c7d2fe',
-          badgeBg: '#eef2ff', badgeBorder: '#c7d2fe', badgeText: '#312e81', dotColor: '#818cf8',
-          isLight: false
-        },
-        teal: {
-          headerBg: '#115e59', headerBorder: '#0c3c3a', headerText: '#f8fafc', subText: '#99f6e4',
-          ribbonBg: '#0c3c3a', ribbonBorder: '#082928', ribbonText: '#ccfbf1',
-          iconBg: '#14b8a6', iconText: '#042f2e', accentBg: '#0d9488', accentText: '#ffffff',
-          chipBg: 'rgba(4,47,46,0.55)', chipBorder: 'rgba(153,246,228,0.28)', chipText: '#ccfbf1',
-          footerBg: '#0c3c3a', footerText: '#99f6e4',
-          badgeBg: '#f0fdfa', badgeBorder: '#99f6e4', badgeText: '#115e59', dotColor: '#2dd4bf',
-          isLight: false
-        },
-        plum: {
-          headerBg: '#4a2545', headerBorder: '#30172d', headerText: '#faf5ff', subText: '#f5d0fe',
-          ribbonBg: '#30172d', ribbonBorder: '#210f1f', ribbonText: '#fae8ff',
-          iconBg: '#a855f7', iconText: '#ffffff', accentBg: '#9333ea', accentText: '#ffffff',
-          chipBg: 'rgba(33,15,31,0.58)', chipBorder: 'rgba(245,208,254,0.28)', chipText: '#fae8ff',
-          footerBg: '#30172d', footerText: '#f5d0fe',
-          badgeBg: '#faf5ff', badgeBorder: '#e9d5ff', badgeText: '#581c87', dotColor: '#c084fc',
-          isLight: false
-        },
-        graphite: {
-          headerBg: '#292524', headerBorder: '#1c1917', headerText: '#fafaf9', subText: '#d6d3d1',
-          ribbonBg: '#1c1917', ribbonBorder: '#0c0a09', ribbonText: '#e7e5e4',
-          iconBg: '#c26d53', iconText: '#ffffff', accentBg: '#c26d53', accentText: '#ffffff',
-          chipBg: 'rgba(12,10,9,0.55)', chipBorder: 'rgba(214,211,209,0.22)', chipText: '#e7e5e4',
-          footerBg: '#1c1917', footerText: '#d6d3d1',
-          badgeBg: '#fef2ee', badgeBorder: '#f0c4b6', badgeText: '#7c2d12', dotColor: '#d98a70',
-          isLight: false
-        }
-      };
-
-      function getPaletteSpec(paletteId, hubId) {
-        if (hubId === 'studio') {
-          var studioChoice = document.getElementById('sel-studio-theme').value;
-          if (studioChoice && studioChoice !== 'inherit' && STUDIO_LAB_THEMES[studioChoice]) {
-            return STUDIO_LAB_THEMES[studioChoice];
-          }
-        }
-        var set = PALETTES[paletteId];
-        if (!set) return null;
-        if (hubId === 'global') return set.global;
-        if (hubId === 'lexis') return set.lexis;
-        if (hubId === 'studio') return set.studio;
-        if (hubId === 'teachers') return set.teachers;
-        if (hubId === 's1' || hubId === 's2' || hubId === 's3' || hubId === 's1-admin' || hubId === 's2-admin' || hubId === 's3-admin') {
-          if (document.getElementById('chk-keep-semesters').checked) return null;
-          return set.semester;
-        }
-        return null;
+    const cards = [
+      {
+        eyebrow: "Semester 3 • Noticeboard",
+        title: "Student Noticeboard",
+        desc: "Welcome to Semester 3 Technical English (LV125E)! Here is your home bulletin for weekly lessons, EASA regulations, MTF ICAO Level 4 exam preparation, and study resources.",
+        kicker: "ENAC • LV125E",
+        plateMain: "GSEA25A",
+        platePill: "SEMESTER 3",
+        plateFooter: "TECHNICAL ENGLISH • AT TRACK",
+        motif: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><circle cx="50" cy="50" r="38" stroke-dasharray="4 4"/><line x1="50" y1="5" x2="50" y2="95"/><line x1="5" y1="50" x2="95" y2="50"/><circle cx="50" cy="50" r="14"/></svg>',
+        focus: "Module 1 builds live EASA PDF navigation & operational speaking. Module 2 prepares you for the ICAO MTF exam.",
+        apc: "We use Approche par Compétences (APC): you are assessed on real operational communication rather than memorizing theory.",
+        why: "Prepares future GSEA / TSEEAC officers to read European regulations fast and brief teams clearly in English.",
+        mtf: "Every session connects regulatory reading directly to timed MTF spoken tasks."
+      },
+      {
+        eyebrow: "Module 1 • EASA Docs • Session 1",
+        title: "Session 1 - EASA Document Architecture & Regulatory Hierarchy",
+        desc: "Learn how European aviation rules are structured and how to navigate live EASA PDFs without getting lost in legal text.",
+        kicker: "MODULE 1 • SESSION 01",
+        plateMain: "EASA STACK",
+        platePill: "IR • AMC • GM",
+        plateFooter: "REG. (EU) 2017/373 • PART-ATM/ANS",
+        motif: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="14" width="72" height="14"/><rect x="14" y="34" width="72" height="14"/><rect x="14" y="54" width="72" height="14"/><rect x="14" y="74" width="72" height="14"/></svg>',
+        focus: "Hour 1: 4-tier EASA stack, Level 1 vs. Level 2 findings & live PDF walkthrough. Hour 2: MTF Speaking Studio.",
+        apc: "We use Approche par Compétences (APC): explaining EASA rules in plain English without reading from the screen.",
+        why: "Knowing where law stops and guidance starts prevents costly audit misunderstandings.",
+        mtf: "Builds fast document scanning and clear 60–90s spoken summaries."
+      },
+      {
+        eyebrow: "Module 1 • EASA Docs • Session 2",
+        title: "Session 2 - Decoding the EASA Alphanumeric Matrix",
+        desc: "Decode any EASA reference code in two seconds using the Postal Code / GPS method and look up six live operational scenarios.",
+        kicker: "MODULE 1 • SESSION 02",
+        plateMain: "ADR.OPS.B",
+        platePill: "GPS CODE",
+        plateFooter: "PART • SUBPART • SECTION • RULE",
+        motif: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="12" y="12" width="34" height="34"/><rect x="54" y="12" width="34" height="34"/><rect x="12" y="54" width="34" height="34"/><rect x="54" y="54" width="34" height="34"/></svg>',
+        focus: "Hour 1: Decoding .AR., .OR., .OPS. & SERA + 6 live lookups. Hour 2: 4 incident news texts + Rule Match.",
+        apc: "We use Approche par Compétences (APC): using the PDF Bookmark Tree to cite exact rule coordinates live.",
+        why: "Instant code decoding tells you whether a rule targets DSAC, the ANSP, or shift staff.",
+        mtf: "Directly trains the MTF Text Exercise: vocabulary from context and spoken paraphrasing."
+      },
+      {
+        eyebrow: "Module 1 • EASA Docs • Session 3",
+        title: "Session 3 - The Language of Obligation & Picture Investigation",
+        desc: "Separate mandatory Hard Law (shall) from Soft Law (should) and discretionary options (may), then describe 4 aeronautical scenes.",
+        kicker: "MODULE 1 • SESSION 03",
+        plateMain: "SHALL / MAY",
+        platePill: "MODAL FORCE",
+        plateFooter: "PART-ATCO • ADR • PART-CAT • SERA",
+        motif: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><polygon points="50,10 90,82 10,82"/><line x1="50" y1="36" x2="50" y2="58"/><circle cx="50" cy="70" r="2" fill="currentColor"/></svg>',
+        focus: "Hour 1: Traffic-signal modal force & 4 Part-ATCO Audit Cards. Hour 2: 4 operational pictures + EASA rule proof.",
+        apc: "We use Approche par Compétences (APC): using shall / should / may to justify real operational decisions.",
+        why: "Confusing shall with should or may leads directly to Level 1 audit findings.",
+        mtf: "Directly trains the MTF Picture Exercise: 5-step spatial description and immediate decisions."
+      },
+      {
+        eyebrow: "Module 1 • Safety, Audits & FE • Session 4",
+        title: "Session 4 - Navigating AMC & GM & Incident Case Studies",
+        desc: "Execute a 3-step EASA search (IR → AMC → GM) to resolve four urgent Ops Desk crises, then brief four real-world aviation incidents.",
+        kicker: "MODULE 1 • SESSION 04",
+        plateMain: "IR → GM",
+        platePill: "OPS DESK",
+        plateFooter: "AIR CANADA 759 • TENERIFE • NATS • ASIANA",
+        motif: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="15" y="14" width="70" height="18"/><path d="M50 32 L50 48"/><rect x="15" y="48" width="70" height="18"/><path d="M50 66 L50 82"/><polyline points="42,74 50,82 58,74"/></svg>',
+        focus: "Hour 1: 3-step IR → AMC → GM search + back-to-back phone roleplays. Hour 2: 4 historical incident case studies.",
+        apc: "We use Approche par Compétences (APC): raiding AMC/GM to guide stressed ops staff calmly over the phone.",
+        why: "High-level Implementing Rules are too broad during a live crisis; solutions live in AMC & GM.",
+        mtf: "Trains structured 3-minute operational briefings with clear safety takeaways."
       }
+    ];
 
-      function buildPaletteCss(p) {
-        var gridInk = p.isLight ? 'rgba(15, 23, 42, 0.045)' : 'rgba(255, 255, 255, 0.05)';
-        var bgTexture = 'linear-gradient(to right, ' + gridInk + ' 1px, transparent 1px), linear-gradient(to bottom, ' + gridInk + ' 1px, transparent 1px)';
-        return [
-          '#deck-header, #portal-header, header.textured-surface, .textured-header, .textured-surface {',
-          '  background-color: ' + p.headerBg + ' !important;',
-          '  background-image: ' + bgTexture + ' !important;',
-          '  background-size: 16px 16px !important;',
-          '  border-color: ' + p.headerBorder + ' !important;',
-          '  color: ' + p.headerText + ' !important;',
-          '  box-shadow: none !important;',
-          '}',
-          '#deck-header h1, #portal-header h1, header.textured-surface .brand, #deck-main-title, #header-main-title {',
-          '  color: ' + p.headerText + ' !important;',
-          '}',
-          '#deck-subtitle, #portal-header span, header.textured-surface .deck-subtitle {',
-          '  color: ' + p.subText + ' !important;',
-          '}',
-          '#deck-icon-box, .header-icon-box, #deck-header .bg-sky-500, #deck-header .bg-emerald-600 {',
-          '  background: ' + p.iconBg + ' !important;',
-          '  background-color: ' + p.iconBg + ' !important;',
-          '  color: ' + p.iconText + ' !important;',
-          '}',
-          '#deck-icon-box svg, .header-icon-box svg, #deck-header .bg-sky-500 svg, #deck-header .bg-emerald-600 svg, .brand-icon {',
-          '  color: ' + p.iconText + ' !important;',
-          '}',
-          '.callsign-dot {',
-          '  background: ' + (p.dotColor || p.iconBg) + ' !important;',
-          '}',
-          '.guide-tag {',
-          '  background: ' + (p.badgeBg || p.chipBg) + ' !important;',
-          '  border-color: ' + (p.badgeBorder || p.chipBorder) + ' !important;',
-          '  color: ' + (p.badgeText || p.headerText) + ' !important;',
-          '}',
-          '.guide-step-badge {',
-          '  background: ' + p.accentBg + ' !important;',
-          '  color: ' + p.accentText + ' !important;',
-          '}',
-          '#deck-header .beta-pill {',
-          '  background: ' + p.accentBg + ' !important;',
-          '  color: ' + p.accentText + ' !important;',
-          '}',
-          '#prev-btn, #counter-badge, #deck-portfolio-btn, #header-mastery-pill, #cohort-status-pill, .deck-nav-btn:not(.primary), .deck-counter, .deck-progress-pill, #deck-header button[onclick*="openCardDrawer"] {',
-          '  background: ' + p.chipBg + ' !important;',
-          '  background-color: ' + p.chipBg + ' !important;',
-          '  border-color: ' + p.chipBorder + ' !important;',
-          '  color: ' + p.chipText + ' !important;',
-          '}',
-          '#next-btn, #next-card-btn, .deck-nav-btn.primary {',
-          '  background: ' + p.accentBg + ' !important;',
-          '  background-color: ' + p.accentBg + ' !important;',
-          '  border-color: ' + p.accentBg + ' !important;',
-          '  color: ' + p.accentText + ' !important;',
-          '}',
-          '#flight-deck-ribbon, #semester-nav-bar, .flight-deck-ribbon {',
-          '  background: ' + p.ribbonBg + ' !important;',
-          '  background-color: ' + p.ribbonBg + ' !important;',
-          '  border-color: ' + p.ribbonBorder + ' !important;',
-          '  color: ' + p.ribbonText + ' !important;',
-          '}',
-          '#flight-deck-ribbon span, #flight-deck-ribbon .ribbon-label, #flight-deck-ribbon .ribbon-meta {',
-          '  color: ' + p.ribbonText + ' !important;',
-          '}',
-          '#flight-deck-ribbon a.ribbon-callsign, #flight-deck-ribbon #promo-callsign-badge, #flight-deck-ribbon a[href*="e-campus"] {',
-          '  background: ' + p.chipBg + ' !important;',
-          '  border-color: ' + p.chipBorder + ' !important;',
-          '  color: ' + p.chipText + ' !important;',
-          '}',
-          '#flight-deck-ribbon a[href*="e-campus"] span, #flight-deck-ribbon #promo-badge-text {',
-          '  color: ' + p.chipText + ' !important;',
-          '}',
-          '#flight-deck-ribbon [role="tablist"], #semester-selector-group, .flight-deck-ribbon nav {',
-          '  background: ' + p.chipBg + ' !important;',
-          '  border-color: ' + p.chipBorder + ' !important;',
-          '}',
-          '#flight-deck-ribbon [role="tablist"] button, #flight-deck-ribbon nav button {',
-          '  color: ' + p.ribbonText + ' !important;',
-          '}',
-          '#flight-deck-ribbon [role="tablist"] button[aria-selected="true"], #flight-deck-ribbon nav button.active, #flight-deck-ribbon .bg-emerald-600, #flight-deck-ribbon .bg-sky-500, #flight-deck-ribbon .bg-sky-600 {',
-          '  background: ' + p.accentBg + ' !important;',
-          '  background-color: ' + p.accentBg + ' !important;',
-          '  color: ' + p.accentText + ' !important;',
-          '}',
-          '#flight-deck-ribbon [role="tablist"] button[aria-selected="true"] *, #flight-deck-ribbon nav button.active * {',
-          '  color: ' + p.accentText + ' !important;',
-          '}',
-          '#global-lex-search, #global-quick-search {',
-          '  background: ' + p.chipBg + ' !important;',
-          '  border-color: ' + p.chipBorder + ' !important;',
-          '  color: ' + p.chipText + ' !important;',
-          '}',
-          '.menu-card-item.active, .flight-strip.active {',
-          '  background: ' + p.accentBg + ' !important;',
-          '  border-color: ' + p.accentBg + ' !important;',
-          '  color: ' + p.accentText + ' !important;',
-          '}',
-          '.menu-card-item.active *, .flight-strip.active * {',
-          '  color: ' + p.accentText + ' !important;',
-          '}',
-          'footer, .deck-canvas-footer {',
-          '  background: ' + p.footerBg + ' !important;',
-          '  background-color: ' + p.footerBg + ' !important;',
-          '  border-color: ' + p.ribbonBorder + ' !important;',
-          '  color: ' + p.footerText + ' !important;',
-          '}',
-          '.deck-footer-right {',
-          '  color: ' + p.footerText + ' !important;',
-          '}',
-          'footer a { color: ' + (p.isLight ? p.accentBg : '#a7f3d0') + ' !important; }'
-        ].join('\n');
+    let activeStyle = 'dark';
+    let activeCard = 0;
+
+    function buildPlate(card, style) {
+      if (style === 'split') {
+        return `
+          <div class="plate plate-split">
+            <div class="plate-split-top">
+              <div class="plate-motif">${card.motif}</div>
+              <span class="mono plate-kicker">${card.kicker}</span>
+              <div class="plate-main">${card.plateMain}</div>
+              <span class="mono plate-pill">${card.platePill}</span>
+            </div>
+            <div class="mono plate-footer">
+              <span>${card.plateFooter}</span>
+              <span style="color:#38bdf8;">GSEA25A</span>
+            </div>
+          </div>
+        `;
       }
+      const cls = style === 'light' ? 'plate-light' : 'plate-dark';
+      return `
+        <div class="plate ${cls}">
+          <div class="plate-motif">${card.motif}</div>
+          <div>
+            <span class="mono plate-kicker">${card.kicker}</span>
+            <div class="plate-main">${card.plateMain}</div>
+            <span class="mono plate-pill">${card.platePill}</span>
+          </div>
+          <div class="mono plate-footer">${card.plateFooter}</div>
+        </div>
+      `;
+    }
 
-      var activeHubId = 'global';
-      var frame = document.getElementById('preview-frame');
-      var loadingStrip = document.getElementById('loading-strip');
-      var expStatus = document.getElementById('exp-status');
+    function render() {
+      const c = cards[activeCard];
+      document.getElementById('ctx-eyebrow').textContent = c.eyebrow;
+      document.getElementById('ctx-title').textContent = c.title;
+      document.getElementById('ctx-desc').textContent = c.desc;
+      document.getElementById('c-focus').textContent = c.focus;
+      document.getElementById('c-apc').textContent = c.apc;
+      document.getElementById('c-why').textContent = c.why;
+      document.getElementById('c-mtf').textContent = c.mtf;
 
-      function getHubById(id) {
-        return HUBS.find(function (h) { return h.id === id; }) || HUBS[0];
-      }
+      document.getElementById('main-plate-slot').innerHTML = buildPlate(c, activeStyle);
+      document.getElementById('cmp-dark').innerHTML = buildPlate(c, 'dark');
+      document.getElementById('cmp-light').innerHTML = buildPlate(c, 'light');
+      document.getElementById('cmp-split').innerHTML = buildPlate(c, 'split');
 
-      function matchHubByUrl(rawHref) {
-        if (!rawHref) return null;
-        var norm = String(rawHref).trim().toLowerCase().replace(/\/+$/, '');
-        if (norm.indexOf('/gsea_global') !== -1) return getHubById('global');
-        if (norm.indexOf('/gsea_semester_1/admin.html') !== -1) return getHubById('s1-admin');
-        if (norm.indexOf('/gsea_semester_2/admin.html') !== -1) return getHubById('s2-admin');
-        if (norm.indexOf('/gsea_semester_3/admin.html') !== -1) return getHubById('s3-admin');
-        if (norm.indexOf('/gsea_semester_1') !== -1) return getHubById('s1');
-        if (norm.indexOf('/gsea_semester_2') !== -1) return getHubById('s2');
-        if (norm.indexOf('/gsea_semester_3') !== -1) return getHubById('s3');
-        if (norm.indexOf('/gsea_aero_lexis') !== -1) return getHubById('lexis');
-        if (norm.indexOf('/studio') !== -1) return getHubById('studio');
-        if (norm.indexOf('/gsea_teachers') !== -1) return getHubById('teachers');
-        return null;
-      }
-
-      function renderSwitcher() {
-        var nav = document.getElementById('hub-switcher');
-        nav.innerHTML = '';
-        HUBS.filter(function (h) { return h.primaryNav; }).forEach(function (hub) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'hub-pill' + (hub.id === activeHubId ? ' active' : '');
-          if (hub.id === activeHubId) {
-            btn.style.backgroundColor = hub.accent;
-            btn.style.borderColor = 'rgba(255,255,255,0.28)';
-          }
-          var dot = document.createElement('span');
-          dot.className = 'hub-pill-dot';
-          dot.style.backgroundColor = hub.dot;
-          var lbl = document.createElement('span');
-          lbl.textContent = hub.label;
-          btn.appendChild(dot);
-          btn.appendChild(lbl);
-          btn.onclick = function () { loadHub(hub.id); };
-          nav.appendChild(btn);
-        });
-      }
-
-      function buildTargetUrl(hub) {
-        var url = hub.url;
-        var cohort = document.getElementById('sel-cohort').value;
-        if (hub.id === 'global' && cohort && cohort !== 'all') {
-          url += '?semester=' + encodeURIComponent(cohort);
-        }
-        return url;
-      }
-
-      window.loadHub = function (id) {
-        var hub = getHubById(id);
-        activeHubId = hub.id;
-        var targetUrl = buildTargetUrl(hub);
-
-        document.getElementById('crumb-active').textContent = hub.fullName;
-        document.getElementById('btn-back-global').disabled = hub.id === 'global';
-        document.getElementById('btn-open-direct').href = targetUrl;
-
-        var adminSel = document.getElementById('admin-jump');
-        adminSel.value = hub.primaryNav ? '' : hub.id;
-
-        if (window.location.hash !== '#hub=' + hub.id) {
-          try { history.replaceState(null, '', '#hub=' + hub.id); } catch (e) {}
-        }
-
-        renderSwitcher();
-        loadingStrip.classList.add('visible');
-        frame.src = targetUrl;
-      };
-
-      window.onAdminJump = function (sel) {
-        if (sel.value) {
-          loadHub(sel.value);
-        }
-      };
-
-      window.onCohortChange = function () {
-        if (activeHubId === 'global') {
-          loadHub('global');
-        }
-      };
-
-      window.onStudioThemeChange = function () {
-        if (activeHubId !== 'studio') {
-          loadHub('studio');
-        } else {
-          reapplyLivePreview();
-        }
-      };
-
-      window.toggleExperiments = function () {
-        var bar = document.getElementById('experiment-bar');
-        var btn = document.getElementById('btn-toggle-exp');
-        var isHidden = bar.classList.toggle('hidden');
-        btn.classList.toggle('active', !isHidden);
-      };
-
-      function injectPreviewFeatures() {
-        var doc;
-        try {
-          doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
-          if (!doc || !doc.head || !doc.body) throw new Error('Document unavailable');
-          void doc.location.href;
-        } catch (err) {
-          expStatus.textContent = 'Frame-Only Mode (Same-Origin Injection Needs GitHub Pages)';
-          expStatus.className = 'exp-status warn';
-          return;
-        }
-
-        expStatus.textContent = 'Same-Origin Live Preview Active (Zero Live Files Edited)';
-        expStatus.className = 'exp-status';
-
-        var wantIntercept = document.getElementById('chk-intercept').checked;
-        var wantIconHover = document.getElementById('chk-icon-hover').checked;
-        var wantRibbonPill = document.getElementById('chk-ribbon-pill').checked;
-        var themeKey = document.getElementById('sel-tooltip-theme').value;
-        var theme = THEME_MAP[themeKey] || THEME_MAP.emerald;
-
-        // 1. Intercept hub links inside the iframe so navigation stays inside the sandbox
-        if (!doc.documentElement.dataset.gseaSandboxListener) {
-          doc.documentElement.dataset.gseaSandboxListener = '1';
-          doc.addEventListener('click', function (ev) {
-            if (!document.getElementById('chk-intercept').checked) return;
-            var link = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
-            if (!link) return;
-            var matched = matchHubByUrl(link.getAttribute('href') || link.href);
-            if (matched) {
-              ev.preventDefault();
-              ev.stopPropagation();
-              window.loadHub(matched.id);
-            }
-          }, true);
-        }
-
-        // Remove previous injected artifacts so toggles update cleanly
-        var prevPaletteStyle = doc.getElementById('gsea-preview-palette-style');
-        if (prevPaletteStyle) prevPaletteStyle.remove();
-        var prevStyle = doc.getElementById('gsea-preview-style');
-        if (prevStyle) prevStyle.remove();
-        var prevPill = doc.getElementById('gsea-preview-ribbon-pill');
-        if (prevPill) prevPill.remove();
-        var prevTeachersIcon = doc.getElementById('gsea-preview-teachers-icon');
-        if (prevTeachersIcon) prevTeachersIcon.remove();
-        doc.querySelectorAll('[data-gsea-preview-icon="1"]').forEach(function (el) {
-          delete el.dataset.gseaPreviewIcon;
-        });
-
-        // 1b. Inject live palette preset (Option A / Option B) purely in-browser
-        var paletteId = document.getElementById('sel-palette').value;
-        var paletteSpec = getPaletteSpec(paletteId, activeHubId);
-        if (paletteSpec) {
-          var palStyle = doc.createElement('style');
-          palStyle.id = 'gsea-preview-palette-style';
-          palStyle.textContent = buildPaletteCss(paletteSpec);
-          doc.head.appendChild(palStyle);
-        }
-
-        // Stop here if viewing the Global Hub itself (no "Back to Global Hub" needed on itself)
-        if (activeHubId === 'global') {
-          return;
-        }
-
-        // 2. Inject dynamic hover popover CSS for top-left hub icon + header overflow guard
-        if (wantIconHover) {
-          var styleEl = doc.createElement('style');
-          styleEl.id = 'gsea-preview-style';
-          styleEl.textContent = [
-            '#deck-header, #portal-header, header.textured-surface { overflow: visible !important; z-index: 30 !important; }',
-            '[data-gsea-preview-icon="1"] {',
-            '  position: relative !important;',
-            '  cursor: pointer !important;',
-            '  transition: transform 0.15s ease, box-shadow 0.15s ease !important;',
-            '}',
-            '[data-gsea-preview-icon="1"]:hover {',
-            '  transform: translateY(-1px) scale(1.04) !important;',
-            '  box-shadow: 0 0 0 2px ' + theme.border + ', 0 8px 18px rgba(0,0,0,0.35) !important;',
-            '}',
-            '[data-gsea-preview-icon="1"]::after {',
-            '  content: "\\2190  BACK TO GLOBAL HUB";',
-            '  position: absolute;',
-            '  left: calc(100% + 10px);',
-            '  top: 50%;',
-            '  transform: translateY(-50%) translateX(-4px);',
-            '  background: ' + theme.bg + ';',
-            '  color: ' + theme.text + ';',
-            '  border: 1px solid ' + theme.border + ';',
-            '  border-radius: 8px;',
-            '  padding: 6px 11px;',
-            '  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;',
-            '  font-size: 11px;',
-            '  font-weight: 800;',
-            '  letter-spacing: 0.06em;',
-            '  white-space: nowrap;',
-            '  pointer-events: none;',
-            '  opacity: 0;',
-            '  z-index: 9999;',
-            '  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);',
-            '  transition: opacity 0.15s ease, transform 0.15s ease;',
-            '}',
-            '[data-gsea-preview-icon="1"]:hover::after {',
-            '  opacity: 1;',
-            '  transform: translateY(-50%) translateX(0);',
-            '}'
-          ].join('\n');
-          doc.head.appendChild(styleEl);
-
-          var iconEl = doc.getElementById('deck-icon-box')
-            || doc.querySelector('.header-icon-box')
-            || doc.querySelector('#deck-header .bg-sky-500');
-
-          if (!iconEl && activeHubId === 'teachers') {
-            var portalHeader = doc.getElementById('portal-header');
-            var titleWrap = portalHeader ? portalHeader.querySelector('.min-w-0') : null;
-            if (portalHeader && titleWrap) {
-              var teachersBtn = doc.createElement('button');
-              teachersBtn.type = 'button';
-              teachersBtn.id = 'gsea-preview-teachers-icon';
-              teachersBtn.setAttribute('aria-label', 'Back to Global Hub');
-              teachersBtn.style.cssText = 'background:' + theme.bg + ';padding:9px;border-radius:8px;border:1px solid rgba(255,255,255,0.22);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:12px;';
-              teachersBtn.innerHTML = '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>';
-              portalHeader.style.justifyContent = 'flex-start';
-              portalHeader.insertBefore(teachersBtn, titleWrap);
-              iconEl = teachersBtn;
-            }
-          }
-
-          if (iconEl) {
-            iconEl.dataset.gseaPreviewIcon = '1';
-            if (!iconEl.dataset.gseaPreviewClickBound) {
-              iconEl.dataset.gseaPreviewClickBound = '1';
-              iconEl.addEventListener('click', function (ev) {
-                if (!document.getElementById('chk-icon-hover').checked) return;
-                ev.preventDefault();
-                ev.stopPropagation();
-                window.loadHub('global');
-              });
-            }
-          }
-        }
-
-        // 3. Inject subtle "← Global Hub" pill into the ribbon (for tablet/touch users)
-        if (wantRibbonPill) {
-          var ribbon = doc.getElementById('flight-deck-ribbon') || doc.getElementById('semester-nav-bar');
-          if (ribbon) {
-            var pill = doc.createElement('button');
-            pill.type = 'button';
-            pill.id = 'gsea-preview-ribbon-pill';
-            pill.innerHTML = '&larr; Global Hub';
-            pill.style.cssText = 'display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:9999px;background:' + theme.bg + ';border:1px solid ' + theme.border + ';color:#ffffff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;font-weight:800;letter-spacing:0.04em;cursor:pointer;white-space:nowrap;flex-shrink:0;margin-left:8px;';
-            pill.onclick = function () { window.loadHub('global'); };
-            var centerBadge = ribbon.querySelector('#promo-callsign-badge, .ribbon-callsign');
-            if (centerBadge && centerBadge.parentNode) {
-              centerBadge.parentNode.insertBefore(pill, centerBadge.nextSibling);
-            } else {
-              ribbon.appendChild(pill);
-            }
-          }
-        }
-      }
-
-      window.reapplyLivePreview = function () {
-        injectPreviewFeatures();
-      };
-
-      frame.addEventListener('load', function () {
-        loadingStrip.classList.remove('visible');
-        injectPreviewFeatures();
+      document.querySelectorAll('[data-style]').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-style') === activeStyle);
       });
+      document.querySelectorAll('[data-card]').forEach(el => {
+        el.classList.toggle('active', Number(el.getAttribute('data-card')) === activeCard);
+      });
+    }
 
-      // Boot from URL hash if present
-      var hashMatch = (window.location.hash || '').match(/hub=([a-z0-9-]+)/i);
-      loadHub(hashMatch ? hashMatch[1].toLowerCase() : 'global');
-    })();
+    function setStyle(s) { activeStyle = s; render(); }
+    function setCard(i) { activeCard = i; render(); }
+    render();
   </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ENAC GSEA Sandbox — Noticeboard Right-Side Promotion Badge</title>
+  <title>ENAC GSEA Sandbox — Right-Aligned Blue Line Promotion Badge</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
     body {
@@ -51,7 +51,6 @@
     }
     .option-label:first-child { margin-top: 0; }
 
-    /* Shared Banner Shell */
     .banner {
       position: relative;
       width: 100%;
@@ -74,18 +73,33 @@
       left: 18px;
       height: 30px;
       width: auto;
-      z-index: 20;
+      z-index: 30;
       opacity: 0.92;
     }
-    .banner-left-text {
-      position: relative;
-      z-index: 15;
-      height: 100%;
+    .fade-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, rgba(11, 20, 38, 0.86) 0%, rgba(11, 20, 38, 0.25) 60%, transparent 100%),
+        linear-gradient(to right, transparent 42%, rgba(11, 20, 38, 0.88) 72%, rgba(11, 20, 38, 0.96) 100%);
+      z-index: 10;
+    }
+    .banner-content {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+    }
+    .banner-left {
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 18px 20px;
-      max-width: 640px;
+      max-width: 600px;
+      padding-top: 32px;
     }
     .banner-kicker {
       font-size: 10.5px;
@@ -110,43 +124,24 @@
       line-height: 1.45;
     }
 
-    /* Option 1: Seamless Right Navy Fade */
-    .fade-opt1 {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to top, rgba(11, 20, 38, 0.88) 0%, rgba(11, 20, 38, 0.35) 55%, rgba(11, 20, 38, 0.1) 100%),
-        linear-gradient(to right, rgba(11, 20, 38, 0.05) 36%, rgba(11, 20, 38, 0.78) 64%, #0b1426 84%);
-      z-index: 10;
-    }
-    .badge-right-opt1 {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 270px;
-      z-index: 20;
-      border-right: 4px solid #009fe3;
-      padding: 18px 22px;
+    /* Right-Aligned Blue Line Variations */
+    .badge-right {
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: flex-end;
       text-align: right;
+      border-right: 3px solid #009fe3;
+      margin: 4px 0;
+      flex-shrink: 0;
     }
-    .motif-bg {
-      position: absolute;
-      right: 16px;
-      top: 14px;
-      width: 96px;
-      height: 96px;
-      color: rgba(0, 159, 227, 0.16);
-      pointer-events: none;
-    }
+    .gap-tight { padding-right: 12px; }
+    .gap-airy { padding-right: 16px; }
+
     .promo-code-box {
       display: inline-block;
       border: 1px solid #334155;
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.72);
       color: #7dd3fc;
       padding: 3px 8px;
       font-size: 9.5px;
@@ -156,7 +151,7 @@
       margin-bottom: 8px;
     }
     .promo-id {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 900;
       letter-spacing: -0.02em;
       line-height: 1;
@@ -180,79 +175,13 @@
       color: #94a3b8;
       text-transform: uppercase;
     }
-
-    /* Option 2: Translucent Frosted Plate (Top-Right Overlay) */
-    .fade-opt2 {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 55%, transparent 100%);
-      z-index: 10;
-    }
-    .badge-right-opt2 {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      z-index: 20;
-      background: rgba(11, 20, 38, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-left: 4px solid #009fe3;
-      padding: 12px 16px;
-      min-width: 215px;
-    }
-
-    /* Option 3: Soft Right Fade + Crisp Cyan Vertical Divider */
-    .fade-opt3 {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to top, rgba(11, 20, 38, 0.86) 0%, rgba(11, 20, 38, 0.25) 60%, transparent 100%),
-        linear-gradient(to right, transparent 42%, rgba(11, 20, 38, 0.88) 72%, rgba(11, 20, 38, 0.96) 100%);
-      z-index: 10;
-    }
-    .badge-right-opt3 {
-      position: absolute;
-      top: 18px;
-      bottom: 18px;
-      right: 0;
-      width: 255px;
-      z-index: 20;
-      border-left: 2px solid #009fe3;
-      padding: 0 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    /* Noticeboard tiles context below Option 1 */
-    .tiles-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-    @media (max-width: 820px) {
-      .tiles-row { grid-template-columns: repeat(2, 1fr); }
-      .badge-right-opt1, .badge-right-opt3 { width: 195px; padding: 12px; }
-      .promo-id { font-size: 22px; }
-    }
-    .tile {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      padding: 12px 14px;
-    }
-    .tile-num { font-size: 10px; font-weight: 700; color: #009fe3; margin-bottom: 4px; }
-    .tile-title { font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
-    .tile-sub { font-size: 11px; color: #64748b; }
   </style>
 </head>
 <body>
   <div class="sandbox-bar">
     <div>
-      <div class="sandbox-title">ENAC GSEA Sandbox &bull; Noticeboard Right-Side Promotion Badge</div>
-      <div class="sandbox-sub">Safe visual preview (no live hubs modified) &bull; Compare 3 right-side fade &amp; overlay styles</div>
+      <div class="sandbox-title">ENAC GSEA Sandbox &bull; Blue Line Right + Right-Aligned Badge</div>
+      <div class="sandbox-sub">Text, ENAC LV box, and Semester pill all right-aligned with a crisp gap to the right blue line</div>
     </div>
     <div class="controls">
       <span class="mono" style="font-size:10.5px;color:#94a3b8;">PLATFORM:</span>
@@ -263,69 +192,43 @@
   </div>
 
   <div class="container">
-    <!-- OPTION 1 -->
-    <div class="mono option-label">Option 1 &bull; Seamless Right Navy Fade (Melts Photo into Navy Promotion Panel)</div>
+    <div class="mono option-label">Variation A &bull; Blue Line Right + Crisp 12px Gap (Recommended)</div>
     <div class="banner">
       <img class="banner-bg" src="../GSEA_semester_3/images/noticeboard_banner.jpg" alt="Noticeboard Banner" />
       <img class="enac-logo" src="../GSEA_semester_3/images/enac_logo_white.png" alt="ENAC" />
-      <div class="fade-opt1"></div>
-      <div class="banner-left-text">
-        <span class="mono banner-kicker js-kicker"></span>
-        <h2 class="banner-title">Student Noticeboard</h2>
-        <p class="banner-sub js-sub"></p>
-      </div>
-      <div class="badge-right-opt1">
-        <div class="motif-bg">
-          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><circle cx="50" cy="50" r="38" stroke-dasharray="4 4"/><line x1="50" y1="5" x2="50" y2="95"/><line x1="5" y1="50" x2="95" y2="50"/><circle cx="50" cy="50" r="14"/></svg>
+      <div class="fade-overlay"></div>
+      <div class="banner-content">
+        <div class="banner-left">
+          <span class="mono banner-kicker js-kicker"></span>
+          <h2 class="banner-title">Student Noticeboard</h2>
+          <p class="banner-sub js-sub"></p>
         </div>
-        <span class="mono promo-code-box js-code"></span>
-        <div class="promo-id js-promo"></div>
-        <span class="mono promo-pill js-pill"></span>
-        <div class="mono promo-track js-track"></div>
+        <div class="badge-right gap-tight">
+          <span class="mono promo-code-box js-code"></span>
+          <div class="promo-id js-promo"></div>
+          <span class="mono promo-pill js-pill"></span>
+          <div class="mono promo-track js-track"></div>
+        </div>
       </div>
     </div>
 
-    <div class="tiles-row">
-      <div class="tile"><div class="mono tile-num">01</div><div class="tile-title">Document Literacy</div><div class="tile-sub">EASA Part-ADR &amp; ICAO rules</div></div>
-      <div class="tile"><div class="mono tile-num">02</div><div class="tile-title">Spoken Synthesis</div><div class="tile-sub">Briefings &amp; Session 7 FE1</div></div>
-      <div class="tile"><div class="mono tile-num">03</div><div class="tile-title">Weekly Self-Study</div><div class="tile-sub">Live Traffic (1h/wk eCampus)</div></div>
-      <div class="tile"><div class="mono tile-num">04</div><div class="tile-title">MTF Exam Target</div><div class="tile-sub">Week 12 &bull; ICAO Level 4+</div></div>
-    </div>
-
-    <!-- OPTION 2 -->
-    <div class="mono option-label">Option 2 &bull; Translucent Frosted Glass Plate (Top-Right Overlay, Preserves Full Photo)</div>
+    <div class="mono option-label">Variation B &bull; Blue Line Right + Slightly Wider 16px Gap</div>
     <div class="banner">
       <img class="banner-bg" src="../GSEA_semester_3/images/noticeboard_banner.jpg" alt="Noticeboard Banner" />
       <img class="enac-logo" src="../GSEA_semester_3/images/enac_logo_white.png" alt="ENAC" />
-      <div class="fade-opt2"></div>
-      <div class="banner-left-text">
-        <span class="mono banner-kicker js-kicker"></span>
-        <h2 class="banner-title">Student Noticeboard</h2>
-        <p class="banner-sub js-sub"></p>
-      </div>
-      <div class="badge-right-opt2">
-        <span class="mono promo-code-box js-code" style="margin-bottom:6px;"></span>
-        <div class="promo-id js-promo" style="font-size:24px;margin-bottom:6px;"></div>
-        <span class="mono promo-pill js-pill"></span>
-      </div>
-    </div>
-
-    <!-- OPTION 3 -->
-    <div class="mono option-label">Option 3 &bull; Soft Right Fade + Cyan Vertical Divider Line</div>
-    <div class="banner">
-      <img class="banner-bg" src="../GSEA_semester_3/images/noticeboard_banner.jpg" alt="Noticeboard Banner" />
-      <img class="enac-logo" src="../GSEA_semester_3/images/enac_logo_white.png" alt="ENAC" />
-      <div class="fade-opt3"></div>
-      <div class="banner-left-text">
-        <span class="mono banner-kicker js-kicker"></span>
-        <h2 class="banner-title">Student Noticeboard</h2>
-        <p class="banner-sub js-sub"></p>
-      </div>
-      <div class="badge-right-opt3">
-        <span class="mono promo-code-box js-code"></span>
-        <div class="promo-id js-promo" style="font-size:26px;"></div>
-        <span class="mono promo-pill js-pill"></span>
-        <div class="mono promo-track js-track"></div>
+      <div class="fade-overlay"></div>
+      <div class="banner-content">
+        <div class="banner-left">
+          <span class="mono banner-kicker js-kicker"></span>
+          <h2 class="banner-title">Student Noticeboard</h2>
+          <p class="banner-sub js-sub"></p>
+        </div>
+        <div class="badge-right gap-airy">
+          <span class="mono promo-code-box js-code"></span>
+          <div class="promo-id js-promo"></div>
+          <span class="mono promo-pill js-pill"></span>
+          <div class="mono promo-track js-track"></div>
+        </div>
       </div>
     </div>
   </div>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ENAC GSEA Sandbox — Right-Aligned Blue Line Promotion Badge</title>
+  <title>ENAC GSEA Sandbox — Vertical Promotion ID</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
     body {
@@ -81,7 +81,7 @@
       inset: 0;
       background:
         linear-gradient(to top, rgba(11, 20, 38, 0.86) 0%, rgba(11, 20, 38, 0.25) 60%, transparent 100%),
-        linear-gradient(to right, transparent 42%, rgba(11, 20, 38, 0.88) 72%, rgba(11, 20, 38, 0.96) 100%);
+        linear-gradient(to right, transparent 58%, rgba(11, 20, 38, 0.85) 84%, rgba(11, 20, 38, 0.96) 100%);
       z-index: 10;
     }
     .banner-content {
@@ -98,7 +98,7 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      max-width: 600px;
+      max-width: 660px;
       padding-top: 32px;
     }
     .banner-kicker {
@@ -124,64 +124,35 @@
       line-height: 1.45;
     }
 
-    /* Right-Aligned Blue Line Variations */
-    .badge-right {
+    /* Vertical Promo ID + Right Blue Line */
+    .vertical-badge {
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      align-items: flex-end;
-      text-align: right;
       border-right: 3px solid #009fe3;
-      margin: 4px 0;
+      padding-right: 12px;
+      margin: 2px 0;
       flex-shrink: 0;
     }
-    .gap-tight { padding-right: 12px; }
-    .gap-airy { padding-right: 16px; }
-
-    .promo-code-box {
-      display: inline-block;
-      border: 1px solid #334155;
-      background: rgba(15, 23, 42, 0.72);
-      color: #7dd3fc;
-      padding: 3px 8px;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .promo-id {
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
+    .promo-vert {
+      writing-mode: vertical-rl;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: #ffffff;
       line-height: 1;
-      color: #ffffff;
-      margin-bottom: 8px;
+      user-select: none;
     }
-    .promo-pill {
-      display: inline-block;
-      background: #009fe3;
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-    }
-    .promo-track {
-      margin-top: 8px;
-      font-size: 9.5px;
-      letter-spacing: 0.1em;
-      color: #94a3b8;
-      text-transform: uppercase;
+    .promo-vert.bottom-up {
+      transform: rotate(180deg);
     }
   </style>
 </head>
 <body>
   <div class="sandbox-bar">
     <div>
-      <div class="sandbox-title">ENAC GSEA Sandbox &bull; Blue Line Right + Right-Aligned Badge</div>
-      <div class="sandbox-sub">Text, ENAC LV box, and Semester pill all right-aligned with a crisp gap to the right blue line</div>
+      <div class="sandbox-title">ENAC GSEA Sandbox &bull; Vertical Promotion ID Only</div>
+      <div class="sandbox-sub">Just the promotion ID running vertically next to the right cyan line with a crisp 12px gap</div>
     </div>
     <div class="controls">
       <span class="mono" style="font-size:10.5px;color:#94a3b8;">PLATFORM:</span>
@@ -192,7 +163,7 @@
   </div>
 
   <div class="container">
-    <div class="mono option-label">Variation A &bull; Blue Line Right + Crisp 12px Gap (Recommended)</div>
+    <div class="mono option-label">Variation A &bull; Bottom-to-Top Vertical (Spine Style, Recommended)</div>
     <div class="banner">
       <img class="banner-bg" src="../GSEA_semester_3/images/noticeboard_banner.jpg" alt="Noticeboard Banner" />
       <img class="enac-logo" src="../GSEA_semester_3/images/enac_logo_white.png" alt="ENAC" />
@@ -203,16 +174,13 @@
           <h2 class="banner-title">Student Noticeboard</h2>
           <p class="banner-sub js-sub"></p>
         </div>
-        <div class="badge-right gap-tight">
-          <span class="mono promo-code-box js-code"></span>
-          <div class="promo-id js-promo"></div>
-          <span class="mono promo-pill js-pill"></span>
-          <div class="mono promo-track js-track"></div>
+        <div class="vertical-badge">
+          <span class="mono promo-vert bottom-up js-promo"></span>
         </div>
       </div>
     </div>
 
-    <div class="mono option-label">Variation B &bull; Blue Line Right + Slightly Wider 16px Gap</div>
+    <div class="mono option-label">Variation B &bull; Top-to-Bottom Vertical</div>
     <div class="banner">
       <img class="banner-bg" src="../GSEA_semester_3/images/noticeboard_banner.jpg" alt="Noticeboard Banner" />
       <img class="enac-logo" src="../GSEA_semester_3/images/enac_logo_white.png" alt="ENAC" />
@@ -223,11 +191,8 @@
           <h2 class="banner-title">Student Noticeboard</h2>
           <p class="banner-sub js-sub"></p>
         </div>
-        <div class="badge-right gap-airy">
-          <span class="mono promo-code-box js-code"></span>
-          <div class="promo-id js-promo"></div>
-          <span class="mono promo-pill js-pill"></span>
-          <div class="mono promo-track js-track"></div>
+        <div class="vertical-badge">
+          <span class="mono promo-vert js-promo"></span>
         </div>
       </div>
     </div>
@@ -238,26 +203,17 @@
       1: {
         kicker: "GENERAL & TECHNICAL ENGLISH (LV101E / LV121E) • SEMESTER 1 NOTICEBOARD",
         sub: "Welcome to Semester 1 English! Your home bulletin for weekly lessons, study resources, Formative Evaluation 1, and course announcements.",
-        code: "ENAC • LV101E / LV121E",
-        promo: "GSEA26A",
-        pill: "SEMESTER 1",
-        track: "AG & AT TRACKS"
+        promo: "GSEA26A"
       },
       2: {
         kicker: "GENERAL & AERONAUTICAL ENGLISH (LV102E / LV122E) • SEMESTER 2 NOTICEBOARD",
         sub: "Welcome to Semester 2 English! Your home bulletin for weekly lessons, VHF radio practice, Formative Evaluation 1, and course announcements.",
-        code: "ENAC • LV102E / LV122E",
-        promo: "GSEA25B",
-        pill: "SEMESTER 2",
-        track: "AG & AAS TRACKS"
+        promo: "GSEA25B"
       },
       3: {
         kicker: "TECHNICAL ENGLISH (LV125E) • SEMESTER 3 NOTICEBOARD",
         sub: "Welcome to Semester 3 Technical English! Here is your home bulletin for weekly lessons, EASA regulations, MTF ICAO Level 4 exam preparation, study resources, and course announcements.",
-        code: "ENAC • LV125E",
-        promo: "GSEA25A",
-        pill: "SEMESTER 3",
-        track: "TECHNICAL ENGLISH • AT"
+        promo: "GSEA25A"
       }
     };
 
@@ -265,10 +221,7 @@
       const s = semesters[n];
       document.querySelectorAll('.js-kicker').forEach(el => el.textContent = s.kicker);
       document.querySelectorAll('.js-sub').forEach(el => el.textContent = s.sub);
-      document.querySelectorAll('.js-code').forEach(el => el.textContent = s.code);
       document.querySelectorAll('.js-promo').forEach(el => el.textContent = s.promo);
-      document.querySelectorAll('.js-pill').forEach(el => el.textContent = s.pill);
-      document.querySelectorAll('.js-track').forEach(el => el.textContent = s.track);
       document.querySelectorAll('[data-sem]').forEach(el => {
         el.classList.toggle('active', Number(el.getAttribute('data-sem')) === n);
       });

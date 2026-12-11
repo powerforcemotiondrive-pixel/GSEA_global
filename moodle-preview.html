@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ENAC GSEA Sandbox — Vertical Promotion ID</title>
+  <title>ENAC GSEA Sandbox — Top-Aligned Vertical Promotion ID</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
     body {
@@ -59,6 +59,11 @@
       border: 1px solid #cbd5e1;
       background: #0b1426;
     }
+    .banner-mobile {
+      max-width: 375px;
+      min-height: 170px;
+      height: auto;
+    }
     .banner-bg {
       position: absolute;
       inset: 0;
@@ -67,14 +72,13 @@
       object-fit: cover;
       object-position: center;
     }
-    .enac-logo {
+    .grid-mark {
       position: absolute;
-      top: 14px;
-      left: 18px;
-      height: 30px;
-      width: auto;
+      top: 16px;
+      left: 20px;
       z-index: 30;
-      opacity: 0.92;
+      opacity: 0.9;
+      display: block;
     }
     .fade-overlay {
       position: absolute;
@@ -94,12 +98,20 @@
       gap: 16px;
       padding: 16px 20px;
     }
+    .banner-mobile .banner-content {
+      position: relative;
+      inset: auto;
+      padding: 16px 20px;
+    }
     .banner-left {
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       max-width: 660px;
       padding-top: 32px;
+    }
+    .banner-mobile .banner-left {
+      padding-top: 44px;
     }
     .banner-kicker {
       font-size: 10.5px;
@@ -127,8 +139,10 @@
     /* Vertical Promo ID + Right Blue Line */
     .vertical-badge {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
+      gap: 8px;
       border-right: 3px solid #009fe3;
       padding-right: 12px;
       margin: 2px 0;
@@ -146,13 +160,19 @@
     .promo-vert.bottom-up {
       transform: rotate(180deg);
     }
+    .promo-bullet {
+      width: 7px;
+      height: 7px;
+      background: #009fe3;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
   <div class="sandbox-bar">
     <div>
-      <div class="sandbox-title">ENAC GSEA Sandbox &bull; Vertical Promotion ID Only</div>
-      <div class="sandbox-sub">Just the promotion ID running vertically next to the right cyan line with a crisp 12px gap</div>
+      <div class="sandbox-title">ENAC GSEA Sandbox &bull; Top-Aligned Vertical Promotion ID</div>
+      <div class="sandbox-sub">Top-aligned with right cyan line, solid cyan square bullet, and top-left white 2&times;2 grid</div>
     </div>
     <div class="controls">
       <span class="mono" style="font-size:10.5px;color:#94a3b8;">PLATFORM:</span>
@@ -163,10 +183,15 @@
   </div>
 
   <div class="container">
-    <div class="mono option-label">Variation A &bull; Bottom-to-Top Vertical (Spine Style, Recommended)</div>
+    <div class="mono option-label">Variation A (Recommended) &bull; Bottom-to-Top, Top-Aligned, Cyan Square Before G</div>
     <div class="banner">
-      <img class="banner-bg" src="../GSEA_semester_3/images/noticeboard_banner.jpg" alt="Noticeboard Banner" />
-      <img class="enac-logo" src="../GSEA_semester_3/images/enac_logo_white.png" alt="ENAC" />
+      <img class="banner-bg" src="../GSEA_semester_3/images/noticeboard_banner.jpg" onerror="this.src='images/hub_home.jpg'" alt="Noticeboard Banner" />
+      <svg class="grid-mark" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="7" height="7" stroke="#ffffff" stroke-width="1.75" />
+        <rect x="11.5" y="1.5" width="7" height="7" stroke="#ffffff" stroke-width="1.75" />
+        <rect x="1.5" y="11.5" width="7" height="7" stroke="#ffffff" stroke-width="1.75" />
+        <rect x="11.5" y="11.5" width="7" height="7" stroke="#ffffff" stroke-width="1.75" />
+      </svg>
       <div class="fade-overlay"></div>
       <div class="banner-content">
         <div class="banner-left">
@@ -176,14 +201,20 @@
         </div>
         <div class="vertical-badge">
           <span class="mono promo-vert bottom-up js-promo"></span>
+          <span class="promo-bullet"></span>
         </div>
       </div>
     </div>
 
-    <div class="mono option-label">Variation B &bull; Top-to-Bottom Vertical</div>
+    <div class="mono option-label">Variation B &bull; Bottom-to-Top, Top-Aligned, Cyan Square Above A</div>
     <div class="banner">
-      <img class="banner-bg" src="../GSEA_semester_3/images/noticeboard_banner.jpg" alt="Noticeboard Banner" />
-      <img class="enac-logo" src="../GSEA_semester_3/images/enac_logo_white.png" alt="ENAC" />
+      <img class="banner-bg" src="../GSEA_semester_3/images/noticeboard_banner.jpg" onerror="this.src='images/hub_home.jpg'" alt="Noticeboard Banner" />
+      <svg class="grid-mark" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="7" height="7" stroke="#ffffff" stroke-width="1.75" />
+        <rect x="11.5" y="1.5" width="7" height="7" stroke="#ffffff" stroke-width="1.75" />
+        <rect x="1.5" y="11.5" width="7" height="7" stroke="#ffffff" stroke-width="1.75" />
+        <rect x="11.5" y="11.5" width="7" height="7" stroke="#ffffff" stroke-width="1.75" />
+      </svg>
       <div class="fade-overlay"></div>
       <div class="banner-content">
         <div class="banner-left">
@@ -192,7 +223,31 @@
           <p class="banner-sub js-sub"></p>
         </div>
         <div class="vertical-badge">
-          <span class="mono promo-vert js-promo"></span>
+          <span class="promo-bullet"></span>
+          <span class="mono promo-vert bottom-up js-promo"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mono option-label">Mobile Preview (375px) &bull; Variation A</div>
+    <div class="banner banner-mobile">
+      <img class="banner-bg" src="../GSEA_semester_3/images/noticeboard_banner.jpg" onerror="this.src='images/hub_home.jpg'" alt="Noticeboard Banner" />
+      <svg class="grid-mark" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="7" height="7" stroke="#ffffff" stroke-width="1.75" />
+        <rect x="11.5" y="1.5" width="7" height="7" stroke="#ffffff" stroke-width="1.75" />
+        <rect x="1.5" y="11.5" width="7" height="7" stroke="#ffffff" stroke-width="1.75" />
+        <rect x="11.5" y="11.5" width="7" height="7" stroke="#ffffff" stroke-width="1.75" />
+      </svg>
+      <div class="fade-overlay"></div>
+      <div class="banner-content">
+        <div class="banner-left">
+          <span class="mono banner-kicker js-kicker"></span>
+          <h2 class="banner-title">Student Noticeboard</h2>
+          <p class="banner-sub js-sub"></p>
+        </div>
+        <div class="vertical-badge">
+          <span class="mono promo-vert bottom-up js-promo"></span>
+          <span class="promo-bullet"></span>
         </div>
       </div>
     </div>
